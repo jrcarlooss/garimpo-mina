@@ -37,3 +37,15 @@ WhatsApp. Qualquer mudança na regra de escolha dos 20 deve ser copiada
 para os dois, para o jogo e o WhatsApp mostrarem as mesmas ofertas.
 
 Links de afiliado. Preços podem mudar.
+
+## Domínio
+
+- Endereço oficial: https://minadogarimpo.com.br (jogo na raiz, catálogo em /catalogo/)
+- Registrador: Registro.br (DNS do próprio Registro.br)
+- Renovação anual: conferir a data no painel do Registro.br e anotar aqui.
+- Para refazer o DNS em outro provedor: 4 registros A no @ para
+  185.199.108.153, 185.199.109.153, 185.199.110.153 e 185.199.111.153;
+  4 registros AAAA no @ para 2606:50c0:8000::153, 2606:50c0:8001::153,
+  2606:50c0:8002::153 e 2606:50c0:8003::153; 1 CNAME www para
+  jrcarlooss.github.io. Antes do DNS, adicionar o domínio em
+  Settings > Pages > Custom domain. Publicação por Actions: sem arquivo CNAME.
