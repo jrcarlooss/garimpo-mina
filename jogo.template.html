@@ -114,7 +114,7 @@
   </div>
 
   <footer>
-    <a id="btn-catalogo" href="https://chat.whatsapp.com/K6ZAIwDifuX2151NAMDxQG?s=cl&p=a&iam=2" target="_blank" rel="noopener">Prefiro ver as ofertas no grupo</a>
+    <a id="btn-catalogo" href="#" target="_blank" rel="noopener">Ver catálogo completo</a>
     <div id="aviso">Links de afiliado. Preços podem mudar. Atualizado em <span id="data-atualizacao"></span>.</div>
     <div id="aviso-ontem" style="display:none;color:#ffb37a;font-size:11px;margin-top:1px">Ofertas de ontem. As novas chegam às 11h.</div>
   </footer>
@@ -181,6 +181,7 @@ const STORE_COLORS = {           // cor do fallback por loja (inicial grande)
   "Lauri Esporte":"#0E7490", "Fossil":"#57534E", "PUMA":"#111827",
 };
 const STORE_COLOR_PADRAO = "#A855F7";
+const CATALOGO_URL = "https://jrcarlooss.github.io/garimpo-mina/catalogo/"; // catálogo completo
 const GRUPO_WHATSAPP = "https://chat.whatsapp.com/K6ZAIwDifuX2151NAMDxQG?s=cl&p=a&iam=2";
 const reduzMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -579,6 +580,7 @@ document.getElementById("data-atualizacao").textContent =
   DATA_DO_JOGO.split("-").reverse().join("/");  /* AAAA-MM-DD -> DD/MM/AAAA */
 if (DATA_DO_JOGO < HOJE)   /* edição antiga ainda no ar (a das 11h já é a de hoje) */
   document.getElementById("aviso-ontem").style.display = "block";
+document.getElementById("btn-catalogo").href = CATALOGO_URL;
 redimensionar();
 atualizarMochila();
 requestAnimationFrame(loop);
