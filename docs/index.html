@@ -28,8 +28,24 @@
   h1{font-size:19px;letter-spacing:.4px;text-align:center;line-height:1.1}
   h1 .roxo{color:#A855F7} h1 .laranja{color:#FB923C}
   #sub{text-align:center;color:#cfc4ea;font-size:12px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #btn-som{position:absolute;top:7px;right:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);
-    color:#fff;border-radius:99px;width:32px;height:32px;font-size:15px;cursor:pointer}
+  #btn-som,#btn-ajuda{position:absolute;top:7px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);
+    color:#fff;border-radius:99px;width:32px;height:32px;font-size:15px;cursor:pointer;padding:0}
+  #btn-som{right:10px}
+  #btn-ajuda{right:50px;font-weight:700}
+  #btn-ajuda::after{content:"";position:absolute;inset:-6px}
+  #btn-ajuda:focus-visible,#btn-som:focus-visible{outline:2px solid #FB923C;outline-offset:2px}
+  #modal-ajuda .card{max-width:320px;max-height:70vh;background:#170d2e;color:#fff;padding:20px;position:relative}
+  #modal-ajuda h2{font-size:18px;margin:0 28px 14px 0}
+  #modal-ajuda .passo{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:15px;font-weight:600;line-height:1.35}
+  #modal-ajuda .passo span{font-size:24px;line-height:1}
+  #modal-ajuda .final{color:#cfc4ea;font-size:13px;text-align:center;margin:14px 0 4px}
+  #btn-entendi{width:100%;height:44px;border:0;border-radius:14px;cursor:pointer;color:#fff;
+    font-size:16px;font-weight:800;background:linear-gradient(90deg,#A855F7,#FB923C);margin-top:10px}
+  #btn-fechar-ajuda{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:99px;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;cursor:pointer}
+  #dica{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;z-index:7;display:none;
+    background:rgba(7,4,13,.82);border:1px solid rgba(168,85,247,.6);color:#fff;border-radius:99px;
+    padding:8px 14px;font-size:13px;font-weight:700;white-space:nowrap;pointer-events:none}
   #mochila{margin-top:6px;background:rgba(168,85,247,.12);border:1px solid rgba(168,85,247,.45);
            border-radius:12px;padding:6px 9px}
   #mochila-topo{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700}
@@ -110,6 +126,7 @@
 <div id="app">
   <header>
     <h1><span class="roxo">MINA DO</span> <span class="laranja">GARIMPO</span></h1>
+    <button id="btn-ajuda" aria-label="Como jogar">?</button>
     <button id="btn-som" aria-label="Ligar ou desligar o som">🔊</button>
     <div id="sub">Arraste a lanterna e desenterre as ofertas escondidas</div>
     <div id="mochila">
@@ -121,10 +138,23 @@
   <div id="palco">
     <canvas id="mina"></canvas>
     <div id="profundidade">⛏️ Profundidade: 0 m</div>
+    <div id="dica">Arraste o dedo para mover a lanterna</div>
     <div id="tutorial">
       <div class="dedo">👆</div>
       <p>Arraste o dedo para mover a lanterna</p>
       <small>Brilhos escondidos guardam ofertas. Toque neles para desenterrar.</small>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-ajuda" role="dialog" aria-modal="true" aria-labelledby="titulo-ajuda">
+    <div class="card">
+      <button id="btn-fechar-ajuda" aria-label="Fechar">✕</button>
+      <h2 id="titulo-ajuda">Como jogar</h2>
+      <div class="passo"><span>🔦</span>Arraste o dedo para mover a lanterna.</div>
+      <div class="passo"><span>✨</span>Os brilhos escondidos guardam as ofertas.</div>
+      <div class="passo"><span>⛏️</span>Toque no brilho para desenterrar. Quanto mais fundo, maior o desconto.</div>
+      <div class="final">20 ofertas novas por dia.</div>
+      <button id="btn-entendi">Entendi</button>
     </div>
   </div>
 
@@ -587,10 +617,28 @@ function esconderTutorial(){
   setTimeout(()=>tutorial.remove(), 420);
   try{ localStorage.setItem("mina-tutorial-visto","1"); }catch(e){}
 }
-try{
-  if (localStorage.getItem("mina-tutorial-visto")){ tutorial.remove(); tutorialVisivel = false; }
-}catch(e){}
-if (tutorialVisivel) setTimeout(esconderTutorial, 3000);
+let ultimaVisita = 0, armazenamentoOk = true;
+try{ ultimaVisita = Number(localStorage.getItem("mina-ultima-visita") || 0);
+     localStorage.setItem("mina-ultima-visita", String(Date.now())); }
+catch(e){ armazenamentoOk = false; }
+const diasFora = ultimaVisita ? (Date.now() - ultimaVisita) / 86400000 : 0;
+if (armazenamentoOk && ultimaVisita && diasFora <= 10){ tutorial.remove(); tutorialVisivel = false; }
+if (tutorialVisivel) setTimeout(esconderTutorial, diasFora > 10 ? 1500 : 3000);
+setTimeout(()=>{ if (achados.size === 0){
+  const dica = document.getElementById("dica"); dica.style.display = "block";
+  setTimeout(()=>dica.remove(), 4000); } }, 10000);
+
+/* janela Como jogar */
+const modalAjuda = document.getElementById("modal-ajuda");
+const btnAjuda = document.getElementById("btn-ajuda");
+function fecharAjuda(){ modalAjuda.classList.remove("aberto"); btnAjuda.focus(); }
+btnAjuda.onclick = ()=>{ modalAjuda.classList.add("aberto");
+  document.getElementById("btn-entendi").focus(); };
+document.getElementById("btn-entendi").onclick = fecharAjuda;
+document.getElementById("btn-fechar-ajuda").onclick = fecharAjuda;
+modalAjuda.addEventListener("click", e=>{ if (e.target === modalAjuda) fecharAjuda(); });
+document.addEventListener("keydown", e=>{
+  if (e.key === "Escape" && modalAjuda.classList.contains("aberto")) fecharAjuda(); });
 
 document.getElementById("data-atualizacao").textContent =
   DATA_DO_JOGO.split("-").reverse().join("/");  /* AAAA-MM-DD -> DD/MM/AAAA */
