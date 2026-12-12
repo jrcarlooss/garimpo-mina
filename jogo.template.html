@@ -202,16 +202,9 @@ function desconto(p){ return (p.old && p.price && p.old > p.price) ? Math.round(
 function tierDe(d){
   return TIERS.find(t => d >= t.min && d <= t.max) || TIERS[0];
 }
-/* Data vigente da mina: Brasília (America/Sao_Paulo), reinicia todo dia às 12h. */
-function dataDaMina(){
-  const partes = new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",
-    year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",hourCycle:"h23"})
-    .formatToParts(new Date()).reduce((a,p)=>(a[p.type]=p.value,a),{});
-  let d = new Date(Date.UTC(+partes.year, +partes.month - 1, +partes.day));
-  if (+partes.hour < 12) d = new Date(d.getTime() - 86400000);
-  return d.toISOString().slice(0,10);
-}
-const HOJE = dataDaMina();
+/* Data de hoje em Brasília (America/Sao_Paulo). A edição do dia é
+   gerada às 11h e vale para o dia todo, igual às ofertas do grupo. */
+const HOJE = new Date().toLocaleDateString("en-CA", {timeZone:"America/Sao_Paulo"});
 
 /* Quanto mais fundo, maior o desconto. */
 const PRODUTOS = PRODUTOS_DO_DIA.slice().sort((a,b)=>desconto(a)-desconto(b));
@@ -219,7 +212,7 @@ const PRODUTOS = PRODUTOS_DO_DIA.slice().sort((a,b)=>desconto(a)-desconto(b));
 function comUTM(url){
   const [base, hash] = String(url).split("#");
   const sep = base.includes("?") ? "&" : "?";
-  const utm = "utm_source=mina&utm_medium=jogo&utm_campaign=" + HOJE;
+  const utm = "utm_source=mina&utm_medium=jogo&utm_campaign=" + DATA_DO_JOGO;
   return base + sep + utm + (hash ? "#" + hash : "");
 }
 /* Registro só acontece no clique que sai para o link externo. */
@@ -584,7 +577,7 @@ if (tutorialVisivel) setTimeout(esconderTutorial, 3000);
 
 document.getElementById("data-atualizacao").textContent =
   DATA_DO_JOGO.split("-").reverse().join("/");  /* AAAA-MM-DD -> DD/MM/AAAA */
-if (DATA_DO_JOGO !== HOJE)   /* edição antiga ainda no ar */
+if (DATA_DO_JOGO < HOJE)   /* edição antiga ainda no ar (a das 11h já é a de hoje) */
   document.getElementById("aviso-ontem").style.display = "block";
 redimensionar();
 atualizarMochila();

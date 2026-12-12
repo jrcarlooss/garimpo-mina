@@ -15,7 +15,7 @@
    ===================================================================== */
 const fs = require("fs");
 const path = require("path");
-const { dataDaMina, selecionarDetalhado } = require("./selecao");
+const { todayBRT, selecionarDetalhado } = require("./selecao");
 
 const MIN_FOTOS = 15;   // mínimo de miniaturas para publicar
 
@@ -36,7 +36,7 @@ const PRODUCTS_FILE = achar("products", [
   path.join(__dirname, "..", "..", "garimpo-whatsapp-bot", "products.json"),
 ]);
 const OUT_FILE = args.out || path.join(__dirname, "docs", "index.html");
-const dateStr = args.date || dataDaMina();
+const dateStr = args.date || todayBRT(); // workflow das 11h pre-monta a edicao que vale a partir das 12h de hoje
 
 function falhar(msg) {
   console.error("ERRO ao montar o jogo: " + msg);
