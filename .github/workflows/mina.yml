@@ -1,0 +1,44 @@
+name: Mina do Garimpo
+
+# Todo dia às 11:00 de Brasília (14:00 UTC) gera as miniaturas dos 20
+# produtos do dia, monta o jogo e publica no GitHub Pages, pronto antes
+# do envio do WhatsApp. Se a geração falhar (menos de 15 fotos ou erro
+# no script), o job falha ANTES do deploy e o jogo do dia anterior
+# continua no ar. Também roda manualmente: Actions > Run workflow.
+on:
+  schedule:
+    - cron: '0 14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Gerar miniaturas dos 20 do dia
+        run: node gerar_miniaturas.js
+      - name: Montar o jogo (embute thumbs.json e os 20 produtos)
+        run: node montar_jogo.js
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - name: Publicar no GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4
