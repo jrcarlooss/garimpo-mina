@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Mina do Garimpo</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#07040d;color:#fff;
+       display:flex;justify-content:center;overflow:hidden}
+  #app{width:100%;max-width:430px;height:100dvh;display:flex;flex-direction:column;position:relative;background:#0b0714}
+
+  /* ---------- topo compacto (máx. ~20% da tela) ---------- */
+  header{padding:7px 12px 7px;background:linear-gradient(180deg,#170d2e,#0b0714);z-index:5;position:relative}
+  h1{font-size:19px;letter-spacing:.4px;text-align:center;line-height:1.1}
+  h1 .roxo{color:#A855F7} h1 .laranja{color:#FB923C}
+  #sub{text-align:center;color:#cfc4ea;font-size:12px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #btn-som{position:absolute;top:7px;right:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);
+    color:#fff;border-radius:99px;width:32px;height:32px;font-size:15px;cursor:pointer}
+  #mochila{margin-top:6px;background:rgba(168,85,247,.12);border:1px solid rgba(168,85,247,.45);
+           border-radius:12px;padding:6px 9px}
+  #mochila-topo{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700}
+  #barra{flex:1;height:7px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
+  #barra-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#A855F7,#FB923C);transition:width .4s}
+  #contador{color:#ffb37a;white-space:nowrap}
+  #slots{display:flex;gap:2px;margin-top:5px}
+  .slot{flex:1;aspect-ratio:1;max-height:22px;border-radius:4px;background:rgba(255,255,255,.07);
+        border:1px dashed rgba(255,255,255,.18);overflow:hidden;display:flex;align-items:center;
+        justify-content:center;font-size:9px;color:#8f84ad}
+  .slot img{width:100%;height:100%;object-fit:cover;display:block;border-radius:4px}
+
+  /* ---------- palco da mina ---------- */
+  #palco{flex:1;position:relative;overflow:hidden;touch-action:none;background:#05030c}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #profundidade{position:absolute;right:10px;top:10px;z-index:4;background:rgba(7,4,13,.7);
+    border:1px solid rgba(251,146,60,.5);color:#ffb37a;border-radius:99px;padding:4px 11px;
+    font-size:12px;font-weight:700;pointer-events:none}
+  footer{padding:6px 14px calc(6px + env(safe-area-inset-bottom));background:#0b0714;z-index:5;text-align:center}
+  #btn-catalogo{color:#a99bc9;font-size:13px;text-decoration:underline;padding:3px}
+  #aviso{color:#6f6390;font-size:11px;margin-top:1px}
+
+  /* tutorial */
+  #tutorial{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:rgba(4,2,10,.45);pointer-events:none;text-align:center;padding:20px}
+  #tutorial .dedo{font-size:54px;animation:arrasta 1.6s ease-in-out infinite}
+  @keyframes arrasta{0%,100%{transform:translate(-46px,10px)}50%{transform:translate(46px,-14px)}}
+  #tutorial p{font-size:17px;font-weight:700;margin-top:12px;text-shadow:0 2px 12px #000}
+  #tutorial small{color:#e8defc;font-size:14px;margin-top:4px}
+
+  /* ---------- card de oferta ---------- */
+  .modal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;
+    background:rgba(3,1,8,.74);padding:14px}
+  .modal.aberto{display:flex}
+  .card{background:#fff;color:#1c1430;border-radius:22px;max-width:380px;width:100%;overflow:hidden;
+    box-shadow:0 24px 70px rgba(0,0,0,.65);animation:sobe .35s cubic-bezier(.2,1.4,.4,1);max-height:94dvh;overflow-y:auto}
+  @keyframes sobe{from{transform:translateY(44px) scale(.94);opacity:0}to{transform:none;opacity:1}}
+  .foto-wrap{position:relative;height:220px;background:#fff;border-radius:22px 22px 0 0;overflow:hidden}
+  .foto{width:100%;height:220px;object-fit:contain;display:block;opacity:0;transition:opacity .25s;padding:8px;background:#fff}
+  .foto.carregou{opacity:1}
+  .skeleton{position:absolute;inset:0;background:linear-gradient(100deg,#f3f0fa 40%,#ffffff 50%,#f3f0fa 60%);
+    background-size:200% 100%;animation:brilha 1.1s linear infinite}
+  @keyframes brilha{from{background-position:180% 0}to{background-position:-20% 0}}
+  /* fallback compacto: faixa de no máximo 80px, preço visível sem rolagem */
+  .fallback{height:80px;display:none;align-items:center;justify-content:center;gap:10px;
+    background:linear-gradient(90deg,#2a1650,#4a1f08);color:#fff;text-align:left;padding:10px 16px;border-radius:22px 22px 0 0}
+  .fallback .inicial{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#fff;flex:none;text-shadow:0 1px 3px rgba(0,0,0,.35)}.fallback .loja-nome{font-size:17px;font-weight:800}
+  .corpo{padding:11px 16px 13px}
+  .selo{display:inline-block;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:800;letter-spacing:.5px;color:#fff}
+  .selo.cobre{background:linear-gradient(90deg,#9a3412,#c2703d)}
+  .selo.prata{background:linear-gradient(90deg,#64748b,#94a3b8)}
+  .selo.ouro{background:linear-gradient(90deg,#d97706,#f59e0b)}
+  .selo.diamante{background:linear-gradient(90deg,#0284c7,#A855F7)}
+  .card h2{font-size:16px;line-height:1.25;margin:8px 0 2px}
+  .selo-loja{display:inline-block;border-radius:99px;padding:4px 11px;font-size:12px;font-weight:700;background:#f1ebff;color:#5b21b6;border:1px solid #ddd0fb;margin-left:6px;vertical-align:top}
+  /* preço: linha 1 antigo riscado menor; linha 2 "por R$ X" grande + selo % ao lado, sem quebra */
+  .preco-antigo{margin-top:10px;color:#9a93ad;text-decoration:line-through;font-size:14px;white-space:nowrap}
+  .preco-linha{display:flex;align-items:center;gap:9px;flex-wrap:nowrap;white-space:nowrap;margin-top:1px}
+  .preco-novo{font-size:clamp(22px,7.2vw,29px);font-weight:800;color:#7c3aed;white-space:nowrap}
+  .preco-off{background:#fff1e6;color:#ea580c;border:1px solid #fdba74;border-radius:99px;
+    padding:3px 9px;font-size:14px;font-weight:800;white-space:nowrap}
+  .ver{display:block;text-align:center;margin-top:13px;background:linear-gradient(90deg,#A855F7,#FB923C);color:#fff;
+    text-decoration:none;font-size:17px;font-weight:800;border-radius:14px;padding:14px}
+  .compartilhar{display:block;text-align:center;margin-top:10px;background:#22c55e;color:#fff;text-decoration:none;
+    font-size:16px;font-weight:800;border-radius:14px;padding:13px}
+  .continuar{display:block;width:100%;margin-top:8px;background:none;border:0;color:#7c3aed;
+    font-size:15px;font-weight:700;padding:8px;cursor:pointer}
+  @media (prefers-reduced-motion:reduce){
+    #tutorial .dedo{animation:none}.card{animation:none}#barra-fill{transition:none}
+    .skeleton{animation:none}.foto{transition:none}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1><span class="roxo">MINA DO</span> <span class="laranja">GARIMPO</span></h1>
+    <button id="btn-som" aria-label="Ligar ou desligar o som">🔊</button>
+    <div id="sub">Arraste a lanterna e desenterre as ofertas escondidas</div>
+    <div id="mochila">
+      <div id="mochila-topo"><span>🎒</span><div id="barra"><div id="barra-fill"></div></div><span id="contador">0 de 20</span></div>
+      <div id="slots"></div>
+    </div>
+  </header>
+
+  <div id="palco">
+    <canvas id="mina"></canvas>
+    <div id="profundidade">⛏️ Profundidade: 0 m</div>
+    <div id="tutorial">
+      <div class="dedo">👆</div>
+      <p>Arraste o dedo para mover a lanterna</p>
+      <small>Brilhos escondidos guardam ofertas. Toque neles para desenterrar.</small>
+    </div>
+  </div>
+
+  <footer>
+    <a id="btn-catalogo" href="https://chat.whatsapp.com/K6ZAIwDifuX2151NAMDxQG?s=cl&p=a&iam=2" target="_blank" rel="noopener">Prefiro ver as ofertas no grupo</a>
+    <div id="aviso">Links de afiliado. Preços podem mudar. Atualizado em <span id="data-atualizacao"></span>.</div>
+    <div id="aviso-ontem" style="display:none;color:#ffb37a;font-size:11px;margin-top:1px">Ofertas de ontem. As novas chegam às 11h.</div>
+  </footer>
+</div>
+
+<div class="modal" id="modal-card">
+  <div class="card">
+    <div class="foto-wrap" id="m-foto-wrap">
+      <div class="skeleton" id="m-skeleton"></div>
+      <img class="foto" id="m-img" alt="">
+    </div>
+    <div class="fallback" id="m-fallback"><span class="inicial" id="m-fallback-inicial">?</span><span class="loja-nome" id="m-fallback-loja"></span></div>
+    <div class="corpo">
+      <span class="selo" id="m-selo"></span><span class="selo-loja" id="m-loja"></span>
+      <h2 id="m-nome"></h2>
+      <div class="preco-antigo" id="m-velho"></div>
+      <div class="preco-linha"><span class="preco-novo" id="m-novo"></span><span class="preco-off" id="m-off"></span></div>
+      <a class="ver" id="m-link" href="#" target="_blank" rel="noopener">Ver oferta</a>
+      <button class="continuar" id="m-fechar">Continuar garimpando ⛏️</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal-premio">
+  <div class="card">
+    <div class="foto-wrap" id="p-foto-wrap">
+      <div class="skeleton" id="p-skeleton"></div>
+      <img class="foto" id="p-img" alt="">
+    </div>
+    <div class="fallback" id="p-fallback"><span class="inicial" id="p-fallback-inicial">?</span><span class="loja-nome" id="p-fallback-loja"></span></div>
+    <div class="corpo">
+      <span class="selo diamante">🏆 VOCÊ ACHOU TODAS · OFERTA SURPRESA</span><span class="selo-loja" id="p-loja"></span>
+      <h2 id="p-nome"></h2>
+      <div class="preco-antigo" id="p-velho"></div>
+      <div class="preco-linha"><span class="preco-novo" id="p-novo"></span><span class="preco-off" id="p-off"></span></div>
+      <a class="ver" id="p-link" href="#" target="_blank" rel="noopener">Ver oferta surpresa</a>
+      <a class="compartilhar" id="p-compartilhar" href="#" target="_blank" rel="noopener">Compartilhar no grupo</a>
+      <button class="continuar" id="p-fechar">Voltar para a mina</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* =====================================================================
+   MINA DO GARIMPO — constantes de configuração
+   ===================================================================== */
+const LIGHT_RADIUS = 175;        // raio da lanterna (px). Brilho só aparece dentro dele.
+const MIN_DISCOUNT = 15;         // desconto mínimo (%) para entrar na mina
+const MAX_DISCOUNT_SUSPECT = 70; // desconto acima disso é preço "de" suspeito
+const MAX_OLD_RATIO = 3;         // preço "de" maior que 3x o atual é suspeito         // desconto mínimo (%) para um produto entrar na mina
+const TOTAL = 20;                // tesouros por dia
+const TIERS = [                  // faixas de desconto de cada tesouro
+  { nome:"cobre",    min:15, max:29,  cor:"#E08A4C", selo:"ACHADO DE COBRE" },
+  { nome:"prata",    min:30, max:44,  cor:"#C9D2DE", selo:"TESOURO DE PRATA" },
+  { nome:"ouro",     min:45, max:59,  cor:"#FBBF24", selo:"TESOURO DE OURO" },
+  { nome:"diamante", min:60, max:100, cor:"#7DD3FC", selo:"TESOURO DE DIAMANTE" },
+];
+const THUMB_MAX_PX = 240;        // maior lado das miniaturas embutidas (gerar_miniaturas.js)
+const STORE_COLORS = {           // cor do fallback por loja (inicial grande)
+  "Amazon":"#FF9900", "Magalu":"#0086FF", "Mercado Livre":"#FFE600",
+  "Shopee":"#EE4D2D", "Decathlon":"#0082C3", "Mizuno":"#003DA5",
+  "Soldiers Nutrition":"#16A34A", "Monte Carlo Jóias":"#7C3AED",
+  "Lauri Esporte":"#0E7490", "Fossil":"#57534E", "PUMA":"#111827",
+};
+const STORE_COLOR_PADRAO = "#A855F7";
+const GRUPO_WHATSAPP = "https://chat.whatsapp.com/K6ZAIwDifuX2151NAMDxQG?s=cl&p=a&iam=2";
+const reduzMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Os 20 produtos do dia, embutidos pelo montar_jogo.js com a mesma
+   seleção do robô de WhatsApp (selecao.js). */
+const PRODUTOS_DO_DIA = /*PRODUTOS_DO_DIA*/;
+/* Miniaturas base64 dos 20 do dia (gerar_miniaturas.js -> thumbs.json).
+   Nenhuma imagem externa é requisitada pelo jogo. */
+const THUMBS = /*THUMBS*/;
+/* Data de geração desta edição (Brasília), embutida pelo montar_jogo.js. */
+const DATA_DO_JOGO = /*DATA_DO_JOGO*/;
+
+/* ---------- utilidades ---------- */
+function fmtBRL(n){ /* "R$ 1.949,00" sem Intl (evita espaço estranho) */
+  const s = Number(n).toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return "R$ " + s;
+}
+function desconto(p){ return (p.old && p.price && p.old > p.price) ? Math.round((1 - p.price / p.old) * 100) : 0; }
+function tierDe(d){
+  return TIERS.find(t => d >= t.min && d <= t.max) || TIERS[0];
+}
+/* Data vigente da mina: Brasília (America/Sao_Paulo), reinicia todo dia às 12h. */
+function dataDaMina(){
+  const partes = new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",
+    year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",hourCycle:"h23"})
+    .formatToParts(new Date()).reduce((a,p)=>(a[p.type]=p.value,a),{});
+  let d = new Date(Date.UTC(+partes.year, +partes.month - 1, +partes.day));
+  if (+partes.hour < 12) d = new Date(d.getTime() - 86400000);
+  return d.toISOString().slice(0,10);
+}
+const HOJE = dataDaMina();
+
+/* Quanto mais fundo, maior o desconto. */
+const PRODUTOS = PRODUTOS_DO_DIA.slice().sort((a,b)=>desconto(a)-desconto(b));
+
+function comUTM(url){
+  const [base, hash] = String(url).split("#");
+  const sep = base.includes("?") ? "&" : "?";
+  const utm = "utm_source=mina&utm_medium=jogo&utm_campaign=" + HOJE;
+  return base + sep + utm + (hash ? "#" + hash : "");
+}
+/* Registro só acontece no clique que sai para o link externo. */
+function track(id, tier, store){
+  console.log("[mina] clique", {id, tier, store, data: HOJE});
+}
+
+/* ---------- foto do produto: miniatura base64 embutida ---------- */
+function mostrarFoto(prefixo, p){
+  const wrap = document.getElementById(prefixo+"-foto-wrap");
+  const img = document.getElementById(prefixo+"-img");
+  const skeleton = document.getElementById(prefixo+"-skeleton");
+  const fb = document.getElementById(prefixo+"-fallback");
+  const thumb = THUMBS[p.id];
+  if (thumb){
+    wrap.style.display = "block"; fb.style.display = "none";
+    img.alt = p.name;
+    skeleton.style.display = "block";            /* skeleton enquanto decodifica */
+    img.classList.remove("carregou");
+    img.onload = ()=>{ skeleton.style.display = "none"; img.classList.add("carregou"); };
+    img.onerror = ()=>mostrarFallbackLoja(prefixo, p);
+    img.src = thumb;
+  } else {
+    mostrarFallbackLoja(prefixo, p);
+  }
+}
+/* fallback compacto (máx. 80px): quadrado com a cor da loja e a inicial grande */
+function mostrarFallbackLoja(prefixo, p){
+  const wrap = document.getElementById(prefixo+"-foto-wrap");
+  const fb = document.getElementById(prefixo+"-fallback");
+  wrap.style.display = "none"; fb.style.display = "flex";
+  const inicial = document.getElementById(prefixo+"-fallback-inicial");
+  inicial.textContent = (p.store || "?").trim().charAt(0).toUpperCase();
+  inicial.style.background = STORE_COLORS[p.store] || STORE_COLOR_PADRAO;
+  document.getElementById(prefixo+"-fallback-loja").textContent = p.store || "Loja parceira";
+}
+
+/* ---------- som de pedra quebrando (WebAudio, sem arquivo) ---------- */
+let somLigado = !reduzMovimento;   // desligado por padrão com prefers-reduced-motion
+const btnSom = document.getElementById("btn-som");
+function atualizarBtnSom(){ btnSom.textContent = somLigado ? "🔊" : "🔇"; }
+btnSom.onclick = ()=>{ somLigado = !somLigado; atualizarBtnSom(); };
+atualizarBtnSom();
+let audioCtx = null;
+function somPedra(){
+  if (!somLigado) return;
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const t = audioCtx.currentTime;
+    const dur = 0.22, buffer = audioCtx.createBuffer(1, audioCtx.sampleRate * dur, audioCtx.sampleRate);
+    const dados = buffer.getChannelData(0);
+    for (let i = 0; i < dados.length; i++)
+      dados[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / dados.length, 2.2);
+    const fonte = audioCtx.createBufferSource(); fonte.buffer = buffer;
+    const filtro = audioCtx.createBiquadFilter(); filtro.type = "lowpass";
+    filtro.frequency.setValueAtTime(2600, t);
+    filtro.frequency.exponentialRampToValueAtTime(240, t + dur);
+    const ganho = audioCtx.createGain();
+    ganho.gain.setValueAtTime(0.5, t);
+    ganho.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    fonte.connect(filtro).connect(ganho).connect(audioCtx.destination);
+    fonte.start(t);
+  }catch(e){ /* sem áudio, segue o jogo */ }
+}
+
+/* ---------- estado ---------- */
+const palco = document.getElementById("palco");
+const canvas = document.getElementById("mina");
+const ctx = canvas.getContext("2d");
+let W = 0, H = 0, DPR = 1, MUNDO = 0;
+let camY = 0;
+let alvo = {x:0, y:0}, luz = {x:0, y:0};
+let arrastando = false, ultimoToque = null, moveu = 0;
+const achados = new Set();
+let particulas = [], poeira = [], quebra = null;
+
+let semente = HOJE.split("").reduce((a,c)=>a*31 + c.charCodeAt(0), 7);
+function rnd(){ semente = (semente * 9301 + 49297) % 233280; return semente / 233280; }
+
+const brilhos = PRODUTOS.map((p,i)=>{
+  const d = desconto(p), tier = tierDe(d);
+  return { p, i, d, tier,
+           fx: 0.14 + rnd() * 0.72,
+           fy: 0.05 + (i / PRODUTOS.length) * 0.90 + (rnd() - .5) * 0.025,
+           fase: rnd() * Math.PI * 2, perto: false, vibrou: false };
+});
+
+/* ---------- cenário pré-renderizado ---------- */
+let cenario = null;
+function desenharCenario(){
+  cenario = document.createElement("canvas");
+  cenario.width = Math.max(1, W * DPR); cenario.height = Math.max(1, MUNDO * DPR);
+  const c = cenario.getContext("2d"); c.scale(DPR, DPR);
+  const g = c.createLinearGradient(0,0,0,MUNDO);
+  g.addColorStop(0,"#1d1236"); g.addColorStop(.45,"#140b28"); g.addColorStop(1,"#0a0518");
+  c.fillStyle = g; c.fillRect(0,0,W,MUNDO);
+  let s = 12345; const r = ()=>{ s=(s*9301+49297)%233280; return s/233280; };
+  for (let i=0;i<2600;i++){
+    const x=r()*W, y=r()*MUNDO, raio=1+r()*3.2, tom=r();
+    c.fillStyle = tom<.5 ? "rgba(120,100,170,.16)" : (tom<.8 ? "rgba(60,44,102,.28)" : "rgba(168,85,247,.12)");
+    c.beginPath(); c.arc(x,y,raio,0,7); c.fill();
+  }
+  c.strokeStyle="rgba(0,0,0,.4)"; c.lineWidth=1.4;
+  for (let i=0;i<70;i++){
+    let x=r()*W, y=r()*MUNDO; c.beginPath(); c.moveTo(x,y);
+    for (let j=0;j<5;j++){ x+=(r()-.5)*46; y+=r()*34; c.lineTo(x,y); }
+    c.stroke();
+  }
+  for (let i=0;i<26;i++){
+    let x=r()*W, y=r()*MUNDO;
+    c.strokeStyle = i%3 ? "rgba(168,85,247,.30)" : "rgba(251,146,60,.30)";
+    c.lineWidth = 1.6 + r()*1.8; c.shadowColor = c.strokeStyle; c.shadowBlur = 7;
+    c.beginPath(); c.moveTo(x,y);
+    for (let j=0;j<6;j++){ x+=(r()-.5)*60; y+=26+r()*40; c.lineTo(x,y); }
+    c.stroke(); c.shadowBlur = 0;
+  }
+  const viga = (x)=>{
+    const grad = c.createLinearGradient(x,0,x+26,0);
+    grad.addColorStop(0,"#4a2c14"); grad.addColorStop(.5,"#6d4423"); grad.addColorStop(1,"#3c2410");
+    c.fillStyle = grad; c.fillRect(x,0,26,MUNDO);
+    c.strokeStyle="rgba(0,0,0,.35)"; c.lineWidth=1;
+    for (let y=0;y<MUNDO;y+=90){ c.beginPath(); c.moveTo(x,y+r()*20); c.lineTo(x+26,y+14+r()*20); c.stroke(); }
+  };
+  viga(0); viga(W-26);
+  for (let y=210; y<MUNDO; y+=430){
+    const grad = c.createLinearGradient(0,y,0,y+24);
+    grad.addColorStop(0,"#5d3a1d"); grad.addColorStop(1,"#3c2410");
+    c.fillStyle = grad; c.fillRect(0,y,W,24);
+    c.fillStyle = "rgba(0,0,0,.45)";
+    [13, W-13].forEach(x=>{ c.beginPath(); c.arc(x,y+12,4,0,7); c.fill(); });
+  }
+  c.fillStyle = "rgba(251,146,60,.9)";
+  c.font = "700 15px system-ui"; c.textAlign = "center";
+  c.fillText("⛏️ Fundo da mina — os maiores descontos ficam aqui", W/2, MUNDO - 26);
+}
+function redimensionar(){
+  const r = palco.getBoundingClientRect();
+  DPR = Math.min(2, devicePixelRatio || 1);
+  W = r.width; H = r.height; MUNDO = Math.round(H * 3.4);
+  canvas.width = W * DPR; canvas.height = H * DPR;
+  if (!alvo.x){ alvo = {x:W/2, y:H*.42}; luz = {...alvo}; }
+  desenharCenario();
+}
+addEventListener("resize", redimensionar);
+
+for (let i=0;i<55;i++) poeira.push({x:Math.random(), y:Math.random(), r:.8+Math.random()*1.8,
+                                    vx:(Math.random()-.5)*.008, vy:-.004-Math.random()*.01, a:.12+Math.random()*.3});
+
+/* ---------- desenho ---------- */
+function estrela(c,x,y,raio,cor,alpha){
+  c.save(); c.globalAlpha = alpha; c.fillStyle = cor;
+  c.shadowColor = cor; c.shadowBlur = 18;
+  c.beginPath();
+  c.moveTo(x, y-raio); c.quadraticCurveTo(x, y, x+raio, y);
+  c.quadraticCurveTo(x, y, x, y+raio); c.quadraticCurveTo(x, y, x-raio, y);
+  c.quadraticCurveTo(x, y, x, y-raio); c.fill(); c.restore();
+}
+function desenhar(agora){
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  ctx.clearRect(0,0,W,H);
+  if (cenario) ctx.drawImage(cenario, 0, -camY, W, MUNDO);
+  poeira.forEach(p=>{
+    if (!reduzMovimento){ p.x+=p.vx/60; p.y+=p.vy/60;
+      if (p.y<-.02){p.y=1.02;p.x=Math.random();} if (p.x<0)p.x=1; if (p.x>1)p.x=0; }
+    ctx.globalAlpha = p.a; ctx.fillStyle = "#e8defc";
+    ctx.beginPath(); ctx.arc(p.x*W, p.y*H, p.r, 0, 7); ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+
+  /* brilhos: invisíveis fora do raio da lanterna, opacidade pela distância */
+  brilhos.forEach(b=>{
+    const x = b.fx*W, y = b.fy*MUNDO - camY;
+    if (y < -60 || y > H+60) return;
+    const dist = Math.hypot(x-luz.x, y-luz.y);
+    const dentro = Math.max(0, 1 - dist / LIGHT_RADIUS);   /* 1 no centro, 0 na borda */
+    b.perto = dist < 100;
+    if (b.perto && !b.vibrou && !achados.has(b.i)){
+      b.vibrou = true;
+      if (navigator.vibrate) navigator.vibrate(15);
+    }
+    if (!b.perto) b.vibrou = false;
+    if (achados.has(b.i)){
+      if (dentro <= 0) return;
+      estrela(ctx,x,y,10,"#34d399",dentro*.9);
+      ctx.fillStyle="#34d399"; ctx.font="700 12px system-ui"; ctx.textAlign="center";
+      ctx.globalAlpha=dentro; ctx.fillText("✓",x,y+24); ctx.globalAlpha=1;
+      return;
+    }
+    if (dentro <= 0) return;                               /* escondido de verdade */
+    const pulso = reduzMovimento ? 1 : 1 + Math.sin(agora/280 + b.fase)*.18;
+    const escala = (0.45 + dentro*0.75) * (b.perto ? 1.4 : 1) * pulso;
+    /* tamanhos parecidos entre tiers: só a cor muda */
+    estrela(ctx,x,y,16*escala,b.tier.cor,Math.pow(dentro,1.4));
+  });
+
+  if (quebra){
+    const t = (agora - quebra.inicio) / 620;
+    if (t >= 1){ const b = quebra.brilho; quebra = null; abrirCard(b); }
+    else particulas.forEach(pt=>{
+      const x = quebra.x + pt.vx*t*130, y = quebra.y + pt.vy*t*130 + t*t*150;
+      ctx.globalAlpha = 1-t; ctx.fillStyle = pt.cor;
+      ctx.beginPath(); ctx.arc(x,y,pt.r*(1-t*.5),0,7); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+  }
+
+  /* escuridão quase preta fora da lanterna */
+  const g = ctx.createRadialGradient(luz.x,luz.y,LIGHT_RADIUS*.22,luz.x,luz.y,LIGHT_RADIUS*1.55);
+  g.addColorStop(0,"rgba(2,1,7,0)");
+  g.addColorStop(.5,"rgba(2,1,7,.42)");
+  g.addColorStop(.8,"rgba(2,1,7,.96)");
+  g.addColorStop(1,"rgba(1,0,5,.995)");
+  ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+  const halo = ctx.createRadialGradient(luz.x,luz.y,0,luz.x,luz.y,LIGHT_RADIUS);
+  halo.addColorStop(0,"rgba(251,191,36,.20)"); halo.addColorStop(1,"rgba(251,191,36,0)");
+  ctx.fillStyle = halo; ctx.fillRect(0,0,W,H);
+
+  document.getElementById("profundidade").textContent =
+    "⛏️ Profundidade: " + Math.round((camY + luz.y) / Math.max(1,MUNDO) * 120) + " m";
+}
+function loop(agora){
+  const k = reduzMovimento ? 1 : 0.16;
+  luz.x += (alvo.x - luz.x) * k;
+  luz.y += (alvo.y - luz.y) * k;
+  if (arrastando){
+    if (alvo.y > H - 95) camY = Math.min(MUNDO - H, camY + 7);
+    if (alvo.y < 95) camY = Math.max(0, camY - 7);
+  }
+  desenhar(agora);
+  requestAnimationFrame(loop);
+}
+
+/* ---------- interação ---------- */
+function posicao(e){
+  const r = palco.getBoundingClientRect();
+  return {x: e.clientX - r.left, y: e.clientY - r.top};
+}
+palco.addEventListener("pointerdown", e=>{
+  arrastando = true; moveu = 0; ultimoToque = posicao(e); alvo = {...ultimoToque};
+  palco.setPointerCapture(e.pointerId); esconderTutorial();
+});
+palco.addEventListener("pointermove", e=>{
+  if (!arrastando) return;
+  const p = posicao(e);
+  moveu += Math.abs(p.x-ultimoToque.x) + Math.abs(p.y-ultimoToque.y);
+  ultimoToque = p; alvo = p;
+});
+palco.addEventListener("pointerup", e=>{
+  arrastando = false;
+  if (moveu > 14) return;
+  const p = posicao(e);
+  let melhor = null, melhorDist = 52;
+  brilhos.forEach(b=>{
+    if (achados.has(b.i)) return;
+    const x = b.fx*W, y = b.fy*MUNDO - camY;
+    const d = Math.hypot(x-p.x, y-p.y);
+    const dLuz = Math.hypot(x-luz.x, y-luz.y);
+    if (d < melhorDist && dLuz < LIGHT_RADIUS){ melhor = b; melhorDist = d; }
+  });
+  if (melhor) quebrarPedra(melhor);
+});
+palco.addEventListener("wheel", e=>{
+  e.preventDefault();
+  camY = Math.max(0, Math.min(MUNDO - H, camY + e.deltaY));
+}, {passive:false});
+
+function quebrarPedra(b){
+  somPedra();
+  if (navigator.vibrate) navigator.vibrate([25,40,25]);
+  const cores = [b.tier.cor, "#A855F7", "#FB923C", "#e8defc"];
+  particulas = Array.from({length:26},()=>({
+    vx:(Math.random()-.5)*2, vy:-Math.random()*1.4-.2,
+    r:2+Math.random()*4.5, cor:cores[Math.floor(Math.random()*cores.length)]
+  }));
+  if (reduzMovimento){ abrirCard(b); return; }
+  quebra = {brilho:b, x:b.fx*W, y:b.fy*MUNDO - camY, inicio:performance.now()};
+}
+
+/* ---------- mochila / progresso ---------- */
+const slotsEl = document.getElementById("slots");
+PRODUTOS.forEach(()=>{ const s=document.createElement("div"); s.className="slot"; s.textContent="?"; slotsEl.appendChild(s); });
+function atualizarMochila(){
+  document.getElementById("contador").textContent = achados.size + " de " + TOTAL;
+  document.getElementById("barra-fill").style.width = (achados.size / TOTAL * 100) + "%";
+}
+
+/* ---------- card do produto ---------- */
+function preencherCard(prefixo, p){
+  mostrarFoto(prefixo, p);
+  document.getElementById(prefixo+"-nome").textContent = p.name;
+  const seloLoja = document.getElementById(prefixo+"-loja");
+  seloLoja.textContent = p.store || "";
+  seloLoja.style.display = p.store ? "" : "none";
+  const d = desconto(p);
+  document.getElementById(prefixo+"-velho").textContent = d > 0 ? "de " + fmtBRL(p.old) : "";
+  document.getElementById(prefixo+"-novo").textContent = (d > 0 ? "por " : "") + fmtBRL(p.price);
+  const off = document.getElementById(prefixo+"-off");
+  off.textContent = d > 0 ? "-" + d + "%" : "";
+  off.style.display = d > 0 ? "" : "none";
+  const link = document.getElementById(prefixo+"-link");
+  link.href = comUTM(p.url);
+  link.onclick = ()=>track(p.id, tierDe(d).nome, p.store);
+}
+function abrirCard(b){
+  const p = b.p;
+  if (!achados.has(b.i)){
+    achados.add(b.i);
+    const slot = slotsEl.children[achados.size - 1];
+    slot.textContent = "";
+    if (THUMBS[p.id]){
+      const mini = document.createElement("img");
+      mini.alt = p.name;
+      mini.onerror = ()=>{ slot.textContent = (p.store || "?").charAt(0).toUpperCase(); };
+      mini.src = THUMBS[p.id];
+      slot.appendChild(mini);
+    } else {
+      slot.textContent = (p.store || "?").charAt(0).toUpperCase();
+      slot.style.background = STORE_COLORS[p.store] || STORE_COLOR_PADRAO;
+      slot.style.color = "#fff"; slot.style.fontWeight = "800";
+    }
+    atualizarMochila();
+  }
+  const selo = document.getElementById("m-selo");
+  selo.textContent = "✦ " + b.tier.selo; selo.className = "selo " + b.tier.nome;
+  preencherCard("m", p);
+  document.getElementById("modal-card").classList.add("aberto");
+}
+document.getElementById("m-fechar").onclick = ()=>{
+  document.getElementById("modal-card").classList.remove("aberto");
+  if (achados.size === TOTAL) abrirPremio();
+};
+
+/* ---------- conclusão: oferta surpresa + compartilhar ---------- */
+function abrirPremio(){
+  const surpresa = PRODUTOS[PRODUTOS.length - 1];   /* maior desconto, fundo da mina */
+  preencherCard("p", surpresa);
+  const texto = "⛏️ Garimpei as " + TOTAL + " ofertas escondidas na Mina do Garimpo e achei tesouro de até " +
+    desconto(surpresa) + "% OFF! Entra no grupo pra receber as ofertas todo dia: " + GRUPO_WHATSAPP;
+  document.getElementById("p-compartilhar").href = "https://wa.me/?text=" + encodeURIComponent(texto);
+  document.getElementById("modal-premio").classList.add("aberto");
+}
+document.getElementById("p-fechar").onclick = ()=>
+  document.getElementById("modal-premio").classList.remove("aberto");
+document.querySelectorAll(".modal").forEach(m=>{
+  m.addEventListener("click", e=>{ if (e.target === m) m.classList.remove("aberto"); });
+});
+
+/* ---------- tutorial ---------- */
+const tutorial = document.getElementById("tutorial");
+let tutorialVisivel = true;
+function esconderTutorial(){
+  if (!tutorialVisivel) return;
+  tutorialVisivel = false;
+  tutorial.style.transition = "opacity .4s"; tutorial.style.opacity = "0";
+  setTimeout(()=>tutorial.remove(), 420);
+  try{ localStorage.setItem("mina-tutorial-visto","1"); }catch(e){}
+}
+try{
+  if (localStorage.getItem("mina-tutorial-visto")){ tutorial.remove(); tutorialVisivel = false; }
+}catch(e){}
+if (tutorialVisivel) setTimeout(esconderTutorial, 3000);
+
+document.getElementById("data-atualizacao").textContent =
+  DATA_DO_JOGO.split("-").reverse().join("/");  /* AAAA-MM-DD -> DD/MM/AAAA */
+if (DATA_DO_JOGO !== HOJE)   /* edição antiga ainda no ar */
+  document.getElementById("aviso-ontem").style.display = "block";
+redimensionar();
+atualizarMochila();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

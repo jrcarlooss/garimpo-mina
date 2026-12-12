@@ -1,0 +1,1 @@
+{"dependencies":{"sharp":"^0.35.6"},"description":"Mina do Garimpo: mini jogo mobile que revela as 20 ofertas do dia. Publicado no GitHub Pages.","engines":{"node":">=20"},"name":"garimpo-mina","private":true,"scripts":{"gerar":"node gerar_miniaturas.js","montar":"node montar_jogo.js"},"version":"1.0.0"}
