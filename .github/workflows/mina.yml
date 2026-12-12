@@ -35,6 +35,8 @@ jobs:
         run: node gerar_miniaturas.js
       - name: Montar o jogo (embute thumbs.json e os 20 produtos)
         run: node montar_jogo.js
+      - name: Gerar dados do catálogo completo
+        run: node gerar_catalogo.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
