@@ -49,7 +49,10 @@
     border:1px solid rgba(251,146,60,.5);color:#ffb37a;border-radius:99px;padding:4px 11px;
     font-size:12px;font-weight:700;pointer-events:none}
   footer{padding:6px 14px calc(6px + env(safe-area-inset-bottom));background:#0b0714;z-index:5;text-align:center}
-  #btn-catalogo{color:#a99bc9;font-size:13px;text-decoration:underline;padding:3px}
+  #btn-catalogo{color:#d8ccff;font-size:14px;text-decoration:underline;padding:10px;display:inline-block}
+  #btn-catalogo.destaque{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    min-height:48px;background:#A855F7;color:#fff;font-weight:800;font-size:16px;text-decoration:none;
+    border:2px solid #FB923C;border-radius:14px;margin-top:10px}
   #aviso{color:#6f6390;font-size:11px;margin-top:1px}
 
   /* tutorial */
@@ -126,7 +129,7 @@
   </div>
 
   <footer>
-    <a id="btn-catalogo" href="#" target="_blank" rel="noopener">Ver catálogo completo</a>
+    <a id="btn-catalogo" href="#" target="_blank" rel="noopener">Ver o catálogo completo</a>
     <div id="aviso">Links de afiliado. Preços podem mudar. Atualizado em <span id="data-atualizacao"></span>.</div>
     <div id="aviso-ontem" style="display:none;color:#ffb37a;font-size:11px;margin-top:1px">Ofertas de ontem. As novas chegam às 11h.</div>
   </footer>
@@ -555,6 +558,7 @@ function abrirCard(b){
 }
 document.getElementById("m-fechar").onclick = ()=>{
   document.getElementById("modal-card").classList.remove("aberto");
+  if (achados.size >= 1) destacarCatalogo();
   if (achados.size === TOTAL) abrirPremio();
 };
 
@@ -592,7 +596,13 @@ document.getElementById("data-atualizacao").textContent =
   DATA_DO_JOGO.split("-").reverse().join("/");  /* AAAA-MM-DD -> DD/MM/AAAA */
 if (DATA_DO_JOGO < HOJE)   /* edição antiga ainda no ar (a das 11h já é a de hoje) */
   document.getElementById("aviso-ontem").style.display = "block";
-document.getElementById("btn-catalogo").href = CATALOGO_URL;
+const btnCatalogo = document.getElementById("btn-catalogo");
+btnCatalogo.href = CATALOGO_URL + "?utm_source=mina&utm_medium=jogo&utm_campaign=catalogo";
+btnCatalogo.addEventListener("click", ()=>track("catalogo", "", "", "jogo_botao_catalogo"));
+function destacarCatalogo(){
+  btnCatalogo.classList.add("destaque");
+  btnCatalogo.textContent = "☰ Ver todas as ofertas";
+}
 redimensionar();
 atualizarMochila();
 requestAnimationFrame(loop);
