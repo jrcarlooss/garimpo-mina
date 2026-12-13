@@ -15,7 +15,7 @@
    ===================================================================== */
 const fs = require("fs");
 const path = require("path");
-const { todayBRT, selecionarDetalhado } = require("./selecao");
+const { todayBRT, selecionarJogo } = require("./selecao");
 
 const MIN_FOTOS = 15;   // mínimo de miniaturas para publicar
 
@@ -55,7 +55,7 @@ if (qtdFotos < MIN_FOTOS)
 
 const bruto = JSON.parse(fs.readFileSync(PRODUCTS_FILE, "utf8"));
 const products = Array.isArray(bruto) ? bruto : (bruto.products || bruto.items || []);
-const { picked, descartados } = selecionarDetalhado(products, dateStr);
+const { picked, descartados } = selecionarJogo(products, dateStr);
 /* sem o campo img: nenhuma URL de imagem externa vai para o HTML */
 const produtosDoDia = picked.map(p => ({
   id: p.id, name: p.name, price: p.price, old: p.old,

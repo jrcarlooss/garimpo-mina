@@ -90,8 +90,42 @@ function pickProducts(products, dateStr) {
   return selecionarDetalhado(products, dateStr).picked;
 }
 
+/* Seleção do JOGO (pedido do Carlos em 13/12/2026): 8 diamantes
+   (60-69%), 8 ouros (45-59%) e 20 abaixo disso (prata/cobre),
+   total 36 tesouros, com rodízio diário dentro de cada faixa.
+   Tesouro LENDÁRIO (acima do diamante): produto marcado lendario:true
+   com desconto >= 70% confirmado pelo histórico de preços do caçador
+   (não pelo "de" da loja); entra primeiro, fora da cota. O robô do
+   WhatsApp continua com os 20 de selecionarDetalhado. */
+const COTAS_JOGO = [ { min: 60, max: 69, qtd: 8 },
+                     { min: 45, max: 59, qtd: 8 },
+                     { min: 15, max: 44, qtd: 20 } ];
+function selecionarJogo(products, dateStr) {
+  const elegiveis = products.map(p => ({ ...normalizar(p), lendario: p.lendario === true }))
+    .filter(p => p.price > 0 && p.img && String(p.img).startsWith("http"));
+  const epoch = Date.UTC(2026, 0, 1);
+  const dayIndex = Math.floor((new Date(dateStr + "T12:00:00-03:00").getTime() - epoch) / 86400000);
+  const ordenar = arr => arr.sort((a, b) => {
+    if (a.affiliate !== b.affiliate) return a.affiliate ? -1 : 1;
+    const d = desconto(b) - desconto(a);
+    return d !== 0 ? d : a.price - b.price;
+  });
+  const picked = [];
+  const lendarios = ordenar(elegiveis.filter(p => p.lendario && desconto(p) >= 70));
+  if (lendarios.length) picked.push(lendarios[0]);
+  for (const cota of COTAS_JOGO) {
+    const faixa = ordenar(elegiveis.filter(p => !suspeito(p) &&
+      desconto(p) >= cota.min && desconto(p) <= cota.max && !picked.includes(p)));
+    if (!faixa.length) continue;
+    const start = ((dayIndex * cota.qtd) % faixa.length + faixa.length) % faixa.length;
+    for (let i = 0; i < Math.min(cota.qtd, faixa.length); i++)
+      picked.push(faixa[(start + i) % faixa.length]);
+  }
+  return { picked, descartados: [] };
+}
+
 module.exports = {
   TOTAL, POOL_SIZE, MIN_DISCOUNT, MAX_DISCOUNT_SUSPECT, MAX_OLD_RATIO,
-  desconto, discount: desconto, suspeito, todayBRT, dataDaMina,
-  normalizar, selecionarDetalhado, pickProducts,
+  COTAS_JOGO, desconto, discount: desconto, suspeito, todayBRT, dataDaMina,
+  normalizar, selecionarDetalhado, selecionarJogo, pickProducts,
 };

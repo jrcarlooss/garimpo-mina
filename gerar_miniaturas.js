@@ -19,7 +19,7 @@ const path = require("path");
 
 /* ---------- constantes (as mesmas do jogo) ---------- */
 const { MIN_DISCOUNT, MAX_DISCOUNT_SUSPECT, MAX_OLD_RATIO, TOTAL,
-        desconto, todayBRT, selecionarDetalhado } = require("./selecao");
+        desconto, todayBRT, selecionarJogo } = require("./selecao");
 const THUMB_MAX_PX = 240;     // maior lado da miniatura
 const THUMB_QUALITY = 70;     // qualidade JPEG
 const THUMB_MAX_KB = 12;      // meta de peso por foto
@@ -105,7 +105,7 @@ async function miniatura(buf) {
   const dateStr = args.date || todayBRT(); // workflow das 11h pre-monta a edicao que vale a partir das 12h de hoje
   const bruto = JSON.parse(fs.readFileSync(PRODUCTS_FILE, "utf8"));
   const products = Array.isArray(bruto) ? bruto : (bruto.products || bruto.items || []);
-  const { picked: doDia, descartados } = selecionarDetalhado(products, dateStr);
+  const { picked: doDia, descartados } = selecionarJogo(products, dateStr);
   if (descartados.length) {
     console.log("Descartados por preço \"de\" suspeito (old > " + MAX_OLD_RATIO +
                 "x price ou desconto > " + MAX_DISCOUNT_SUSPECT + "%):");

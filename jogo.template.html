@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Mina do Garimpo</title>
-<meta name="description" content="Arraste a lanterna, ache os brilhos escondidos e desenterre as 20 ofertas do dia.">
+<meta name="description" content="Arraste a lanterna, ache os brilhos escondidos e desenterre as 36 ofertas do dia.">
 <link rel="canonical" href="https://minadogarimpo.com.br/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mina do Garimpo">
-<meta property="og:description" content="Arraste a lanterna, ache os brilhos escondidos e desenterre as 20 ofertas do dia.">
+<meta property="og:description" content="Arraste a lanterna, ache os brilhos escondidos e desenterre as 36 ofertas do dia.">
 <meta property="og:url" content="https://minadogarimpo.com.br/">
 <meta property="og:image" content="https://minadogarimpo.com.br/preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mina do Garimpo">
-<meta name="twitter:description" content="Arraste a lanterna e desenterre as 20 ofertas do dia.">
+<meta name="twitter:description" content="Arraste a lanterna e desenterre as 36 ofertas do dia.">
 <meta name="twitter:image" content="https://minadogarimpo.com.br/preview.png">
 
 <style>
@@ -130,7 +130,7 @@
     <button id="btn-som" aria-label="Ligar ou desligar o som">🔊</button>
     <div id="sub">Arraste a lanterna e desenterre as ofertas escondidas</div>
     <div id="mochila">
-      <div id="mochila-topo"><span>🎒</span><div id="barra"><div id="barra-fill"></div></div><span id="contador">0 de 20</span></div>
+      <div id="mochila-topo"><span>🎒</span><div id="barra"><div id="barra-fill"></div></div><span id="contador">0 de 36</span></div>
       <div id="slots"></div>
     </div>
   </header>
@@ -153,7 +153,7 @@
       <div class="passo"><span>🔦</span>Arraste o dedo para mover a lanterna.</div>
       <div class="passo"><span>✨</span>Os brilhos escondidos guardam as ofertas.</div>
       <div class="passo"><span>⛏️</span>Toque no brilho para desenterrar. Quanto mais fundo, maior o desconto.</div>
-      <div class="final">20 ofertas novas por dia.</div>
+      <div class="final">36 ofertas novas por dia.</div>
       <button id="btn-entendi">Entendi</button>
     </div>
   </div>
@@ -211,12 +211,13 @@ const LIGHT_RADIUS = 175;        // raio da lanterna (px). Brilho só aparece de
 const MIN_DISCOUNT = 15;         // desconto mínimo (%) para entrar na mina
 const MAX_DISCOUNT_SUSPECT = 70; // desconto acima disso é preço "de" suspeito
 const MAX_OLD_RATIO = 3;         // preço "de" maior que 3x o atual é suspeito         // desconto mínimo (%) para um produto entrar na mina
-const TOTAL = 20;                // tesouros por dia
+const TOTAL = 36;                // tesouros por dia
 const TIERS = [                  // faixas de desconto de cada tesouro
   { nome:"cobre",    min:15, max:29,  cor:"#E08A4C", selo:"ACHADO DE COBRE" },
   { nome:"prata",    min:30, max:44,  cor:"#C9D2DE", selo:"TESOURO DE PRATA" },
   { nome:"ouro",     min:45, max:59,  cor:"#FBBF24", selo:"TESOURO DE OURO" },
-  { nome:"diamante", min:60, max:100, cor:"#7DD3FC", selo:"TESOURO DE DIAMANTE" },
+  { nome:"diamante", min:60, max:69,  cor:"#7DD3FC", selo:"TESOURO DE DIAMANTE" },
+  { nome:"lendario", min:70, max:100, cor:"#F472B6", selo:"TESOURO LENDÁRIO" },
 ];
 const THUMB_MAX_PX = 240;        // maior lado das miniaturas embutidas (gerar_miniaturas.js)
 const STORE_COLORS = {           // cor do fallback por loja (inicial grande)
