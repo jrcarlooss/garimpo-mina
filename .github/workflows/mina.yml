@@ -37,6 +37,8 @@ jobs:
         run: node montar_jogo.js
       - name: Gerar dados do catálogo completo
         run: node gerar_catalogo.js
+      - name: Gerar robots.txt e sitemap.xml
+        run: node gerar_seo.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
