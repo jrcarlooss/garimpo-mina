@@ -25,12 +25,79 @@
 
   /* ---------- topo compacto (máx. ~20% da tela) ---------- */
   header{padding:7px 12px 7px;background:linear-gradient(180deg,#170d2e,#0b0714);z-index:5;position:relative}
-  h1{font-size:19px;letter-spacing:.4px;text-align:center;line-height:1.1}
+  h1{font-size:clamp(15px,4.6vw,19px);white-space:nowrap;padding:0 118px 0 8px;letter-spacing:.4px;text-align:center;line-height:1.1}
   h1 .roxo{color:#A855F7} h1 .laranja{color:#FB923C}
-  #sub{text-align:center;color:#cfc4ea;font-size:12px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #sub{text-align:center;padding:0 8px;color:#cfc4ea;font-size:12px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #btn-som,#btn-ajuda{position:absolute;top:7px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);
     color:#fff;border-radius:99px;width:32px;height:32px;font-size:15px;cursor:pointer;padding:0}
   #btn-som{right:10px}
+  #btn-pular{position:absolute;top:7px;right:90px;width:32px;height:32px;padding:0;font-size:13px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:99px;cursor:pointer}
+  #btn-pular::after{content:"";position:absolute;inset:-6px}
+  #btn-pular[aria-pressed="true"]{background:#A855F7}
+  /* ===== Revelação "walkout" — CSS copiado da referência aprovada
+     (revelacao_walkout_referencia.html), classes e valores iguais.
+     Desvios forçados: seletores escopados em #st (o jogo já tinha .card
+     do modal de ajuda/prêmio) e #st vira camada fixa de tela cheia
+     (na referência é um palco de 540px dentro da página de demonstração). */
+  #st{--c:#38BDF8;--c2:#A855F7;position:fixed;inset:0;margin:0 auto;max-width:430px;z-index:40;display:none;border-radius:0;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#2b1757 0,#0c0818 60%,#05030d 100%);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  #st.aberto{display:block}
+  #st .bm{position:absolute;top:0;bottom:0;width:22px;background:linear-gradient(90deg,#5a3512,#2b1a0a)}
+  #st .bm.l{left:0}#st .bm.r{right:0;transform:scaleX(-1)}
+  #st .cr{position:absolute;left:0;right:0;top:64%;height:26px;background:linear-gradient(#6b4116,#3a230c)}
+  #st .dots{position:absolute;inset:0;opacity:.6;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#8f6bd1 50%,transparent 51%),radial-gradient(1.5px 1.5px at 70% 20%,#8f6bd1 50%,transparent 51%),radial-gradient(1.5px 1.5px at 40% 75%,#8f6bd1 50%,transparent 51%),radial-gradient(1.5px 1.5px at 85% 60%,#8f6bd1 50%,transparent 51%),radial-gradient(1.5px 1.5px at 12% 80%,#8f6bd1 50%,transparent 51%)}
+  #rock{position:absolute;left:50%;top:38%;width:54px;height:54px;margin:-27px 0 0 -27px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c),#fff);border-radius:8px;box-shadow:0 0 30px var(--c),0 0 70px var(--c);opacity:.9}
+  #rock.shk{animation:shk .07s linear infinite}
+  @keyframes shk{0%{transform:rotate(45deg) translate(-2px,1px)}50%{transform:rotate(45deg) translate(2px,-1px)}100%{transform:rotate(45deg) translate(-1px,-2px)}}
+  #st.sk{animation:sk .2s linear}
+  @keyframes sk{0%,100%{transform:translate(0)}20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-3px)}60%{transform:translate(-3px,-2px)}80%{transform:translate(3px,3px)}}
+  #st .dk{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .2s;background:radial-gradient(circle at 50% 40%,rgba(5,3,20,.55),rgba(5,3,20,.93) 70%)}
+  #st.on .dk{opacity:1}
+  #cv{position:absolute;inset:0;z-index:1;pointer-events:none}
+  #st .rays{position:absolute;z-index:1;left:50%;top:38%;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;pointer-events:none;opacity:0;display:none;background:repeating-conic-gradient(var(--c) 0 5deg,transparent 5deg 22deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 68%);mask:radial-gradient(circle,#000 0,transparent 68%);animation:spin 7s linear infinite}
+  #st .rays.b{background:repeating-conic-gradient(var(--c2) 0 4deg,transparent 4deg 18deg);animation-direction:reverse;animation-duration:9s;display:none}
+  #st.r1 .rays.a,#st.r2 .rays.a{display:block}
+  #st.r2 .rays.b{display:block}
+  #st.boom .rays{opacity:.4;transition:opacity .3s}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  #st .ring{position:absolute;z-index:1;left:50%;top:38%;width:80px;height:80px;margin:-40px 0 0 -40px;border:3px solid var(--c);border-radius:50%;opacity:0;pointer-events:none}
+  #st.boom .ring{animation:ring .55s ease-out}
+  @keyframes ring{from{transform:scale(.3);opacity:1}to{transform:scale(6);opacity:0}}
+  #st .fl{position:absolute;inset:0;z-index:4;background:#fff;opacity:0;pointer-events:none}
+  #st.boom .fl{animation:fl .22s ease-out}
+  @keyframes fl{from{opacity:.85}to{opacity:0}}
+  #st .word{position:absolute;z-index:3;left:0;right:0;top:22px;text-align:center;font-weight:900;font-size:34px;letter-spacing:3px;color:var(--c);-webkit-text-stroke:2px #0b1b3a;paint-order:stroke fill;text-shadow:0 0 12px var(--c),0 0 28px var(--c);pointer-events:none}
+  #st .word span{display:inline-block;opacity:0}
+  #st .word.go span{animation:pop .4s cubic-bezier(.2,1.4,.4,1) forwards}
+  @keyframes pop{from{opacity:0;transform:scale(1.8)}to{opacity:1;transform:scale(1)}}
+  #cw{position:absolute;inset:0;z-index:2;display:none;align-items:center;justify-content:center;padding-top:48px;background:rgba(5,3,20,0);transition:background .25s}
+  #cw.show{display:flex}
+  #cw.dim{background:rgba(5,3,20,.8)}
+  #st .card{width:78%;max-width:290px;transform:translateY(60px) scale(.9);opacity:0;background:none;box-shadow:none;overflow:visible;animation:none;max-height:none}
+  #st .card.rise{transform:none;opacity:1;transition:transform .55s cubic-bezier(.2,1.4,.4,1),opacity .35s}
+  #st .frame{padding:3px;border-radius:22px;background:linear-gradient(135deg,var(--c),#A855F7,var(--c2),var(--c));background-size:300% 300%;animation:fr 3s ease infinite}
+  @keyframes fr{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+  #st .inner{position:relative;overflow:hidden;background:#fff;border-radius:19px;padding:12px;color:#1c1330}
+  #st .inner::after{content:"";position:absolute;top:0;bottom:0;width:50%;left:-70%;background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.85) 50%,transparent 80%);transform:skewX(-12deg);pointer-events:none}
+  #st .card.rise .inner::after{animation:shine .9s .45s ease-out}
+  @keyframes shine{to{left:130%}}
+  #st .x{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(28,19,48,.55);color:#fff;font-size:14px;cursor:pointer;z-index:2}
+  #st .pic{height:140px;border-radius:12px;background:linear-gradient(135deg,#2b1757,#4c2a8a);display:flex;align-items:center;justify-content:center;font-size:44px;position:relative;overflow:hidden}
+  #st .pic img{width:100%;height:100%;object-fit:contain;background:#fff;display:block}
+  #st .pic .gema{display:none;filter:drop-shadow(0 0 18px var(--c))}
+  #st .bd{display:flex;gap:6px;margin:10px 0 6px;flex-wrap:wrap}
+  #st .bd span{font-size:10px;font-weight:800;padding:4px 9px;border-radius:999px}
+  #b1{background:var(--c);color:#1a1030}
+  #st .b2{background:#efe7ff;color:#4b2a9a}
+  #st .nm{font-size:14px;font-weight:700;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  #st .de{font-size:12px;color:#8a7fa3;text-decoration:line-through;margin-top:6px}
+  #st .por{display:flex;align-items:center;gap:8px}
+  #st .por b{font-size:25px;color:#6d28d9}
+  #st .por i{font-style:normal;font-size:12px;font-weight:800;color:#c2410c;background:#ffedd5;padding:3px 8px;border-radius:999px}
+  #st .go{display:block;text-align:center;line-height:44px;width:100%;margin-top:10px;height:44px;border:0;border-radius:999px;color:#fff;font-weight:800;font-size:15px;background:linear-gradient(90deg,#A855F7,#FB923C);cursor:pointer;text-decoration:none}
+  #st .sh{display:none;width:100%;margin-top:8px;height:38px;border-radius:999px;background:transparent;border:1.5px solid #6d28d9;color:#6d28d9;font-weight:700;font-size:13px;cursor:pointer}
+  #st .ct{display:block;width:100%;margin-top:6px;border:0;background:none;color:#6d28d9;font-weight:700;font-size:13px;height:34px;cursor:pointer}
+  #st .hint{display:none}
+  .selo.lendario{background:linear-gradient(90deg,#db2777,#f59e0b)}
   #btn-ajuda{right:50px;font-weight:700}
   #btn-ajuda::after{content:"";position:absolute;inset:-6px}
   #btn-ajuda:focus-visible,#btn-som:focus-visible{outline:2px solid #FB923C;outline-offset:2px}
@@ -117,7 +184,11 @@
   .continuar{display:block;width:100%;margin-top:8px;background:none;border:0;color:#7c3aed;
     font-size:15px;font-weight:700;padding:8px;cursor:pointer}
   @media (prefers-reduced-motion:reduce){
-    #tutorial .dedo{animation:none}.card{animation:none}#barra-fill{transition:none}
+    #tutorial .dedo{animation:none
+    #st .rays,#st .frame{animation:none}#st .word span{opacity:1}
+    #st .word.go span{animation:none}#st .card.rise{transition:none}
+    #st .card.rise .inner::after{animation:none}
+  }.card{animation:none}#barra-fill{transition:none}
     .skeleton{animation:none}.foto{transition:none}
   }
 </style>
@@ -127,7 +198,8 @@
   <header>
     <h1><span class="roxo">MINA DO</span> <span class="laranja">GARIMPO</span></h1>
     <button id="btn-ajuda" aria-label="Como jogar">?</button>
-    <button id="btn-som" aria-label="Ligar ou desligar o som">🔊</button>
+    <button id="btn-pular" aria-pressed="false" aria-label="Pular animações" title="Pular animações">⏩</button>
+    <button id="btn-som" aria-label="Ligar ou desligar o som">🔇</button>
     <div id="sub">Arraste a lanterna e desenterre as ofertas escondidas</div>
     <div id="mochila">
       <div id="mochila-topo"><span>🎒</span><div id="barra"><div id="barra-fill"></div></div><span id="contador">0 de 36</span></div>
@@ -153,6 +225,7 @@
       <div class="passo"><span>🔦</span>Arraste o dedo para mover a lanterna.</div>
       <div class="passo"><span>✨</span>Os brilhos escondidos guardam as ofertas.</div>
       <div class="passo"><span>⛏️</span>Toque no brilho para desenterrar. Quanto mais fundo, maior o desconto.</div>
+      <div class="passo"><span>💎</span>Quanto mais fundo, mais raro o tesouro: cobre, prata, ouro, diamante e lendário.</div>
       <div class="final">36 ofertas novas por dia.</div>
       <button id="btn-entendi">Entendi</button>
     </div>
@@ -165,22 +238,31 @@
   </footer>
 </div>
 
-<div class="modal" id="modal-card">
-  <div class="card">
-    <div class="foto-wrap" id="m-foto-wrap">
-      <div class="skeleton" id="m-skeleton"></div>
-      <img class="foto" id="m-img" alt="">
-    </div>
-    <div class="fallback" id="m-fallback"><span class="inicial" id="m-fallback-inicial">?</span><span class="loja-nome" id="m-fallback-loja"></span></div>
-    <div class="corpo">
-      <span class="selo" id="m-selo"></span><span class="selo-loja" id="m-loja"></span>
-      <h2 id="m-nome"></h2>
-      <div class="preco-antigo" id="m-velho"></div>
-      <div class="preco-linha"><span class="preco-novo" id="m-novo"></span><span class="preco-off" id="m-off"></span></div>
-      <a class="ver" id="m-link" href="#" target="_blank" rel="noopener">Ver oferta</a>
-      <button class="continuar" id="m-fechar">Continuar garimpando ⛏️</button>
-    </div>
+<!-- Revelação "walkout": estrutura copiada da referência aprovada.
+     O card existe por baixo da animação e nunca fica bloqueado. -->
+<div id="st" class="r0" role="dialog" aria-label="Revelação do tesouro">
+  <div class="dots"></div><div class="bm l"></div><div class="bm r"></div><div class="cr"></div>
+  <div id="rock"></div>
+  <div class="dk"></div>
+  <div class="rays a"></div><div class="rays b"></div>
+  <canvas id="cv"></canvas>
+  <div class="ring"></div>
+  <div id="cw">
+    <div class="card" id="card"><div class="frame"><div class="inner">
+      <button class="x" id="x" aria-label="Fechar">✕</button>
+      <div class="pic"><img id="pic-img" alt=""><span class="gema" id="pic-gema">💎</span></div>
+      <div class="bd"><span id="b1"></span><span class="b2" id="b2"></span></div>
+      <div class="nm" id="nm"></div>
+      <div class="de" id="de"></div>
+      <div class="por"><b id="por"></b><i id="off"></i></div>
+      <a class="go" id="go" href="#" target="_blank" rel="noopener">Ver oferta</a>
+      <button class="sh" id="sh">Compartilhar</button>
+      <button class="ct" id="ct">Continuar garimpando ⛏️</button>
+    </div></div></div>
   </div>
+  <div class="word" id="word"></div>
+  <div class="fl"></div>
+  <div class="hint" id="hint"></div>
 </div>
 
 <div class="modal" id="modal-premio">
@@ -207,6 +289,7 @@
 /* =====================================================================
    MINA DO GARIMPO — constantes de configuração
    ===================================================================== */
+const REVEAL_ENABLED = true;   // desligue para voltar à quebra simples
 const LIGHT_RADIUS = 175;        // raio da lanterna (px). Brilho só aparece dentro dele.
 const MIN_DISCOUNT = 15;         // desconto mínimo (%) para entrar na mina
 const MAX_DISCOUNT_SUSPECT = 70; // desconto acima disso é preço "de" suspeito
@@ -298,7 +381,7 @@ function mostrarFallbackLoja(prefixo, p){
 }
 
 /* ---------- som de pedra quebrando (WebAudio, sem arquivo) ---------- */
-let somLigado = !reduzMovimento;   // desligado por padrão com prefers-reduced-motion
+let somLigado = false;   // silencioso até a pessoa ligar no botão de som
 const btnSom = document.getElementById("btn-som");
 function atualizarBtnSom(){ btnSom.textContent = somLigado ? "🔊" : "🔇"; }
 btnSom.onclick = ()=>{ somLigado = !somLigado; atualizarBtnSom(); };
@@ -323,6 +406,161 @@ function somPedra(){
     fonte.connect(filtro).connect(ganho).connect(audioCtx.destination);
     fonte.start(t);
   }catch(e){ /* sem áudio, segue o jogo */ }
+}
+
+/* ---------- revelação por raridade (estilo abertura de pacote) ---------- */
+function evento(nome, dados){
+  try{ console.log("[mina] evento", nome, dados || {}); }catch(e){}
+  try{ (window.dataLayer = window.dataLayer || []).push({event:nome, ...(dados||{})}); }catch(e){}
+}
+function tom(freq, inicio, dur, vol){
+  if (!somLigado) return;
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const t = audioCtx.currentTime + inicio;
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = "sine"; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.12, t + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(audioCtx.destination); o.start(t); o.stop(t + dur + 0.05);
+  }catch(e){}
+}
+function somNivel(nivel){
+  if (nivel === "ouro"){ tom(880,0,.35); tom(1318,.12,.45); }
+  else if (nivel === "diamante"){ [523,659,784,1046].forEach((f,i)=>tom(f,i*.09,.7,.1)); }
+  else if (nivel === "lendario"){ [523,659,784,1046,1318].forEach((f,i)=>tom(f,i*.1,.9,.11)); tom(2093,.55,.6,.08); }
+}
+let pularAnimacoes = false;
+try{ pularAnimacoes = sessionStorage.getItem("mina-pular-anim") === "1"; }catch(e){}
+const btnPular = document.getElementById("btn-pular");
+function atualizarBtnPular(){ btnPular.setAttribute("aria-pressed", pularAnimacoes ? "true" : "false"); }
+btnPular.onclick = ()=>{ pularAnimacoes = !pularAnimacoes; atualizarBtnPular();
+  try{ sessionStorage.setItem("mina-pular-anim", pularAnimacoes ? "1" : "0"); }catch(e){} };
+atualizarBtnPular();
+/* ===== Revelação "walkout" — JS copiado da referência aprovada
+   (revelacao_walkout_referencia.html): mesmo objeto T, mesmas funções
+   sz/mk/loop/boom/reveal/finish/start/close e mesmos tempos.
+   Desvios forçados, só de integração com o jogo:
+   - start(nivel) é chamado pelo toque no brilho (revelar), com os dados
+     reais do tesouro preenchidos no card antes (preparar);
+   - close() esconde a camada inteira e devolve a lanterna (na
+     demonstração o palco ficava visível) e avisa o jogo (catálogo/prêmio);
+   - o temporizador de segurança de 4,5 s guarda o id da execução, para
+     não encerrar a animação do tesouro seguinte se a pessoa fechar e
+     abrir outro rápido;
+   - REVEAL_ENABLED=false ou "pular animações" ligado: o card abre direto,
+     sem animação (plano B);
+   - o clique sintetizado do toque que abriu o tesouro é ignorado nos
+     primeiros 700 ms: no celular ele cai dentro do #cw recém-aberto e
+     chamava finish(true) na hora, pulando a animação inteira (bug visto
+     na gravação do Carlos em 13/12/2026). Toque de pular depois disso
+     continua funcionando como na referência;
+   - sons WebAudio existentes (silenciosos por padrão) entram no start. */
+const walkout = (function(){
+// d = duração em ms | n = partículas | r = conjuntos de raios | w = palavra do nível | c, c2 = cores
+var T={
+cobre:{c:'#C2733A',c2:'#C2733A',d:400,n:14,r:0,w:'',t:'ACHADO DE COBRE'},
+prata:{c:'#D5DBE4',c2:'#D5DBE4',d:700,n:24,r:0,w:'',t:'TESOURO DE PRATA'},
+ouro:{c:'#FACC15',c2:'#FDE68A',d:1500,n:44,r:1,w:'OURO',t:'TESOURO DE OURO'},
+diamante:{c:'#38BDF8',c2:'#A855F7',d:2500,n:76,r:1,w:'DIAMANTE',t:'TESOURO DE DIAMANTE'},
+lendario:{c:'#F472B6',c2:'#FACC15',d:3500,n:120,r:2,w:'LENDÁRIO',t:'TESOURO LENDÁRIO'}};
+var st=document.getElementById('st'),cv=document.getElementById('cv'),cx=cv.getContext('2d'),cw=document.getElementById('cw'),card=document.getElementById('card'),rock=document.getElementById('rock'),word=document.getElementById('word'),hint=document.getElementById('hint');
+var reduce=reduzMovimento;
+var run=false,tm=[],raf=0,mode='in',P=[],cfg=T.diamante,t0=0,W=0,H=0,X=0,Y=0,runId=0,abriuEm=0;
+function cliqueDaAbertura(){return performance.now()-abriuEm<700}
+var nivelAtual='',aoFechar=null;
+function sz(){W=cv.width=st.clientWidth;H=cv.height=st.clientHeight;X=W/2;Y=H*.38}
+function later(f,ms){tm.push(setTimeout(f,ms))}
+function mk(){P=[];for(var i=0;i<cfg.n;i++){P.push({a:Math.random()*6.283,r:80+Math.random()*190,s:.6+Math.random()*1.4,z:1+Math.random()*2.4,k:i%2,x:0,y:0,vx:0,vy:0,l:1})}}
+function loop(now){
+  cx.clearRect(0,0,W,H);
+  for(var i=0;i<P.length;i++){var p=P[i];
+    if(mode==='in'){var sp=p.s*(1.2+(now-t0)/260);p.r-=sp;if(p.r<6)p.r=70+Math.random()*190;p.x=X+Math.cos(p.a)*p.r;p.y=Y+Math.sin(p.a)*p.r;cx.globalAlpha=.9}
+    else{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.l-=.011;cx.globalAlpha=Math.max(p.l,0)}
+    cx.fillStyle=(cfg.r===2&&p.k)?cfg.c2:cfg.c;cx.beginPath();cx.arc(p.x,p.y,p.z,0,6.283);cx.fill()}
+  cx.globalAlpha=1;raf=requestAnimationFrame(loop)}
+function boom(){
+  mode='out';
+  for(var i=0;i<P.length;i++){var p=P[i],a=Math.random()*6.283,s=2+Math.random()*7;p.x=X;p.y=Y;p.vx=Math.cos(a)*s;p.vy=Math.sin(a)*s-1.5;p.l=1}
+  if(!reduce){st.classList.add('boom');if(cfg.w){st.classList.add('sk');later(function(){st.classList.remove('sk')},220)}}
+  try{if(navigator.vibrate)navigator.vibrate(cfg.w?[40,30,80]:20)}catch(e){}}
+function reveal(){if(cfg.w)word.className='word go';card.classList.add('rise');cw.classList.add('dim')}
+function finish(pulou){
+  tm.forEach(clearTimeout);tm=[];cancelAnimationFrame(raf);
+  st.classList.remove('on','boom','sk');rock.className='';
+  card.classList.add('rise');cw.classList.add('dim');cx.clearRect(0,0,W,H);
+  if(run)evento(pulou?'reveal_skip':'reveal_complete',{nivel:nivelAtual});
+  run=false}
+function start(n){
+  if(run)finish();
+  cfg=T[n];nivelAtual=n;var d=reduce?300:cfg.d;
+  st.style.setProperty('--c',cfg.c);st.style.setProperty('--c2',cfg.c2);
+  st.classList.remove('r0','r1','r2','boom','sk');st.classList.add('r'+(reduce?0:cfg.r),'aberto');
+  document.getElementById('b1').textContent=cfg.t;
+  document.getElementById('sh').style.display=(n==='diamante'||n==='lendario')?'block':'none';
+  word.className='word';
+  word.innerHTML=cfg.w.split('').map(function(ch,i){return '<span style="animation-delay:'+(i*60)+'ms">'+ch+'</span>'}).join('');
+  card.className='card';cw.className='show';hint.style.display='none';
+  if(!REVEAL_ENABLED||pularAnimacoes){card.classList.add('rise');cw.classList.add('dim');run=false;return}
+  evento('reveal_start',{nivel:n});
+  somPedra();somNivel(n);
+  sz();mk();mode='in';t0=performance.now();run=true;abriuEm=t0;
+  st.classList.add('on');
+  if(!reduce&&cfg.w)rock.className='shk';
+  raf=requestAnimationFrame(loop);
+  var bt=cfg.w?d*.48:d*.3;
+  later(boom,bt);
+  later(reveal,bt+(cfg.w?Math.min(350,d*.15):60));
+  later(finish,d+350);
+  var id=++runId;
+  setTimeout(function(){if(run&&id===runId)finish()},4500)}   // segurança: a animação NUNCA prende a tela
+function close(){
+  if(run)finish(true);
+  cw.className='';card.className='card';rock.className='';hint.style.display='none';
+  st.classList.remove('aberto','on','boom','sk');
+  var cb=aoFechar;aoFechar=null;if(cb)cb()}
+cw.addEventListener('click',function(e){if(run){if(cliqueDaAbertura())return;finish(true);return}if(e.target===cw)close()});
+document.getElementById('x').addEventListener('click',function(e){e.stopPropagation();if(run){if(!cliqueDaAbertura())finish(true)}else close()});
+document.getElementById('ct').addEventListener('click',function(e){e.stopPropagation();if(run){if(!cliqueDaAbertura())finish(true)}else close()});
+document.getElementById('go').addEventListener('click',function(e){if(run){e.preventDefault();e.stopPropagation();if(!cliqueDaAbertura())finish(true)}});
+document.getElementById('sh').addEventListener('click',function(e){if(run){e.stopPropagation();if(!cliqueDaAbertura())finish(true)}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&st.classList.contains('aberto')){if(run)finish(true);else close()}});
+/* dados reais do tesouro tocado no card da referência */
+function preparar(b,cb){
+  aoFechar=cb||null;
+  var p=b.p,d=desconto(p);
+  document.getElementById('b2').textContent=p.store||'';
+  document.getElementById('b2').style.display=p.store?'':'none';
+  document.getElementById('nm').textContent=p.name;
+  document.getElementById('de').textContent=d>0?'de '+fmtBRL(p.old):'';
+  document.getElementById('por').textContent=fmtBRL(p.price);
+  var off=document.getElementById('off');
+  off.textContent=d>0?'-'+d+'%':'';off.style.display=d>0?'':'none';
+  var img=document.getElementById('pic-img'),gema=document.getElementById('pic-gema');
+  function semFoto(){img.style.display='none';gema.style.display='block'}
+  if(THUMBS[p.id]){gema.style.display='none';img.style.display='block';img.alt=p.name;
+    img.onerror=semFoto;img.src=THUMBS[p.id]}
+  else semFoto();
+  var go=document.getElementById('go');
+  go.href=comUTM(p.url);
+  go.onclick=function(){track(p.id,b.tier.nome,p.store);evento('offer_click',{nivel:b.tier.nome})};
+  document.getElementById('sh').onclick=async function(){
+    evento('reveal_share',{nivel:b.tier.nome});
+    var url='https://minadogarimpo.com.br/?utm_source=compartilhamento&utm_medium=revelacao&utm_content='+b.tier.nome;
+    var texto='Achei um tesouro de '+b.tier.nome+' na Mina do Garimpo';
+    try{if(navigator.share)await navigator.share({title:'Mina do Garimpo',text:texto,url:url});
+        else await navigator.clipboard.writeText(texto+' '+url)}catch(e){}};
+}
+return {start:start,preparar:preparar,T:T};
+})();
+function revelar(b){
+  registrarAchado(b);
+  walkout.preparar(b,function(){
+    if (achados.size >= 1) destacarCatalogo();
+    if (achados.size === TOTAL) abrirPremio();
+  });
+  walkout.start(b.tier.nome);
 }
 
 /* ---------- estado ---------- */
@@ -456,8 +694,8 @@ function desenhar(agora){
   });
 
   if (quebra){
-    const t = (agora - quebra.inicio) / 620;
-    if (t >= 1){ const b = quebra.brilho; quebra = null; abrirCard(b); }
+    const t = (agora - quebra.inicio) / (quebra.dur || 620);
+    if (t >= 1){ const b = quebra.brilho; quebra = null; revelar(b); }
     else particulas.forEach(pt=>{
       const x = quebra.x + pt.vx*t*130, y = quebra.y + pt.vy*t*130 + t*t*150;
       ctx.globalAlpha = 1-t; ctx.fillStyle = pt.cor;
@@ -527,15 +765,7 @@ palco.addEventListener("wheel", e=>{
 }, {passive:false});
 
 function quebrarPedra(b){
-  somPedra();
-  if (navigator.vibrate) navigator.vibrate([25,40,25]);
-  const cores = [b.tier.cor, "#A855F7", "#FB923C", "#e8defc"];
-  particulas = Array.from({length:26},()=>({
-    vx:(Math.random()-.5)*2, vy:-Math.random()*1.4-.2,
-    r:2+Math.random()*4.5, cor:cores[Math.floor(Math.random()*cores.length)]
-  }));
-  if (reduzMovimento){ abrirCard(b); return; }
-  quebra = {brilho:b, x:b.fx*W, y:b.fy*MUNDO - camY, inicio:performance.now()};
+  revelar(b);
 }
 
 /* ---------- mochila / progresso ---------- */
@@ -557,13 +787,13 @@ function preencherCard(prefixo, p){
   document.getElementById(prefixo+"-velho").textContent = d > 0 ? "de " + fmtBRL(p.old) : "";
   document.getElementById(prefixo+"-novo").textContent = (d > 0 ? "por " : "") + fmtBRL(p.price);
   const off = document.getElementById(prefixo+"-off");
-  off.textContent = d > 0 ? "-" + d + "%" : "";
-  off.style.display = d > 0 ? "" : "none";
+  off.textContent = p.precoAtualizado ? "preço atualizado" : (d > 0 ? "-" + d + "%" : "");
+  off.style.display = (d > 0 || p.precoAtualizado) ? "" : "none";
   const link = document.getElementById(prefixo+"-link");
   link.href = comUTM(p.url);
-  link.onclick = ()=>track(p.id, tierDe(d).nome, p.store);
+  link.onclick = ()=>{ track(p.id, tierDe(d).nome, p.store); evento("offer_click", {nivel:tierDe(d).nome}); };
 }
-function abrirCard(b){
+function registrarAchado(b){
   const p = b.p;
   if (!achados.has(b.i)){
     achados.add(b.i);
@@ -582,17 +812,7 @@ function abrirCard(b){
     }
     atualizarMochila();
   }
-  const selo = document.getElementById("m-selo");
-  selo.textContent = "✦ " + b.tier.selo; selo.className = "selo " + b.tier.nome;
-  preencherCard("m", p);
-  document.getElementById("modal-card").classList.add("aberto");
 }
-document.getElementById("m-fechar").onclick = ()=>{
-  document.getElementById("modal-card").classList.remove("aberto");
-  if (achados.size >= 1) destacarCatalogo();
-  if (achados.size === TOTAL) abrirPremio();
-};
-
 /* ---------- conclusão: oferta surpresa + compartilhar ---------- */
 function abrirPremio(){
   const surpresa = PRODUTOS[PRODUTOS.length - 1];   /* maior desconto, fundo da mina */
@@ -605,7 +825,7 @@ function abrirPremio(){
 document.getElementById("p-fechar").onclick = ()=>
   document.getElementById("modal-premio").classList.remove("aberto");
 document.querySelectorAll(".modal").forEach(m=>{
-  m.addEventListener("click", e=>{ if (e.target === m) m.classList.remove("aberto"); });
+  m.addEventListener("click", e=>{ if (e.target === m){ m.classList.remove("aberto"); } });
 });
 
 /* ---------- tutorial ---------- */
