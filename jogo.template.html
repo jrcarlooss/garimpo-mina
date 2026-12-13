@@ -3,29 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Mina do Garimpo</title>
-<meta name="description" content="Arraste a lanterna, ache os brilhos escondidos e desenterre as 36 ofertas do dia.">
+<title>Mina do Garimpo: jogo de ofertas escondidas</title>
+<meta name="description" content="Jogue a Mina do Garimpo: arraste a lanterna, ache os brilhos escondidos e desenterre ofertas com desconto todos os dias. Links de afiliado. Confira.">
 <link rel="canonical" href="https://minadogarimpo.com.br/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Mina do Garimpo">
-<meta property="og:description" content="Arraste a lanterna, ache os brilhos escondidos e desenterre as 36 ofertas do dia.">
+<meta property="og:title" content="Mina do Garimpo: jogo de ofertas escondidas">
+<meta property="og:description" content="Jogue a Mina do Garimpo: arraste a lanterna, ache os brilhos escondidos e desenterre ofertas com desconto todos os dias. Links de afiliado. Confira.">
 <meta property="og:url" content="https://minadogarimpo.com.br/">
 <meta property="og:image" content="https://minadogarimpo.com.br/preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mina do Garimpo">
-<meta name="twitter:description" content="Arraste a lanterna e desenterre as 36 ofertas do dia.">
+<meta name="twitter:title" content="Mina do Garimpo: jogo de ofertas escondidas">
+<meta name="twitter:description" content="Jogue a Mina do Garimpo: arraste a lanterna, ache os brilhos escondidos e desenterre ofertas com desconto todos os dias. Links de afiliado. Confira.">
 <meta name="twitter:image" content="https://minadogarimpo.com.br/preview.png">
 
 <style>
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   html,body{height:100%}
   body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#07040d;color:#fff;
-       display:flex;justify-content:center;overflow:hidden}
-  #app{width:100%;max-width:430px;height:100dvh;display:flex;flex-direction:column;position:relative;background:#0b0714}
+       display:flex;justify-content:center;overflow-x:hidden}
+  #app{width:100%;max-width:430px;min-height:100dvh;display:flex;flex-direction:column;position:relative;background:#0b0714}
 
   /* ---------- topo compacto (máx. ~20% da tela) ---------- */
   header{padding:7px 12px 7px;background:linear-gradient(180deg,#170d2e,#0b0714);z-index:5;position:relative}
-  h1{font-size:clamp(15px,4.6vw,19px);white-space:nowrap;padding:0 118px 0 8px;letter-spacing:.4px;text-align:center;line-height:1.1}
+  h1{font-size:clamp(14px,4.2vw,18px);padding:0 118px 0 8px;letter-spacing:.4px;text-align:center;line-height:1.1}
   h1 .roxo{color:#A855F7} h1 .laranja{color:#FB923C}
   #sub{text-align:center;padding:0 8px;color:#cfc4ea;font-size:12px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #btn-som,#btn-ajuda{position:absolute;top:7px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);
@@ -126,7 +126,7 @@
   .slot img{width:100%;height:100%;object-fit:cover;display:block;border-radius:4px}
 
   /* ---------- palco da mina ---------- */
-  #palco{flex:1;position:relative;overflow:hidden;touch-action:none;background:#05030c}
+  #palco{flex:1;min-height:56dvh;position:relative;overflow:hidden;touch-action:none;background:#05030c}
   canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
   #profundidade{position:absolute;right:10px;top:10px;z-index:4;background:rgba(7,4,13,.7);
     border:1px solid rgba(251,146,60,.5);color:#ffb37a;border-radius:99px;padding:4px 11px;
@@ -192,11 +192,16 @@
     .skeleton{animation:none}.foto{transition:none}
   }
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","name":"Mina do Garimpo","url":"https://minadogarimpo.com.br/","inLanguage":"pt-BR"},
+{"@type":"Organization","name":"Garimpo de Ofertas","url":"https://minadogarimpo.com.br/","logo":"https://minadogarimpo.com.br/preview.png","sameAs":["https://www.instagram.com/garimpoofertas.1"]}]}
+</script>
 </head>
 <body>
 <div id="app">
   <header>
-    <h1><span class="roxo">MINA DO</span> <span class="laranja">GARIMPO</span></h1>
+    <h1><span class="roxo">Mina do Garimpo:</span> <span class="laranja">jogo de ofertas</span></h1>
     <button id="btn-ajuda" aria-label="Como jogar">?</button>
     <button id="btn-pular" aria-pressed="false" aria-label="Pular animações" title="Pular animações">⏩</button>
     <button id="btn-som" aria-label="Ligar ou desligar o som">🔇</button>
@@ -232,10 +237,16 @@
   </div>
 
   <footer>
-    <a id="btn-catalogo" href="#" target="_blank" rel="noopener">Ver o catálogo completo</a>
+    <a id="btn-catalogo" href="/catalogo/">Ver o catálogo completo</a>
     <div id="aviso">Links de afiliado. Preços podem mudar. Atualizado em <span id="data-atualizacao"></span>.</div>
     <div id="aviso-ontem" style="display:none;color:#ffb37a;font-size:11px;margin-top:1px">Ofertas de ontem. As novas chegam às 11h.</div>
   </footer>
+  <section id="sobre-jogo" style="padding:18px 16px 26px;background:#0b0714;color:#e8defc;font-size:14px;line-height:1.55">
+    <h2 style="font-size:17px;margin-bottom:8px">Como funciona a Mina do Garimpo</h2>
+    <p>A Mina do Garimpo é um jogo de ofertas: todo dia, 36 ofertas com desconto ficam escondidas na mina. Arraste a lanterna pela tela, ache os brilhos escondidos e toque neles para desenterrar cada tesouro. Quanto mais fundo você garimpar, maior tende a ser o desconto da oferta encontrada.</p>
+    <p style="margin-top:8px">Ao abrir um tesouro, você vê o produto, a loja e o preço, e pode ir direto para a loja pelo botão de oferta. São links de afiliado: se você comprar por eles, o Garimpo de Ofertas pode receber uma comissão, sem custo extra para você. Preços podem mudar. Confira na loja antes de comprar.</p>
+    <p style="margin-top:8px">Prefere ver tudo de uma vez? O <a href="/catalogo/" style="color:#ffb37a">catálogo completo de ofertas</a> reúne os achados do dia com busca e filtros por loja, desconto e categoria. Saiba mais <a href="/sobre/" style="color:#ffb37a">sobre o Garimpo de Ofertas</a>, leia a <a href="/privacidade/" style="color:#ffb37a">política de privacidade</a> ou fale com a gente pela página de <a href="/contato/" style="color:#ffb37a">contato</a>.</p>
+  </section>
 </div>
 
 <!-- Revelação "walkout": estrutura copiada da referência aprovada.
@@ -255,7 +266,7 @@
       <div class="nm" id="nm"></div>
       <div class="de" id="de"></div>
       <div class="por"><b id="por"></b><i id="off"></i></div>
-      <a class="go" id="go" href="#" target="_blank" rel="noopener">Ver oferta</a>
+      <a class="go" id="go" href="#" target="_blank" rel="sponsored nofollow noopener">Ver oferta</a>
       <button class="sh" id="sh">Compartilhar</button>
       <button class="ct" id="ct">Continuar garimpando ⛏️</button>
     </div></div></div>
@@ -277,7 +288,7 @@
       <h2 id="p-nome"></h2>
       <div class="preco-antigo" id="p-velho"></div>
       <div class="preco-linha"><span class="preco-novo" id="p-novo"></span><span class="preco-off" id="p-off"></span></div>
-      <a class="ver" id="p-link" href="#" target="_blank" rel="noopener">Ver oferta surpresa</a>
+      <a class="ver" id="p-link" href="#" target="_blank" rel="sponsored nofollow noopener">Ver oferta surpresa</a>
       <a class="compartilhar" id="p-compartilhar" href="#" target="_blank" rel="noopener">Compartilhar no grupo</a>
       <button class="continuar" id="p-fechar">Voltar para a mina</button>
     </div>
