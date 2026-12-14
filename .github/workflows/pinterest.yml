@@ -1,0 +1,59 @@
+name: Pinterest (pacote diário, Plano B)
+
+# Gera o pacote de pins do dia (imagens 1000x1500 + CSV de importação em
+# lote) e commita rascunhos + log. NÃO publica no Pinterest e NÃO usa
+# token: a importação/agendamento é manual, após o OK do Carlos.
+# Trava: variável do repositório PINTEREST_ENABLED precisa ser "true"
+# (Settings > Secrets and variables > Actions > Variables); sem ela o
+# script pausa e nada é gerado. Rampa: semana 1 = 1 pin/dia (padrão),
+# semana 2 = 2/dia via workflow_dispatch ou ajuste do --semana.
+# PLANO A (futuro, API oficial v5 após acesso Standard): token e segredo
+# do app SOMENTE em GitHub Secrets (ex.: PINTEREST_ACCESS_TOKEN,
+# PINTEREST_REFRESH_TOKEN, PINTEREST_APP_SECRET), nunca neste arquivo nem
+# no repositório. Nada disso existe ainda; não criar token sem OK.
+on:
+  schedule:
+    - cron: '0 15 * * *'   # 12:00 de Brasília
+  workflow_dispatch:
+    inputs:
+      n:
+        description: 'Pins do dia (1 a 5; vazio = rampa)'
+        required: false
+      semana:
+        description: 'Semana da rampa (1 = 1/dia, 2 = 2/dia)'
+        required: false
+        default: '1'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pinterest
+  cancel-in-progress: false
+
+jobs:
+  pacote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - name: Gerar pacote de pins (rascunho, sem publicar)
+        env:
+          PINTEREST_ENABLED: ${{ vars.PINTEREST_ENABLED }}
+        run: |
+          ARGS="--aprovacao --semana ${{ inputs.semana || '1' }}"
+          if [ -n "${{ inputs.n }}" ]; then ARGS="$ARGS --n ${{ inputs.n }}"; fi
+          python3 pinterest/gerar_pacote_pinterest.py $ARGS
+      # Se o script falhar (erro de leitura, foto, seleção), o job para
+      # aqui e nada é commitado: o pacote do dia anterior fica intacto.
+      - name: Commitar rascunhos e log
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add pinterest/pacote-* pinterest/pinterest-log.json
+          git diff --cached --quiet && echo "Nada novo para commitar." || \
+            git commit -m "Pinterest: pacote de pins do dia (rascunho)"
+          git push
