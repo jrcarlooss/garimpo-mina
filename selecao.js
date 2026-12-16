@@ -33,6 +33,32 @@ function dataDaMina() {
   if (+partes.hour < 12) d = new Date(d.getTime() - 86400000);
   return d.toISOString().slice(0, 10);
 }
+/* Prioridade definida pelo Carlos em 2026-12-16 para stories e WhatsApp:
+   70% off ou acima fura a fila; depois Shopee, Mercado Livre, Magalu,
+   Awin e Amazon. Loja que barrar o acesso e pulada na coleta, sem
+   tentar contornar o bloqueio. */
+const LOJAS_AWIN = ["nike", "adidas", "puma", "reserva", "phyto", "mizuno",
+  "lauri", "decathlon", "fossil", "monte carlo", "soldiers", "gigantec",
+  "guess", "shark-ninja", "shark ninja", "animale", "cama in box", "gama",
+  "leveros", "vivara"];
+function prioridadeLoja(p) {
+  if (desconto(p) >= 70) return 0;
+  const loja = String(p.store || "").toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  if (loja.includes("shopee")) return 1;
+  if (loja.includes("mercado livre")) return 2;
+  if (loja.includes("magalu") || loja.includes("magazine")) return 3;
+  if (LOJAS_AWIN.some(nome => loja.includes(nome))) return 4;
+  if (loja.includes("amazon")) return 5;
+  return 6;
+}
+function compararPrioridade(a, b) {
+  const r = prioridadeLoja(a) - prioridadeLoja(b);
+  if (r !== 0) return r;
+  if (a.affiliate !== b.affiliate) return a.affiliate ? -1 : 1;
+  const d = desconto(b) - desconto(a);
+  return d !== 0 ? d : a.price - b.price;
+}
 function normalizar(p) {
   const num = v => { const n = parseFloat(String(v).replace(",", ".")); return isNaN(n) ? null : n; };
   return { id: p.id, name: p.name, price: num(p.price), old: num(p.old),
@@ -49,12 +75,7 @@ function normalizar(p) {
 function selecionarDetalhado(products, dateStr) {
   const elegiveis = products.map(normalizar)
     .filter(p => p.price > 0 && p.img && String(p.img).startsWith("http"));
-  elegiveis.sort((a, b) => {
-    if (a.affiliate !== b.affiliate) return a.affiliate ? -1 : 1;
-    const d = desconto(b) - desconto(a);
-    if (d !== 0) return d;
-    return a.price - b.price;
-  });
+  elegiveis.sort(compararPrioridade);
   const pool = elegiveis.slice(0, POOL_SIZE);
   const epoch = Date.UTC(2026, 0, 1);
   const dayIndex = Math.floor((new Date(dateStr + "T12:00:00-03:00").getTime() - epoch) / 86400000);
@@ -68,7 +89,7 @@ function selecionarDetalhado(products, dateStr) {
     /* completa com os melhores fora da janela, respeitando as regras */
     const substitutos = pool
       .filter(p => !janela.includes(p) && !suspeito(p) && desconto(p) >= MIN_DISCOUNT)
-      .sort((a, b) => desconto(b) - desconto(a));
+      .sort(compararPrioridade);
     for (const s of substitutos) {
       if (picked.length >= TOTAL) break;
       picked.push(s);
@@ -78,13 +99,13 @@ function selecionarDetalhado(products, dateStr) {
     /* último recurso: completa com o que houver (inclusive suspeitos),
        para nunca entregar menos de 20 */
     const resto = pool.filter(p => !picked.includes(p))
-                      .sort((a, b) => desconto(b) - desconto(a));
+                      .sort(compararPrioridade);
     for (const s of resto) {
       if (picked.length >= TOTAL) break;
       picked.push(s);
     }
   }
-  return { picked: picked.slice(0, TOTAL), descartados };
+  return { picked: picked.slice(0, TOTAL).sort(compararPrioridade), descartados };
 }
 function pickProducts(products, dateStr) {
   return selecionarDetalhado(products, dateStr).picked;
@@ -105,11 +126,7 @@ function selecionarJogo(products, dateStr) {
     .filter(p => p.price > 0 && p.img && String(p.img).startsWith("http"));
   const epoch = Date.UTC(2026, 0, 1);
   const dayIndex = Math.floor((new Date(dateStr + "T12:00:00-03:00").getTime() - epoch) / 86400000);
-  const ordenar = arr => arr.sort((a, b) => {
-    if (a.affiliate !== b.affiliate) return a.affiliate ? -1 : 1;
-    const d = desconto(b) - desconto(a);
-    return d !== 0 ? d : a.price - b.price;
-  });
+  const ordenar = arr => arr.sort(compararPrioridade);
   const picked = [];
   const lendarios = ordenar(elegiveis.filter(p => p.lendario && desconto(p) >= 70));
   if (lendarios.length) picked.push(lendarios[0]);
@@ -127,5 +144,5 @@ function selecionarJogo(products, dateStr) {
 module.exports = {
   TOTAL, POOL_SIZE, MIN_DISCOUNT, MAX_DISCOUNT_SUSPECT, MAX_OLD_RATIO,
   COTAS_JOGO, desconto, discount: desconto, suspeito, todayBRT, dataDaMina,
-  normalizar, selecionarDetalhado, selecionarJogo, pickProducts,
+  normalizar, prioridadeLoja, compararPrioridade, selecionarDetalhado, selecionarJogo, pickProducts,
 };
