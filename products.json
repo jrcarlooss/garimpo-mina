@@ -29,14 +29,14 @@
   "verified_via": "existing",
   "source": "existing-33",
   "min30": 409.9,
-  "hdays": 3
+  "hdays": 9
  },
  {
   "id": "vaso",
   "name": "Vaso Sanitário Monobloco Pingoo Casa Branco",
   "store": "Magalu",
   "cat": "casa",
-  "price": 719.91,
+  "price": 759.91,
   "old": 1399.9,
   "note": "Tem cupom de R$ 50 OFF na página da loja.",
   "url": "https://www.magazinevoce.com.br/magazinein_3195970/vaso-sanitario-monobloco-painita-pingoo-casa-branco/p/kgcg5gha89/cj/vasa/?seller_id=laraz",
@@ -45,7 +45,7 @@
   "verified_via": "existing",
   "source": "existing-33",
   "min30": 719.91,
-  "hdays": 3
+  "hdays": 9
  },
  {
   "id": "anel-infinito",
@@ -189,7 +189,7 @@
   "verified_via": "existing",
   "source": "existing-33",
   "min30": 2725.06,
-  "hdays": 3
+  "hdays": 9
  },
  {
   "id": "potes",
@@ -365,7 +365,7 @@
   "verified_via": "existing",
   "source": "existing-33",
   "min30": 1033.33,
-  "hdays": 3
+  "hdays": 9
  },
  {
   "id": "fossil-townsman",
@@ -381,7 +381,7 @@
   "verified_via": "existing",
   "source": "existing-33",
   "min30": 2030,
-  "hdays": 3
+  "hdays": 9
  },
  {
   "id": "creatina",
@@ -413,23 +413,7 @@
   "verified_via": "existing",
   "source": "existing-33",
   "min30": 269.99,
-  "hdays": 3
- },
- {
-  "id": "surfer-verde",
-  "name": "Tênis On Running Cloudsurfer 2 Masculino Verde",
-  "store": "Lauri Esporte",
-  "cat": "esporte",
-  "price": 839.0,
-  "old": 1199,
-  "note": "No Pix cai pra R$ 755,10.",
-  "url": "https://www.awin1.com/cread.php?awinaffid=2329115&ued=https%3A%2F%2Fwww.lauriesporte.com.br%2Ftenis-on-running-cloudsurfer-2-masculino-verdebranco%2Fp&awinmid=118977",
-  "img": "EXISTING",
-  "affiliate": true,
-  "verified_via": "existing",
-  "source": "existing-33",
-  "min30": 839,
-  "hdays": 3
+  "hdays": 9
  },
  {
   "id": "surfer-cinza",
@@ -445,7 +429,7 @@
   "verified_via": "existing",
   "source": "existing-33",
   "min30": 899,
-  "hdays": 3
+  "hdays": 9
  },
  {
   "id": "nuwave-bravo-30l",
@@ -493,7 +477,7 @@
   "verified_via": "store_page",
   "source": "magalu-awin.json",
   "min30": 499.9,
-  "hdays": 1
+  "hdays": 3
  },
  {
   "id": "oster-digital-pro-13l",
@@ -685,7 +669,7 @@
   "verified_via": "store_page",
   "source": "magalu-awin.json",
   "min30": 2199.0,
-  "hdays": 3
+  "hdays": 6
  },
  {
   "id": "geladeira-consul-crm53mk",
@@ -845,7 +829,7 @@
   "verified_via": "store_page",
   "source": "magalu-awin.json",
   "min30": 2696.07,
-  "hdays": 3
+  "hdays": 9
  },
  {
   "id": "seculus-smart-pro",
@@ -861,7 +845,7 @@
   "verified_via": "store_page",
   "source": "magalu-awin.json",
   "min30": 699.0,
-  "hdays": 3
+  "hdays": 7
  },
  {
   "id": "secador-mondial-juliette",
@@ -957,7 +941,7 @@
   "verified_via": "store_page",
   "source": "magalu-awin.json",
   "min30": 53.41,
-  "hdays": 3
+  "hdays": 9
  },
  {
   "id": "creatina-ocean-drop",
@@ -1085,7 +1069,7 @@
   "verified_via": "store_page",
   "source": "magalu-awin.json",
   "min30": 436.99,
-  "hdays": 3
+  "hdays": 9
  },
  {
   "id": "micro-ondas-lg-ms3091bc",
@@ -1165,7 +1149,7 @@
   "verified_via": "store_page",
   "source": "magalu-awin.json",
   "min30": 118.74,
-  "hdays": 3
+  "hdays": 9
  },
  {
   "id": "sofa-barsa-gralha-azul",
@@ -1181,7 +1165,7 @@
   "verified_via": "store_page",
   "source": "magalu-awin.json",
   "min30": 1956.91,
-  "hdays": 3
+  "hdays": 9
  },
  {
   "id": "micro-ondas-mondial-mo02-34e",
@@ -1197,7 +1181,7 @@
   "verified_via": "store_page",
   "source": "magalu-awin.json",
   "min30": 650.07,
-  "hdays": 2
+  "hdays": 6
  },
  {
   "id": "liquidificador-mondial-l99",
@@ -1245,7 +1229,7 @@
   "verified_via": "store_page",
   "source": "magalu-awin.json",
   "min30": 329.9,
-  "hdays": 1
+  "hdays": 3
  },
  {
   "id": "panela-pressao-mondial-pe38",
@@ -1261,7 +1245,7 @@
   "verified_via": "store_page",
   "source": "magalu-awin.json",
   "min30": 359.9,
-  "hdays": 3
+  "hdays": 5
  },
  {
   "id": "geladeira-midea-394l",
@@ -1293,7 +1277,7 @@
   "verified_via": "store_page",
   "source": "magalu-awin.json",
   "min30": 99.99,
-  "hdays": 3
+  "hdays": 7
  },
  {
   "id": "micro-ondas-brastemp-bmg45ar",
@@ -1373,7 +1357,7 @@
   "verified_via": "store_page",
   "source": "magalu-awin.json",
   "min30": 3599.0,
-  "hdays": 2
+  "hdays": 3
  },
  {
   "id": "amazfit-active-3",
@@ -1421,7 +1405,7 @@
   "verified_via": "store_page",
   "source": "magalu-awin.json",
   "min30": 239.0,
-  "hdays": 3
+  "hdays": 7
  },
  {
   "id": "tv-samsung-q5f-43",
@@ -1437,7 +1421,7 @@
   "verified_via": "store_page",
   "source": "magalu-awin.json",
   "min30": 1861.05,
-  "hdays": 2
+  "hdays": 8
  },
  {
   "id": "decathlon-corre-supra-2",
@@ -1828,7 +1812,7 @@
   "name": "Tênis On Running Cloudmonster 3 Feminino Branco/Preto",
   "store": "Lauri Esporte",
   "cat": "esporte",
-  "price": 1049.0,
+  "price": 1499.0,
   "old": null,
   "note": "Cloudmonster 3 com máximo amortecimento CloudTec.",
   "url": "https://www.awin1.com/cread.php?awinaffid=2329115&ued=https%3A%2F%2Fwww.lauriesporte.com.br%2Ftenis-on-running-cloudmonster-3-feminino-branco-e-preto%2Fp&awinmid=118977",
@@ -1837,7 +1821,7 @@
   "verified_via": "store_page",
   "source": "magalu-awin.json",
   "min30": 1049.0,
-  "hdays": 1
+  "hdays": 6
  },
  {
   "id": "lauri-cloudsurfer-max",
@@ -1853,7 +1837,7 @@
   "verified_via": "store_page",
   "source": "magalu-awin.json",
   "min30": 979.0,
-  "hdays": 3
+  "hdays": 4
  },
  {
   "id": "mc-colar-fama",
@@ -1885,7 +1869,7 @@
   "verified_via": "google_shopping",
   "source": "mercadolivre.json",
   "min30": 59.9,
-  "hdays": 3
+  "hdays": 9
  },
  {
   "id": "kit-4x300g-creatina-monohidratada-pura-5000mg",
@@ -2237,7 +2221,7 @@
   "verified_via": "google_shopping",
   "source": "mercadolivre.json",
   "min30": 2999.0,
-  "hdays": 3
+  "hdays": 9
  },
  {
   "id": "micro-ondas-lg-limpa-facil-prata",
@@ -2285,7 +2269,7 @@
   "verified_via": "google_shopping",
   "source": "mercadolivre.json",
   "min30": 1500.0,
-  "hdays": 1
+  "hdays": 2
  },
  {
   "id": "jogo-de-panelas-ceramic-life-brinox-smart-plu",
@@ -2397,7 +2381,7 @@
   "verified_via": "google_shopping",
   "source": "mercadolivre.json",
   "min30": 699.9,
-  "hdays": 2
+  "hdays": 3
  },
  {
   "id": "robo-aspirador-de-po-karcher-rcv-3",
@@ -2461,7 +2445,7 @@
   "verified_via": "google_shopping",
   "source": "mercadolivre.json",
   "min30": 131.93,
-  "hdays": 3
+  "hdays": 9
  },
  {
   "id": "kit-2-pares-tenis-masculino-sion-gel-sendai-a",
@@ -2509,7 +2493,7 @@
   "verified_via": "google_shopping",
   "source": "mercadolivre.json",
   "min30": 164.01,
-  "hdays": 1
+  "hdays": 7
  },
  {
   "id": "kit-2-tenis-abuzze-motion-esportivo-masculino",
@@ -2653,7 +2637,7 @@
   "verified_via": "google_shopping",
   "source": "mercadolivre.json",
   "min30": 1574.1,
-  "hdays": 3
+  "hdays": 8
  },
  {
   "id": "bicicleta-aro-29-gts-feel-rdx-freio-a-disco-2",
@@ -3165,7 +3149,7 @@
   "verified_via": "google_shopping",
   "source": "mercadolivre.json",
   "min30": 232.8,
-  "hdays": 3
+  "hdays": 9
  },
  {
   "id": "conjunto-feminino-colar-e-brinco-prata-925-pr",
@@ -3181,7 +3165,7 @@
   "verified_via": "google_shopping",
   "source": "mercadolivre.json",
   "min30": 201.04,
-  "hdays": 3
+  "hdays": 7
  },
  {
   "id": "corrente-prata-macica-925-laminado-italiano-6",
@@ -3213,7 +3197,7 @@
   "verified_via": "google_shopping",
   "source": "mercadolivre.json",
   "min30": 559.86,
-  "hdays": 3
+  "hdays": 9
  },
  {
   "id": "kit-corrente-de-prata-ponto-de-luz-coracao-br",
@@ -3245,7 +3229,7 @@
   "verified_via": "google_shopping",
   "source": "mercadolivre.json",
   "min30": 63.58,
-  "hdays": 3
+  "hdays": 9
  },
  {
   "id": "cordao-corrente-prata-1x1-masculina-grossa-wy",
@@ -3277,7 +3261,7 @@
   "verified_via": "google_shopping",
   "source": "mercadolivre.json",
   "min30": 2089.05,
-  "hdays": 3
+  "hdays": 4
  },
  {
   "id": "corrente-cordao-grossa-masculina-1x1",
@@ -3469,7 +3453,7 @@
   "verified_via": "google_shopping",
   "source": "prata925.json",
   "min30": 44.0,
-  "hdays": 2
+  "hdays": 6
  },
  {
   "id": "anel-solitario-prata-925-trabalhado-7-mm-shopee",
@@ -3517,7 +3501,7 @@
   "verified_via": "google_shopping",
   "source": "prata925.json",
   "min30": 27.5,
-  "hdays": 3
+  "hdays": 9
  },
  {
   "id": "corrente-de-prata-925-50cm-malha-fina-veneziana-outras-ml",
@@ -3533,7 +3517,7 @@
   "verified_via": "google_shopping",
   "source": "prata925.json",
   "min30": 40.0,
-  "hdays": 3
+  "hdays": 9
  },
  {
   "id": "corrente-veneziana-prata-925-de-45-cm-acervo-acessorios-ml",
@@ -3565,7 +3549,7 @@
   "verified_via": "google_shopping",
   "source": "prata925.json",
   "min30": 17.0,
-  "hdays": 1
+  "hdays": 7
  },
  {
   "id": "brinco-feminino-ponto-de-luz-prata-925-pedra-redonda-5m-shopee",
@@ -3709,7 +3693,7 @@
   "verified_via": "google_shopping",
   "source": "prata925.json",
   "min30": 39.9,
-  "hdays": 1
+  "hdays": 3
  },
  {
   "id": "colar-prata-925-ponto-de-luz-zirconia-redondo-shopee",
@@ -3981,7 +3965,7 @@
   "verified_via": "google_shopping",
   "source": "prata925.json",
   "min30": 19.9,
-  "hdays": 1
+  "hdays": 3
  },
  {
   "id": "conjunto-em-prata-925-brinco-e-colar-ponto-de-luz-corac-ml",
@@ -3997,7 +3981,7 @@
   "verified_via": "google_shopping",
   "source": "prata925.json",
   "min30": 135.0,
-  "hdays": 3
+  "hdays": 9
  },
  {
   "id": "anel-solitario-de-prata-925-namoro-compromisso-noivado-ml",
@@ -4029,7 +4013,7 @@
   "verified_via": "google_shopping",
   "source": "prata925.json",
   "min30": 129.27,
-  "hdays": 1
+  "hdays": 2
  },
  {
   "id": "pulseira-minimalista-prata-925-pomba-da-paz-prata-legit-ml",
@@ -4093,7 +4077,7 @@
   "verified_via": "google_shopping",
   "source": "prata925.json",
   "min30": 74.1,
-  "hdays": 3
+  "hdays": 5
  },
  {
   "id": "colar-ponto-de-luz-coracao-prata-925-caixinha-de-presen-ml",
@@ -4125,7 +4109,7 @@
   "verified_via": "google_shopping",
   "source": "prata925.json",
   "min30": 99.2,
-  "hdays": 3
+  "hdays": 9
  },
  {
   "id": "colar-corrente-coracao-feminino-prata-925-elegante-deli-shopee",
@@ -4189,7 +4173,7 @@
   "verified_via": "google_shopping",
   "source": "prata925.json",
   "min30": 19.0,
-  "hdays": 2
+  "hdays": 7
  },
  {
   "id": "colar-feminino-prata-925-com-pingente-coracao-vazado-cr-shopee",
@@ -4221,7 +4205,7 @@
   "verified_via": "google_shopping",
   "source": "prata925.json",
   "min30": 66.84,
-  "hdays": 3
+  "hdays": 9
  },
  {
   "id": "brinco-trio-trevo-resinado-branco-prata-925-shopee",
@@ -4301,7 +4285,7 @@
   "verified_via": "google_shopping",
   "source": "prata925.json",
   "min30": 55.0,
-  "hdays": 1
+  "hdays": 2
  },
  {
   "id": "trio-brinco-prata-925-ponto-de-luz-brilhante-zirconia-r-magalu",
@@ -4365,7 +4349,7 @@
   "verified_via": "google_shopping",
   "source": "prata925.json",
   "min30": 24.9,
-  "hdays": 3
+  "hdays": 7
  },
  {
   "id": "brinco-ponto-de-luz-zirconia-rosa-8mm-prata-925-shopee",
@@ -4381,7 +4365,7 @@
   "verified_via": "google_shopping",
   "source": "prata925.json",
   "min30": 32.0,
-  "hdays": 1
+  "hdays": 7
  },
  {
   "id": "brinco-ponto-de-luz-10mm-prata-925-legitima-hipoalereni-shopee",
@@ -4397,7 +4381,7 @@
   "verified_via": "google_shopping",
   "source": "prata925.json",
   "min30": 47.0,
-  "hdays": 3
+  "hdays": 8
  },
  {
   "id": "brinco-ponto-de-luz-zirconia-em-prata-925-shopee",
@@ -4509,7 +4493,7 @@
   "verified_via": "google_shopping",
   "source": "prata925.json",
   "min30": 37.05,
-  "hdays": 3
+  "hdays": 6
  },
  {
   "id": "brinco-de-prata-925-gota-e-coracoes-estilo-earcuff-crav-shopee",
@@ -4685,7 +4669,7 @@
   "verified_via": "google_shopping",
   "source": "prata925.json",
   "min30": 133.0,
-  "hdays": 1
+  "hdays": 3
  },
  {
   "id": "colar-inicial-3d-zirconia-prata-925-shopee",
@@ -4861,7 +4845,7 @@
   "verified_via": "store_page",
   "source": "shopee.json",
   "min30": 26.48,
-  "hdays": 1
+  "hdays": 2
  },
  {
   "id": "radio-retro-bluetooth-entrada-usb-microsd-lanterna-e-sainda",
@@ -4957,7 +4941,7 @@
   "verified_via": "store_page",
   "source": "shopee.json",
   "min30": 28.89,
-  "hdays": 3
+  "hdays": 9
  },
  {
   "id": "garrafa-modus-termica-1000ml-aco-inoxidavel-com-alca-paracor",
@@ -5149,7 +5133,7 @@
   "verified_via": "store_page",
   "source": "shopee.json",
   "min30": 161.9,
-  "hdays": 1
+  "hdays": 5
  },
  {
   "id": "the-perfect-top-insider",
@@ -5341,7 +5325,7 @@
   "verified_via": "store_page",
   "source": "shopee.json",
   "min30": 59.9,
-  "hdays": 3
+  "hdays": 4
  },
  {
   "id": "vestido-longo-feminino-duna-premium-eventos-casual-festa-for",
@@ -5437,7 +5421,7 @@
   "verified_via": "store_page",
   "source": "shopee.json",
   "min30": 99.9,
-  "hdays": 2
+  "hdays": 6
  },
  {
   "id": "tenis-esportivo-masculino-academia-casual-esportivo-para-tre",
@@ -5485,7 +5469,7 @@
   "verified_via": "store_page",
   "source": "shopee.json",
   "min30": 19.9,
-  "hdays": 3
+  "hdays": 9
  },
  {
   "id": "top-academia-fitness-feminino-top-academia-feminino-top-supl",
@@ -5517,7 +5501,7 @@
   "verified_via": "store_page",
   "source": "shopee.json",
   "min30": 29.99,
-  "hdays": 1
+  "hdays": 3
  },
  {
   "id": "kit-2pcs-blusa-halter-frente-unica-suplex-academia",
@@ -5773,7 +5757,7 @@
   "verified_via": "store_page",
   "source": "shopee.json",
   "min30": 41.0,
-  "hdays": 3
+  "hdays": 4
  },
  {
   "id": "creatina-monohidratado-pura-600g-dark-lab-100-pura",
@@ -5853,7 +5837,7 @@
   "verified_via": "store_page",
   "source": "shopee.json",
   "min30": 136.9,
-  "hdays": 2
+  "hdays": 8
  },
  {
   "id": "whey-protein-100-concentrado-refil-900g-dark-lab",
@@ -5917,7 +5901,7 @@
   "verified_via": "store_page",
   "source": "shopee.json",
   "min30": 78.9,
-  "hdays": 3
+  "hdays": 8
  },
  {
   "id": "kit-whey-core-70-de-proteina-concentrada-900g-pre-treino-evo",
@@ -6013,7 +5997,7 @@
   "verified_via": "store_page",
   "source": "shopee.json",
   "min30": 27.99,
-  "hdays": 3
+  "hdays": 9
  },
  {
   "id": "fones-bluetooth-x8-mini-sem-fio-estereo-touch-esportivo-apro",
@@ -6045,7 +6029,7 @@
   "verified_via": "store_page",
   "source": "shopee.json",
   "min30": 37.99,
-  "hdays": 2
+  "hdays": 6
  },
  {
   "id": "fone-de-ouvido-gamer-bluetooth-fone-tws-gamer-com-reducao-de",
@@ -6061,7 +6045,7 @@
   "verified_via": "store_page",
   "source": "shopee.json",
   "min30": 39.3,
-  "hdays": 1
+  "hdays": 2
  },
  {
   "id": "uniwity-mouse-gamer-sem-fio-bluetooth-2-4g-rgb-recarregavel",
@@ -6077,7 +6061,7 @@
   "verified_via": "store_page",
   "source": "shopee.json",
   "min30": 64.9,
-  "hdays": 3
+  "hdays": 7
  },
  {
   "id": "smartwatch-gps-bettdow-com-aplicativos-ai-integrados-resiste",
@@ -6813,7 +6797,7 @@
   "verified_via": "google_shopping",
   "source": "top800-casa-moda.json",
   "min30": 159.9,
-  "hdays": 3
+  "hdays": 9
  },
  {
   "id": "vestido-longo-laise",
@@ -10141,7 +10125,7 @@
   "verified_via": "google_shopping",
   "source": "top800-smartphones.json",
   "min30": 4999.0,
-  "hdays": 1
+  "hdays": 4
  },
  {
   "id": "iphone-16-256gb",
@@ -11965,7 +11949,7 @@
   "verified_via": "workspace_file",
   "source": "verified.json",
   "min30": 979.0,
-  "hdays": 1
+  "hdays": 7
  },
  {
   "id": "pingente-menino-meus-amores-ouro-18k",
@@ -11981,7 +11965,7 @@
   "verified_via": "workspace_file",
   "source": "verified.json",
   "min30": 2480.0,
-  "hdays": 3
+  "hdays": 9
  },
  {
   "id": "pingente-menina-meus-amores-ouro-18k",
@@ -11997,7 +11981,7 @@
   "verified_via": "workspace_file",
   "source": "verified.json",
   "min30": 1980.0,
-  "hdays": 3
+  "hdays": 9
  },
  {
   "id": "creatina-dark-lab-300g",
@@ -12461,7 +12445,7 @@
   "verified_via": "store_page",
   "source": "prateaunic-shop-list-2026-12-09.json",
   "min30": 28.99,
-  "hdays": 1
+  "hdays": 2
  },
  {
   "id": "prat-pingente-ponto-de-luz-redondo-em-prata-925",
@@ -12541,7 +12525,7 @@
   "verified_via": "store_page",
   "source": "prateaunic-shop-list-2026-12-09.json",
   "min30": 34.56,
-  "hdays": 1
+  "hdays": 3
  },
  {
   "id": "prat-brinco-ponto-de-luz-prata-925-2-mm-tarraxa-baby-in",
@@ -13324,7 +13308,7 @@
   "store": "Magalu",
   "url": "https://www.magazinevoce.com.br/magazinein_3195970/air-fryer-ultra-af-ut-01-preta-com-timer-32l/p/238533700/ep/efso/",
   "verified_via": "store_page",
-  "hdays": 1,
+  "hdays": 5,
   "min30": 189.9
  },
  {
@@ -13404,8 +13388,8 @@
   "store": "Magalu",
   "url": "https://www.magazinevoce.com.br/magazinein_3195970/micro-ondas-electrolux-23l-branco-efficient-me23b/p/235614000/ed/mond/",
   "verified_via": "store_page",
-  "hdays": 0,
-  "min30": null
+  "hdays": 1,
+  "min30": 549.0
  },
  {
   "affiliate": true,
@@ -13420,7 +13404,7 @@
   "store": "Magalu",
   "url": "https://www.magazinevoce.com.br/magazinein_3195970/micro-ondas-brastemp-32l-espelhado-bms46ar/p/230069100/ed/mond/",
   "verified_via": "store_page",
-  "hdays": 1,
+  "hdays": 6,
   "min30": 599.0
  },
  {
@@ -13548,8 +13532,8 @@
   "store": "Magalu",
   "url": "https://www.magazinevoce.com.br/magazinein_3195970/micro-ondas-philco-20l-branco-pmo24b/p/242068300/ed/mond/",
   "verified_via": "store_page+image_search",
-  "hdays": 0,
-  "min30": null
+  "hdays": 2,
+  "min30": 474.05
  },
  {
   "affiliate": true,
@@ -13580,8 +13564,8 @@
   "store": "Magalu",
   "url": "https://www.magazinevoce.com.br/magazinein_3195970/micro-ondas-mondial-21l-preto-mo-01-21/p/236538400/ed/mond/",
   "verified_via": "store_page+image_search",
-  "hdays": 0,
-  "min30": null
+  "hdays": 1,
+  "min30": 491.97
  },
  {
   "affiliate": true,
@@ -13596,7 +13580,7 @@
   "store": "Magalu",
   "url": "https://www.magazinevoce.com.br/magazinein_3195970/micro-ondas-electrolux-34l-cinza-espelhado-efficient-me34s/p/242183900/ed/mond/",
   "verified_via": "store_page+image_search",
-  "hdays": 1,
+  "hdays": 5,
   "min30": 729.0
  },
  {
@@ -13612,7 +13596,7 @@
   "store": "Magalu",
   "url": "https://www.magazinevoce.com.br/magazinein_3195970/micro-ondas-philco-33l-branco-pmo39b/p/241935800/ed/mond/",
   "verified_via": "store_page+image_search",
-  "hdays": 1,
+  "hdays": 7,
   "min30": 549.0
  },
  {
@@ -13628,7 +13612,7 @@
   "store": "Magalu",
   "url": "https://www.magazinevoce.com.br/magazinein_3195970/micro-ondas-brastemp-23l-inox-bms23ar/p/241633400/ed/mond/",
   "verified_via": "store_page+image_search",
-  "hdays": 1,
+  "hdays": 6,
   "min30": 549.0
  },
  {
@@ -13644,7 +13628,7 @@
   "store": "Magalu",
   "url": "https://www.magazinevoce.com.br/magazinein_3195970/cafeteira-espresso-nespresso-citiz-platinum-cinza/p/241889800/ep/cafe/",
   "verified_via": "store_page+image_search",
-  "hdays": 1,
+  "hdays": 7,
   "min30": 929.0
  },
  {
@@ -13708,7 +13692,7 @@
   "store": "Magalu",
   "url": "https://www.magazinevoce.com.br/magazinein_3195970/cafeteira-espresso-philco-pcfe07a-20-bar-2-xicaras-preto-220v/p/kj8a117j5c/ep/cafe/",
   "verified_via": "store_page+image_search",
-  "hdays": 1,
+  "hdays": 5,
   "min30": 439.91
  },
  {
@@ -13740,7 +13724,7 @@
   "store": "Magalu",
   "url": "https://www.magazinevoce.com.br/magazinein_3195970/robo-aspirador-wap-w96-30w/p/238011700/ep/eprb/",
   "verified_via": "store_page+image_search",
-  "hdays": 1,
+  "hdays": 5,
   "min30": 389.9
  },
  {
@@ -13756,7 +13740,7 @@
   "store": "Magalu",
   "url": "https://www.magazinevoce.com.br/magazinein_3195970/barbeador-eletrico-mondial-power-shave-be-02/p/237253400/pf/pbel/",
   "verified_via": "store_page+image_search",
-  "hdays": 1,
+  "hdays": 5,
   "min30": 119.9
  },
  {
@@ -13820,7 +13804,7 @@
   "store": "Magalu",
   "url": "https://www.magazinevoce.com.br/magazinein_3195970/ventilador-mondial-super-power-40cm-6-pas-3-velocidades-140w/p/231203900/ar/arvm/",
   "verified_via": "store_page",
-  "hdays": 1,
+  "hdays": 7,
   "min30": 142.0
  },
  {
@@ -13852,7 +13836,7 @@
   "store": "Magalu",
   "url": "https://www.magazinevoce.com.br/magazinein_3195970/ventilador-de-mesa-mondial-turbo-nvt-40-8p-b-40cm-8-pas-3-velocidades-preto-e-prata/p/238534400/ar/arvm/",
   "verified_via": "store_page",
-  "hdays": 1,
+  "hdays": 2,
   "min30": 179.9
  },
  {
@@ -13868,7 +13852,7 @@
   "store": "Magalu",
   "url": "https://www.magazinevoce.com.br/magazinein_3195970/ventilador-de-mesa-britania-bvt301-30cm-6-pas-3-velocidades-preto/p/237756500/ar/arvm/",
   "verified_via": "store_page",
-  "hdays": 1,
+  "hdays": 4,
   "min30": 119.9
  },
  {
@@ -13884,8 +13868,8 @@
   "store": "Magalu",
   "url": "https://www.magazinevoce.com.br/magazinein_3195970/ventilador-de-coluna-mondial-turbo-nvt-40c-8p-b-40cm-8-pas-3-velocidades-preto-e-prata/p/238534600/ar/arvl/",
   "verified_via": "store_page",
-  "hdays": 0,
-  "min30": null
+  "hdays": 3,
+  "min30": 238.93
  },
  {
   "affiliate": true,
@@ -13900,7 +13884,7 @@
   "store": "Magalu",
   "url": "https://www.magazinevoce.com.br/magazinein_3195970/ventilador-de-mesa-britania-bvt481-turbo-47cm-8-pas-3-velocidades-preto-33011174/p/240554900/ar/arvm/",
   "verified_via": "store_page",
-  "hdays": 1,
+  "hdays": 3,
   "min30": 199.0
  },
  {
@@ -13916,8 +13900,8 @@
   "store": "Magalu",
   "url": "https://www.magazinevoce.com.br/magazinein_3195970/geladeira-refrigerador-consul-smart-frost-free-duplex-branca-377l-crm44mbbna/p/240425000/ed/refr/",
   "verified_via": "store_page+image_search",
-  "hdays": 0,
-  "min30": null
+  "hdays": 2,
+  "min30": 2849.05
  },
  {
   "affiliate": true,
@@ -13964,8 +13948,8 @@
   "store": "Magalu",
   "url": "https://www.magazinevoce.com.br/magazinein_3195970/fogao-5-bocas-continental-inox-mesa-de-vidro-preto-tripla-chama-fc5gb/p/240157700/ed/fg5b/",
   "verified_via": "store_page",
-  "hdays": 0,
-  "min30": null
+  "hdays": 2,
+  "min30": 1747.46
  },
  {
   "affiliate": true,
@@ -13996,8 +13980,8 @@
   "store": "Magalu",
   "url": "https://www.magazinevoce.com.br/magazinein_3195970/fogao-electrolux-5-bocas-efficient-com-perfectcook-preto-fe5gb/p/240157000/ed/fg5b/",
   "verified_via": "store_page",
-  "hdays": 0,
-  "min30": null
+  "hdays": 4,
+  "min30": 2059.0
  },
  {
   "affiliate": true,
@@ -14012,7 +13996,7 @@
   "store": "Magalu",
   "url": "https://www.magazinevoce.com.br/magazinein_3195970/tanquinho-de-lavar-roupas-suggar-15kg-eco-le1521br/p/238113500/ed/tank/",
   "verified_via": "store_page+image_search",
-  "hdays": 1,
+  "hdays": 5,
   "min30": 529.0
  },
  {
@@ -14044,7 +14028,7 @@
   "store": "Magalu",
   "url": "https://www.magazinevoce.com.br/magazinein_3195970/lavadora-de-roupas-consul-12kg-16-programas-de-lavagem-branca-cwh12bb/p/236161100/ed/lava/",
   "verified_via": "store_page+image_search",
-  "hdays": 1,
+  "hdays": 4,
   "min30": 1799.0
  },
  {
@@ -14108,7 +14092,7 @@
   "store": "Magalu",
   "url": "https://www.magazinevoce.com.br/magazinein_3195970/freezer-horizontal-consul-2-portas-414l-chb42fbana/p/235207000/ed/free/",
   "verified_via": "store_page",
-  "hdays": 1,
+  "hdays": 7,
   "min30": 3599.99
  },
  {
@@ -14780,7 +14764,7 @@
   "affiliate": false,
   "verified_via": "ofertas.speedco.com.br — preço conferido 10/12/2026 às 01h25",
   "source": "expansao-1000",
-  "hdays": 1,
+  "hdays": 7,
   "min30": 25.99
  },
  {
@@ -14828,7 +14812,7 @@
   "affiliate": false,
   "verified_via": "ofertas.speedco.com.br — preço conferido 10/12/2026 às 01h25",
   "source": "expansao-1000",
-  "hdays": 1,
+  "hdays": 7,
   "min30": 55.9
  },
  {
@@ -14844,8 +14828,8 @@
   "affiliate": false,
   "verified_via": "ofertas.speedco.com.br — preço conferido 10/12/2026 às 01h25",
   "source": "expansao-1000",
-  "hdays": 0,
-  "min30": null
+  "hdays": 1,
+  "min30": 94.63
  },
  {
   "id": "compressor-ar-genai-480a-power-bank",
@@ -14892,7 +14876,7 @@
   "affiliate": false,
   "verified_via": "ofertas.speedco.com.br — preço conferido 10/12/2026 às 01h25",
   "source": "expansao-1000",
-  "hdays": 1,
+  "hdays": 5,
   "min30": 69.99
  },
  {
@@ -14908,7 +14892,7 @@
   "affiliate": false,
   "verified_via": "ofertas.speedco.com.br — preço conferido 10/12/2026 às 01h25",
   "source": "expansao-1000",
-  "hdays": 1,
+  "hdays": 6,
   "min30": 23.8
  },
  {
@@ -14956,7 +14940,7 @@
   "affiliate": false,
   "verified_via": "ofertas.speedco.com.br — preço conferido 10/12/2026 às 01h25",
   "source": "expansao-1000",
-  "hdays": 1,
+  "hdays": 2,
   "min30": 129.0
  },
  {
@@ -15004,8 +14988,8 @@
   "affiliate": false,
   "verified_via": "ofertas.speedco.com.br — preço conferido 10/12/2026 às 01h25",
   "source": "expansao-1000",
-  "hdays": 0,
-  "min30": null
+  "hdays": 3,
+  "min30": 35.0
  },
  {
   "id": "metoo-bonecas-princesas-pelucia",
@@ -15020,8 +15004,8 @@
   "affiliate": false,
   "verified_via": "ofertas.speedco.com.br — preço conferido 10/12/2026 às 01h25",
   "source": "expansao-1000",
-  "hdays": 0,
-  "min30": null
+  "hdays": 3,
+  "min30": 69.99
  },
  {
   "id": "chuteiras-futsal-indoor-kakao",
@@ -15052,7 +15036,7 @@
   "affiliate": false,
   "verified_via": "ofertas.speedco.com.br — preço conferido 10/12/2026 às 01h25",
   "source": "expansao-1000",
-  "hdays": 1,
+  "hdays": 4,
   "min30": 266.99
  },
  {
@@ -15068,7 +15052,7 @@
   "affiliate": false,
   "verified_via": "ofertas.speedco.com.br — preço conferido 10/12/2026 às 01h25",
   "source": "expansao-1000",
-  "hdays": 1,
+  "hdays": 5,
   "min30": 19.99
  },
  {
@@ -15084,8 +15068,8 @@
   "affiliate": false,
   "verified_via": "ofertas.speedco.com.br — preço conferido 10/12/2026 às 01h25",
   "source": "expansao-1000",
-  "hdays": 0,
-  "min30": null
+  "hdays": 1,
+  "min30": 11.66
  },
  {
   "id": "oculos-visao-feminino-oval-fotocromatico",
@@ -15132,7 +15116,7 @@
   "affiliate": false,
   "verified_via": "ofertas.speedco.com.br — preço conferido 10/12/2026 às 01h25",
   "source": "expansao-1000",
-  "hdays": 1,
+  "hdays": 7,
   "min30": 199.9
  },
  {
@@ -15260,8 +15244,8 @@
   "affiliate": true,
   "verified_via": "nike.com.br 2026-12-13",
   "source": "awin-nike",
-  "min30": 759.99,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "nike-revolution-8-masc",
@@ -15276,8 +15260,8 @@
   "affiliate": true,
   "verified_via": "nike.com.br 2026-12-13",
   "source": "awin-nike",
-  "min30": 299.99,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "nike-dunk-low-panda-fem",
@@ -15292,8 +15276,8 @@
   "affiliate": true,
   "verified_via": "nike.com.br 2026-12-13",
   "source": "awin-nike",
-  "min30": 854.99,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "nike-revolution-8-fem",
@@ -15308,8 +15292,8 @@
   "affiliate": true,
   "verified_via": "nike.com.br 2026-12-13",
   "source": "awin-nike",
-  "min30": 299.99,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "nike-dunk-low-retro-masc",
@@ -15324,8 +15308,8 @@
   "affiliate": true,
   "verified_via": "nike.com.br 2026-12-13",
   "source": "awin-nike",
-  "min30": 854.99,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "nike-court-vision-low-fem",
@@ -15340,8 +15324,8 @@
   "affiliate": true,
   "verified_via": "nike.com.br 2026-12-13",
   "source": "awin-nike",
-  "min30": 329.98,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "nike-air-max-excee-masc",
@@ -15356,8 +15340,8 @@
   "affiliate": true,
   "verified_via": "nike.com.br 2026-12-13",
   "source": "awin-nike",
-  "min30": 419.99,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "nike-flex-experience-run-12-masc",
@@ -15372,8 +15356,8 @@
   "affiliate": true,
   "verified_via": "nike.com.br 2026-12-13",
   "source": "awin-nike",
-  "min30": 229.99,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "nike-dunk-low-fem-109513",
@@ -15388,8 +15372,8 @@
   "affiliate": true,
   "verified_via": "nike.com.br 2026-12-13",
   "source": "awin-nike",
-  "min30": 575.99,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "nike-winflo-11-masc",
@@ -15404,8 +15388,8 @@
   "affiliate": true,
   "verified_via": "nike.com.br 2026-12-13",
   "source": "awin-nike",
-  "min30": 370.0,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "nike-p-6000-masc",
@@ -15420,8 +15404,8 @@
   "affiliate": true,
   "verified_via": "nike.com.br 2026-12-13",
   "source": "awin-nike",
-  "min30": 625.99,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "nike-gamma-force-fem",
@@ -15436,8 +15420,8 @@
   "affiliate": true,
   "verified_via": "nike.com.br 2026-12-13",
   "source": "awin-nike",
-  "min30": 419.99,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "phyto-softness-shampoo",
@@ -15452,8 +15436,8 @@
   "affiliate": true,
   "verified_via": "loja oficial 2026-12-13",
   "source": "awin",
-  "min30": 95.4,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "phyto-plage-oleo-uv",
@@ -15468,8 +15452,8 @@
   "affiliate": true,
   "verified_via": "loja oficial 2026-12-13",
   "source": "awin",
-  "min30": 147.0,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "phyto-volume-spray",
@@ -15484,8 +15468,8 @@
   "affiliate": true,
   "verified_via": "loja oficial 2026-12-13",
   "source": "awin",
-  "min30": 164.5,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "phyto-intense-curls-shampoo",
@@ -15500,8 +15484,8 @@
   "affiliate": true,
   "verified_via": "loja oficial 2026-12-13",
   "source": "awin",
-  "min30": 74.5,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "phyto-curls-condicionador",
@@ -15516,8 +15500,8 @@
   "affiliate": true,
   "verified_via": "loja oficial 2026-12-13",
   "source": "awin",
-  "min30": 147.0,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "reserva-camiseta-est-pica-pau-hitchcock-birds",
@@ -15533,7 +15517,7 @@
   "verified_via": "loja oficial 2026-12-13",
   "source": "awin",
   "min30": 119.9,
-  "hdays": 1
+  "hdays": 4
  },
  {
   "id": "reserva-camiseta-ml-listrado-carioca",
@@ -15548,8 +15532,8 @@
   "affiliate": true,
   "verified_via": "loja oficial 2026-12-13",
   "source": "awin",
-  "min30": 278.9,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "reserva-bermuda-sarja-biarritz",
@@ -15564,8 +15548,8 @@
   "affiliate": true,
   "verified_via": "loja oficial 2026-12-13",
   "source": "awin",
-  "min30": 250.9,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "reserva-camiseta-malha-color-contraste-summer",
@@ -15580,8 +15564,8 @@
   "affiliate": true,
   "verified_via": "loja oficial 2026-12-13",
   "source": "awin",
-  "min30": 119.9,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "reserva-camiseta-slim-estampa-indian-sample",
@@ -15596,8 +15580,8 @@
   "affiliate": true,
   "verified_via": "loja oficial 2026-12-13",
   "source": "awin",
-  "min30": 99.9,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "reserva-bermuda-basica-treino",
@@ -15612,8 +15596,8 @@
   "affiliate": true,
   "verified_via": "loja oficial 2026-12-13",
   "source": "awin",
-  "min30": 178.9,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "reserva-camiseta-est-remo-minimal",
@@ -15629,7 +15613,7 @@
   "verified_via": "loja oficial 2026-12-13",
   "source": "awin",
   "min30": 110.9,
-  "hdays": 1
+  "hdays": 3
  },
  {
   "id": "reserva-tenis-simples-2-0-masculino",
@@ -15644,8 +15628,8 @@
   "affiliate": true,
   "verified_via": "loja oficial 2026-12-13",
   "source": "awin",
-  "min30": 278.9,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "reserva-tenis-rsv-r-vintage-headliner",
@@ -15661,7 +15645,7 @@
   "verified_via": "loja oficial 2026-12-13",
   "source": "awin",
   "min30": 390.9,
-  "hdays": 1
+  "hdays": 3
  },
  {
   "id": "reserva-tenis-rsv-pc300",
@@ -15676,8 +15660,8 @@
   "affiliate": true,
   "verified_via": "loja oficial 2026-12-13",
   "source": "awin",
-  "min30": 274.9,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "adidas-barreda-homem",
@@ -15692,8 +15676,8 @@
   "affiliate": true,
   "verified_via": "loja oficial 2026-12-13",
   "source": "awin",
-  "min30": 229.99,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "adidas-tenis-samba-og-mulher",
@@ -15709,7 +15693,7 @@
   "verified_via": "loja oficial 2026-12-13",
   "source": "awin",
   "min30": 599.99,
-  "hdays": 1
+  "hdays": 4
  },
  {
   "id": "adidas-tenis-para-corrida-de-trilha-terrex-agravic-spee",
@@ -15725,7 +15709,7 @@
   "verified_via": "loja oficial 2026-12-13",
   "source": "awin",
   "min30": 699.99,
-  "hdays": 1
+  "hdays": 3
  },
  {
   "id": "adidas-tenis-sl-72-rs-homem",
@@ -15740,8 +15724,8 @@
   "affiliate": true,
   "verified_via": "loja oficial 2026-12-13",
   "source": "awin",
-  "min30": 479.99,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "adidas-tenis-ultraboost-5-mulher",
@@ -15756,8 +15740,8 @@
   "affiliate": true,
   "verified_via": "loja oficial 2026-12-13",
   "source": "awin",
-  "min30": 699.99,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "adidas-tenis-campus-00s-homem",
@@ -15772,8 +15756,8 @@
   "affiliate": true,
   "verified_via": "loja oficial 2026-12-13",
   "source": "awin",
-  "min30": 429.99,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "adidas-tenis-adi2000-homem",
@@ -15788,8 +15772,8 @@
   "affiliate": true,
   "verified_via": "loja oficial 2026-12-13",
   "source": "awin",
-  "min30": 499.99,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "adidas-tenis-sl-72-og-mulher",
@@ -15804,8 +15788,8 @@
   "affiliate": true,
   "verified_via": "loja oficial 2026-12-13",
   "source": "awin",
-  "min30": 449.99,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "adidas-tenis-superstar-ii-mulher",
@@ -15821,7 +15805,7 @@
   "verified_via": "loja oficial 2026-12-13",
   "source": "awin",
   "min30": 449.99,
-  "hdays": 1
+  "hdays": 4
  },
  {
   "id": "adidas-tenis-handball-spezial-mulher",
@@ -15836,8 +15820,8 @@
   "affiliate": true,
   "verified_via": "loja oficial 2026-12-13",
   "source": "awin",
-  "min30": 499.99,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "puma-tenis-speedcat-metallic-unissex",
@@ -15852,8 +15836,8 @@
   "affiliate": true,
   "verified_via": "loja oficial 2026-12-13",
   "source": "awin",
-  "min30": 499.99,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "puma-tenis-palermo-cow-print-feminino",
@@ -15869,7 +15853,7 @@
   "verified_via": "loja oficial 2026-12-13",
   "source": "awin",
   "min30": 499.99,
-  "hdays": 1
+  "hdays": 3
  },
  {
   "id": "puma-tenis-rs-x-reinvention",
@@ -15885,7 +15869,7 @@
   "verified_via": "loja oficial 2026-12-13",
   "source": "awin",
   "min30": 479.99,
-  "hdays": 1
+  "hdays": 4
  },
  {
   "id": "puma-tenis-slipstream",
@@ -15900,8 +15884,8 @@
   "affiliate": true,
   "verified_via": "loja oficial 2026-12-13",
   "source": "awin",
-  "min30": 499.99,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "puma-tenis-carina-bold",
@@ -15916,8 +15900,8 @@
   "affiliate": true,
   "verified_via": "loja oficial 2026-12-13",
   "source": "awin",
-  "min30": 249.99,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "puma-tenis-jada-feminino",
@@ -15932,8 +15916,8 @@
   "affiliate": true,
   "verified_via": "loja oficial 2026-12-13",
   "source": "awin",
-  "min30": 279.99,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "puma-tenis-x-ray-3-feminino",
@@ -15948,8 +15932,8 @@
   "affiliate": true,
   "verified_via": "loja oficial 2026-12-13",
   "source": "awin",
-  "min30": 399.99,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "puma-tenis-puma-caven-2-0",
@@ -15964,8 +15948,8 @@
   "affiliate": true,
   "verified_via": "loja oficial 2026-12-13",
   "source": "awin",
-  "min30": 299.99,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "puma-tenis-puma-shuffle",
@@ -15980,8 +15964,8 @@
   "affiliate": true,
   "verified_via": "loja oficial 2026-12-13",
   "source": "awin",
-  "min30": 269.99,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  },
  {
   "id": "puma-tenis-flyer-flex-feminino",
@@ -15996,7 +15980,7 @@
   "affiliate": true,
   "verified_via": "loja oficial 2026-12-13",
   "source": "awin",
-  "min30": 259.99,
-  "hdays": 1
+  "min30": null,
+  "hdays": 0
  }
 ]
