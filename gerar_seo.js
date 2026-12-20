@@ -13,7 +13,8 @@ process.argv.slice(2).forEach(a => {
 });
 const OUTDIR = args.outdir || path.join(__dirname, "docs");
 const BASE = "https://minadogarimpo.com.br";
-const PAGINAS = ["/", "/catalogo/", "/sobre/", "/privacidade/", "/contato/"];
+const PAGINAS = ["/", "/mina/", "/catalogo/", "/voce-sabia/", "/sobre/", "/privacidade/", "/contato/"];
+try { const vs = path.join(OUTDIR, "voce-sabia"); fs.readdirSync(vs, {withFileTypes:true}).filter(d=>d.isDirectory()).forEach(d=>PAGINAS.push("/voce-sabia/"+d.name+"/")); } catch(e) {}
 fs.mkdirSync(OUTDIR, { recursive: true });
 fs.writeFileSync(path.join(OUTDIR, "robots.txt"),
   "User-agent: *\nAllow: /\n\nSitemap: " + BASE + "/sitemap.xml\n");

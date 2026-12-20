@@ -6,7 +6,7 @@
    PRODUTOS_DO_DIA (comentários no template) pelo conteúdo do
    thumbs.json e pelos 20 produtos do dia (mesma seleção do robô
    de WhatsApp, via selecao.js)
-   e grava docs/index.html (publicado no GitHub Pages).
+   e grava docs/mina/index.html (publicado no GitHub Pages).
    Se thumbs.json tiver menos de 15 fotos, falha com mensagem clara,
    para o jogo não ir ao ar quebrado.
 
@@ -35,7 +35,7 @@ const PRODUCTS_FILE = achar("products", [
   path.join(__dirname, "..", "garimpo-whatsapp-bot", "products.json"),
   path.join(__dirname, "..", "..", "garimpo-whatsapp-bot", "products.json"),
 ]);
-const OUT_FILE = args.out || path.join(__dirname, "docs", "index.html");
+const OUT_FILE = args.out || path.join(__dirname, "docs", "mina", "index.html");
 const dateStr = args.date || todayBRT(); // workflow das 11h pre-monta a edicao que vale a partir das 12h de hoje
 
 function falhar(msg) {
