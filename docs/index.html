@@ -192,7 +192,7 @@
     .hero{padding:54px 60px;border-radius:32px}
     .hero h1{font-size:56px;max-width:760px}
     .hero p{font-size:20px}
-    .cats{grid-template-columns:repeat(8,1fr);gap:14px}
+    .cats{grid-template-columns:repeat(9,1fr);gap:14px}
     .cat{padding:22px 4px;border-radius:20px}
     .grid{grid-template-columns:repeat(4,1fr);gap:22px}
     #gridHome{grid-template-columns:repeat(2,1fr);gap:26px}
@@ -804,14 +804,34 @@ var PRODUCTS = [
   "href": "https://www.amazon.com.br/dp/B097ND7Z5Q?tag=garimpode04b5-20",
   "img": "https://i.zst.com.br/thumbs/51/15/2b/-1011930908.jpg",
   "grupo": "Casa"
- }
+ },
+{
+ "cat": "Pet",
+ "title": "Ração Special Dog Premium Carne para Cães Adultos 15kg",
+ "tag": "Pet · Magalu",
+ "price": "R$ 98,90",
+ "disc": "24% menor que o preço de referência · anunciado pela loja",
+ "href": "https://www.magazinevoce.com.br/magazinein_3195970/racao-special-dog-premium-carne-para-caes-adultos-manfrim/p/jcabb65gj9/pe/prac/",
+ "img": "https://a-static.mlcdn.com.br/800x560/racao-special-dog-premium-carne-para-caes-adultos-manfrim/petshopsaudeanimal/69b36da6066911efb6c04201ac185034/f2c6d350b50fd0fa21302c2c0cd45978.jpeg",
+ "grupo": "Pet"
+},
+{
+ "cat": "Pet",
+ "title": "Tapete Higiênico para Cães Sekopet Mijão 60x60cm com 50 unidades",
+ "tag": "Pet · Magalu",
+ "price": "R$ 54,99",
+ "disc": "44% menor que o preço de referência · anunciado pela loja",
+ "href": "https://www.magazinevoce.com.br/magazinein_3195970/tapete-higienico-para-caes-sekopet-mijao-60x60-ou-60x90-descartavel-6-camadas-alta-absorcao-cachorro/p/ahhg51k52d/pe/ptgi/",
+ "img": "https://a-static.mlcdn.com.br/800x560/tapete-higienico-para-caes-sekopet-mijao-60x60-ou-60x90-descartavel-6-camadas-alta-absorcao-cachorro/shopniz/tapete-pet-60x60-50u/e45f030f8db14173147f3ec634448b4c.jpeg",
+ "grupo": "Pet"
+}
 ];
 
 /* Alinhado ao campo grupo de PRODUCTS: nenhuma categoria vazia.
-   Grade 4x2 = Todos + 7 grupos reais (Casa, Tech, Beleza, Cozinha, Moda, Esporte, Saúde). */
+   Todos + 8 grupos reais (Casa, Tech, Beleza, Cozinha, Moda, Esporte, Saúde, Pet). */
 var CATEGORIAS = [
   ['Todos','✨'],['Casa','🏠'],['Tech','💻'],['Beleza','💄'],
-  ['Cozinha','🍳'],['Moda','👕'],['Esporte','🏃'],['Saúde','💚']
+  ['Cozinha','🍳'],['Moda','👕'],['Esporte','🏃'],['Saúde','💚'],['Pet','🐾']
 ];
 var estado = { categoria: 'Todos', busca: '' };
 
