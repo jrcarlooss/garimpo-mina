@@ -1144,34 +1144,55 @@ document.getElementById('promoBtn').addEventListener('click',function(){
     preco:promoBalloonProduto?promoBalloonProduto.price:''});
 });
 
-function renderPlay(){
-  var cards = PRODUCTS.slice(0, 10).map(function(p){
-    return '<div class="playcard">' +
-      '<img loading="lazy" src="'+esc(p.img || FALLBACK_IMG)+'" alt="'+esc(p.title)+'">' +
-      '<div class="shade"></div><div class="playinfo">' +
-      '<span class="pill">ACHADO DO DIA</span><h3>'+esc(p.title)+'</h3>' +
-       '<p class="bigprice">'+esc(p.price)+'</p><p class="precoNota">Preço consultado na loja · '+esc(p.disc)+'</p>' +
-      '<a class="btn" target="_blank" rel="sponsored noopener" href="'+esc(p.href)+'" ' +
-         'data-offer data-origem="play" data-produto="'+esc(p.title)+'">Ver oferta ↗</a>' +
-      '</div></div>';
+/* Garimpo Play: toda dica publicada entra automaticamente.
+   A fonte é o índice público /voce-sabia/ (article.card), o mesmo
+   atualizado quando um artigo diário é publicado. Assim, artigo novo
+   aparece no Play sem edição manual da home e sem duplicar slug. */
+var SABIA_PLAY_ARTIGOS=null;
+function artigosSabiaFallback(){
+  return VOCE_SABIA.filter(function(a){return a.publicado===true;}).map(function(a){
+    return {slug:a.slug,titulo:a.titulo,resumo:a.descricao,categoria:a.cat||'Casa',img:a.img,srcset:'',href:'/voce-sabia/'+a.slug+'/'};
   });
-  cards.splice(3,0,'<div class="playcard sabiaPlay">' +
-    '<div class="sabiaPlayImgWrap"><img class="sabiaPlayImg" loading="lazy" src="'+SABIA_COZINHA_IMG+'" alt="Cozinha organizada com potes e utensílios">' +
-    '<span class="sabiaSelo">VOCÊ SABIA?</span></div>' +
-    '<div class="sabiaPlayBody"><h3>3 itens que ajudam a organizar sua cozinha</h3>' +
-    '<p>Dica rápida pra sua casa, sem precisar de oferta.</p>' +
-    '<button class="btn ghost" onclick="showView(\'conteudo\');track(\'conteudo_click\',{origem:\'play\'})">Descobrir produtos ↗</button></div></div>');
-  cards.push('<div class="playcard conteudo"><div>' +
-    '<span class="pill">GARIMPO OU CILADA?</span>' +
-    '<h3 style="font-size:28px">Desconto de verdade se prova com histórico, não com preço riscado.</h3>' +
-    '<p>É assim que a gente separa achado de cilada.</p></div></div>');
-  cards.push('<div class="playcard conteudo"><div>' +
-    '<span class="pill">WHATSAPP</span>' +
-    '<h3 style="font-size:28px">Quer ver mais oportunidades?</h3><p>Os próximos achados podem aparecer no grupo.</p>' +
-    '<a class="btn" target="_blank" rel="noopener" ' +
-       'href="https://chat.whatsapp.com/K6ZAIwDifuX2151NAMDxQG?s=cl&p=a&iam=2" ' +
-       'onclick="track(\'whatsapp_click\',{origem:\'play\'})">Entrar no grupo</a></div></div>');
-  document.getElementById('playFeed').innerHTML = cards.join('');
+}
+function cardSabiaPlay(a){
+  var srcset=a.srcset ? ' srcset="'+esc(a.srcset)+'" sizes="(max-width:700px) 100vw, 640px"' : '';
+  return '<article class="playcard sabiaPlay" data-sabia-play="'+esc(a.slug)+'">' +
+    '<div class="sabiaPlayImgWrap"><img class="sabiaPlayImg" loading="lazy" decoding="async" src="'+esc(a.img)+'"'+srcset+' alt="'+esc(a.titulo)+'">' +
+    '<span class="sabiaSelo">VOCÊ SABIA? · '+esc(a.categoria)+'</span></div>' +
+    '<div class="sabiaPlayBody"><h3>'+esc(a.titulo)+'</h3><p>'+esc(a.resumo)+'</p>' +
+    '<a class="btn ghost" href="'+esc(a.href)+'" onclick="track(\'voce_sabia_click\',{origem:\'play\',slug:\''+esc(a.slug)+'\'})">Ler guia →</a></div></article>';
+}
+function renderPlay(){
+  var artigos=(SABIA_PLAY_ARTIGOS&&SABIA_PLAY_ARTIGOS.length)?SABIA_PLAY_ARTIGOS:artigosSabiaFallback();
+  var vistos={}, unicos=[];
+  artigos.forEach(function(a){var chave=a.slug||a.href;if(!chave||vistos[chave])return;vistos[chave]=1;unicos.push(a);});
+  var produtos=PRODUCTS.slice(0,Math.max(10,unicos.length*2)).map(function(p){
+    return '<div class="playcard"><img loading="lazy" src="'+esc(p.img||FALLBACK_IMG)+'" alt="'+esc(p.title)+'">' +
+      '<div class="shade"></div><div class="playinfo"><span class="pill">ACHADO DO DIA</span><h3>'+esc(p.title)+'</h3>' +
+      '<p class="bigprice">'+esc(p.price)+'</p><p class="precoNota">Preço consultado na loja · '+esc(p.disc)+'</p>' +
+      '<a class="btn" target="_blank" rel="sponsored noopener" href="'+esc(p.href)+'" data-offer data-origem="play" data-produto="'+esc(p.title)+'">Ver oferta ↗</a></div></div>';
+  });
+  var cards=[], ia=0;
+  produtos.forEach(function(card,i){cards.push(card);if((i+1)%2===0&&ia<unicos.length)cards.push(cardSabiaPlay(unicos[ia++]));});
+  while(ia<unicos.length)cards.push(cardSabiaPlay(unicos[ia++]));
+  cards.push('<div class="playcard conteudo"><div><span class="pill">GARIMPO OU CILADA?</span><h3 style="font-size:28px">Desconto de verdade se prova com histórico, não com preço riscado.</h3><p>É assim que a gente separa achado de cilada.</p></div></div>');
+  cards.push('<div class="playcard conteudo"><div><span class="pill">WHATSAPP</span><h3 style="font-size:28px">Quer ver mais oportunidades?</h3><p>Os próximos achados podem aparecer no grupo.</p><a class="btn" target="_blank" rel="noopener" href="https://chat.whatsapp.com/K6ZAIwDifuX2151NAMDxQG?s=cl&p=a&iam=2" onclick="track(\'whatsapp_click\',{origem:\'play\'})">Entrar no grupo</a></div></div>');
+  document.getElementById('playFeed').innerHTML=cards.join('');
+}
+function carregarArtigosSabiaPlay(){
+  fetch('voce-sabia/',{headers:{'Accept':'text/html'}})
+   .then(function(r){if(!r.ok)throw new Error('voce-sabia '+r.status);return r.text();})
+   .then(function(html){
+     var doc=new DOMParser().parseFromString(html,'text/html'), vistos={}, artigos=[];
+     doc.querySelectorAll('article.card a[href^="/voce-sabia/"]').forEach(function(link){
+       var partes=(link.getAttribute('href')||'').split('/').filter(Boolean), slug=partes.length===2?partes[1]:'';
+       if(!/^[a-z0-9-]+$/.test(slug)||vistos[slug])return;
+       var img=link.querySelector('img'), titulo=link.querySelector('h2,h3'), resumo=link.querySelector('p'), categoria=link.querySelector('.selo');
+       if(!img||!titulo)return; vistos[slug]=1;
+       artigos.push({slug:slug,titulo:titulo.textContent.trim(),resumo:resumo?resumo.textContent.trim():'',categoria:categoria?categoria.textContent.trim():'Casa',img:img.getAttribute('src')||'',srcset:img.getAttribute('srcset')||'',href:'/voce-sabia/'+slug+'/'});
+     });
+     if(artigos.length){SABIA_PLAY_ARTIGOS=artigos;renderPlay();track('voce_sabia_play_carregado',{artigos:artigos.length});}
+   }).catch(function(){});
 }
 
 document.getElementById('q').addEventListener('input', function(e){
@@ -1230,6 +1251,7 @@ renderHome();
 renderGrid();
 renderSabia();
 renderPlay();
+carregarArtigosSabiaPlay();
 track('page_view', { pagina: 'home', produtos: PRODUCTS.length });
 if(location.hash==='#explorar'||location.hash==='#catalogo') showView('catalogo');
 </script>
