@@ -39,6 +39,7 @@ const gerados = items
                ...(p.pet_item != null ? { pet_item: p.pet_item } : {}),
                ...(p.cozinha_item != null ? { cozinha_item: p.cozinha_item } : {}),
                ...(p.saude_item != null ? { saude_item: p.saude_item } : {}),
+               ...(p.shein_item != null ? { shein_item: p.shein_item } : {}),
                ...(p.verified_at ? { verified_at: p.verified_at } : {}) }));
 
 /* --- mescla com o produtos.json já commitado (nunca sobrescrever às cegas) --- */
@@ -62,12 +63,13 @@ for (const p of gerados) {
 }
 let preservados = 0;
 for (const p of existentes) {
-  const marcado = p.pet_item != null || p.cozinha_item != null || p.saude_item != null;
+  const marcado = p.pet_item != null || p.cozinha_item != null || p.saude_item != null || p.shein_item != null;
   if (!CATS_PRESERVAR.has(p.cat) && catsFonte.has(p.cat) && !marcado) continue;
   if (p.lendario === true || !(Number(p.price) > 0)) continue;
   const id = String(p.id || ""), url = chaveUrl(p.url);
-  if ((id && idsVistos.has(id)) || (url && urlsVistas.has(url))) continue;
-  if (id) idsVistos.add(id); if (url) urlsVistas.add(url);
+  const urlCompartilhada = p.shein_item != null; // SHEIN: link da colecao, dedupe so por id
+  if ((id && idsVistos.has(id)) || (!urlCompartilhada && url && urlsVistas.has(url))) continue;
+  if (id) idsVistos.add(id); if (url && !urlCompartilhada) urlsVistas.add(url);
   produtos.push({ ...p, desconto: typeof p.desconto === "number" ? p.desconto : desconto(p) });
   preservados++;
 }
@@ -80,6 +82,10 @@ for (const cat of CATS_PRESERVAR) {
   if ((depois[cat] || 0) < minimo)
     problemas.push(cat + ": " + (depois[cat] || 0) + " < mínimo " + minimo);
 }
+const sheinAntes = existentes.filter(p => p.shein_item != null).length;
+const sheinDepois = produtos.filter(p => p.shein_item != null).length;
+if (sheinDepois < sheinAntes)
+  problemas.push("shein: " + sheinDepois + " < existente " + sheinAntes);
 if (existentes.length && produtos.length < existentes.length)
   problemas.push("total: " + produtos.length + " < existente " + existentes.length);
 if (problemas.length) {
