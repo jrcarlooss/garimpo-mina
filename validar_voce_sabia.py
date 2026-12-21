@@ -13,6 +13,7 @@ CTA WhatsApp + link da categoria exata.
 Rodar antes de publicar: python3 validar_voce_sabia.py
 """
 import html
+import json
 import itertools
 import pathlib
 import re
@@ -32,6 +33,8 @@ MOLDES_PROIBIDOS = [
     re.compile(r"\bn[aã]o precisa de\b.{0,80}\bprecisa\b", re.I),
     re.compile(r"\bn[aã]o [eé] falta de\b", re.I),
 ]
+AVISO_EXATO = ("Alguns links são de afiliado e podem gerar comissão para o Garimpo, "
+               "sem custo adicional para você. Preços podem mudar; confira na loja.")
 STOP = {"a", "o", "as", "os", "de", "do", "da", "dos", "das", "em", "no", "na",
         "nos", "nas", "e", "ou", "para", "pra", "por", "com", "sem", "que",
         "seu", "sua", "seus", "suas", "um", "uma", "ao", "à"}
@@ -70,6 +73,39 @@ def main():
         return 1
     erros = []
     titulos = {}
+    contrato_path = RAIZ.parent.parent / "voce_sabia_contrato.json"
+    historico_path = RAIZ / "historico-editorial.json"
+    contrato = json.loads(contrato_path.read_text(encoding="utf-8")) if contrato_path.exists() else {}
+    historico = json.loads(historico_path.read_text(encoding="utf-8")).get("artigos", []) if historico_path.exists() else []
+    formatos = contrato.get("formatos", [])
+    formato_ids = [f.get("id") for f in formatos]
+    if len(formatos) != 20 or len(set(formato_ids)) != 20:
+        erros.append("contrato deve ter exatamente 20 formatos únicos")
+    for formato in formatos:
+        arq = formato.get("arquitetura", {})
+        if not all(arq.get(k) for k in ("abertura", "dicas", "erro_comum", "produtos", "faq")):
+            erros.append(f"formato {formato.get('id')}: arquitetura incompleta")
+    if contrato.get("aviso_unico_exato") != AVISO_EXATO:
+        erros.append("contrato: aviso único exato divergente")
+    if contrato.get("imagem", {}).get("fallback") != "/preview.png":
+        erros.append("contrato: fallback de imagem deve ser /preview.png")
+    hist_por_slug = {h.get("slug"): h for h in historico}
+    if len(historico) != len(hist_por_slug):
+        erros.append("histórico editorial com slug duplicado")
+    for i, entrada in enumerate(historico):
+        for campo in ("titulo", "formato", "categoria", "slug", "imagem", "aviso", "atualizado_em"):
+            if not entrada.get(campo):
+                erros.append(f"histórico {entrada.get('slug')}: sem metadado {campo}")
+        if entrada.get("formato") not in formato_ids:
+            erros.append(f"histórico {entrada.get('slug')}: formato fora do catálogo de 20")
+        if entrada.get("aviso") != AVISO_EXATO:
+            erros.append(f"histórico {entrada.get('slug')}: aviso divergente do texto exato")
+        if entrada.get("imagem", {}).get("fallback") != "/preview.png":
+            erros.append(f"histórico {entrada.get('slug')}: imagem sem fallback /preview.png")
+        if entrada.get("formato") in [h.get("formato") for h in historico[max(0, i-5):i]]:
+            erros.append(f"rotação: formato {entrada.get('formato')} repetido nos últimos 5 em {entrada.get('slug')}")
+        if (entrada.get("formato"), entrada.get("categoria")) in [(h.get("formato"), h.get("categoria")) for h in historico[max(0, i-20):i]]:
+            erros.append(f"rotação: formato+categoria repetidos nos últimos 20 em {entrada.get('slug')}")
     for p in artigos:
         slug = p.parent.name
         texto = p.read_text(encoding="utf-8", errors="ignore")
@@ -138,10 +174,45 @@ def main():
             erros.append(f"{slug}: sem Disqus minadogarimpo")
         if f'rel="canonical" href="https://minadogarimpo.com.br/voce-sabia/{slug}/"' not in texto:
             erros.append(f"{slug}: canonical divergente do slug publicado")
+        if corpo.count(AVISO_EXATO) != 1:
+            erros.append(f"{slug}: aviso único deve ser exatamente o texto do contrato")
+        entrada = hist_por_slug.get(slug)
+        if not entrada:
+            erros.append(f"{slug}: fora do histórico editorial")
+        else:
+            if entrada.get("titulo") != h1:
+                erros.append(f"{slug}: título do histórico difere do H1")
+            for nome, valor in (("categoria", entrada.get("categoria")), ("formato", entrada.get("formato")),
+                                ("slug", slug), ("atualizado-em", entrada.get("atualizado_em"))):
+                if f'name="garimpo:{nome}" content="{valor}"' not in texto:
+                    erros.append(f"{slug}: metadado garimpo:{nome} ausente/divergente")
+            if 'name="garimpo:imagem" content="fotografia-editorial-webp;fallback=/preview.png"' not in texto:
+                erros.append(f"{slug}: metadado de imagem/fallback ausente")
+            if 'name="garimpo:aviso" content="unico-exato"' not in texto:
+                erros.append(f"{slug}: metadado de aviso ausente")
+        if m_capa and "onerror=" not in m_capa.group(0) or (m_capa and "/preview.png" not in m_capa.group(0)):
+            erros.append(f"{slug}: capa sem fallback /preview.png")
+        # Higiene de listas com mais de 3 itens.
+        for lista in re.findall(r"<(?:ul|ol)[^>]*>(.*?)</(?:ul|ol)>", corpo, flags=re.S):
+            itens = re.findall(r"<li>(.*?)</li>", lista, flags=re.S)
+            if len(itens) > 3:
+                titulos_itens = []
+                for item in itens:
+                    if "<strong>" not in item or "<br" in item or not limpo(item):
+                        erros.append(f"{slug}: lista >3 com item sem bloco único negrito+texto")
+                    if not 2 <= frases(item) <= 3:
+                        erros.append(f"{slug}: lista >3 com item fora de 2-3 frases")
+                    m_titulo_item = re.search(r"<strong>(.*?)</strong>", item, flags=re.S)
+                    if m_titulo_item:
+                        titulos_itens.append(limpo(m_titulo_item.group(1)).lower())
+                if len(titulos_itens) != len(set(titulos_itens)):
+                    erros.append(f"{slug}: lista >3 com título de item repetido")
     for (slug_a, titulo_a), (slug_b, titulo_b) in itertools.combinations(titulos.items(), 2):
         a, b = tokens(titulo_a), tokens(titulo_b)
         if a and b and len(a & b) / len(a | b) >= 0.55:
             erros.append(f"títulos parecidos demais: {slug_a} x {slug_b}")
+    if set(hist_por_slug) != set(titulos):
+        erros.append("histórico editorial difere dos artigos publicados")
     formatos = {formato_h1(t) for t in titulos.values()}
     if len(titulos) >= 8 and len(formatos) < 3:
         erros.append(f"H1 sem variedade de formato: {sorted(formatos)}")

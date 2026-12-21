@@ -1,0 +1,274 @@
+{
+  "versao": 1,
+  "atualizado_em": "2026-12-21",
+  "tom": "blog prático com pegada de revista leve; tempero jornalístico só com fato, norma ou alerta verificável traduzido para o bolso",
+  "aviso_unico_exato": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
+  "imagem": {
+    "tipo": "fotografia editorial realista da cena/ambiente",
+    "aspect_ratio": "16/10",
+    "object_fit": "cover",
+    "borda_preta": false,
+    "fallback": "/preview.png",
+    "fallback_regra": "onerror troca uma única vez para /preview.png, sem ícone genérico nem gradiente",
+    "atributos_obrigatorios": [
+      "alt descritivo",
+      "width",
+      "height",
+      "decoding=async",
+      "onerror com fallback"
+    ]
+  },
+  "metadados_obrigatorios": [
+    "categoria",
+    "formato",
+    "slug",
+    "titulo",
+    "imagem",
+    "aviso",
+    "atualizado_em"
+  ],
+  "rotacao": {
+    "historico": "docs/voce-sabia/historico-editorial.json",
+    "regra": "escolher o formato menos recente no histórico geral e na categoria; não repetir formato nos últimos 5 artigos; não repetir formato+categoria nos últimos 20; completar o ciclo dos 20 formatos antes de reiniciar, salvo incompatibilidade editorial registrada no histórico",
+    "registro": "antes de publicar, acrescentar título, formato, categoria, slug, imagem, aviso e data ao histórico; o validador confere histórico, artigo e índice"
+  },
+  "arquitetura_base": [
+    "capa fotográfica",
+    "H1 original",
+    "abertura 3-4 frases",
+    "3-4 dicas em bloco único de 2-3 frases com Dica de ouro",
+    "erro comum em 2 frases com custo escondido",
+    "máximo 1 dado/norma verificável ligado à compra",
+    "ponte e produtos coerentes com frase útil",
+    "aviso único exato abaixo dos cards",
+    "FAQ com 2 perguntas",
+    "CTA WhatsApp e link da categoria exata",
+    "Disqus minadogarimpo"
+  ],
+  "higiene_listas": {
+    "regra": "toda lista com mais de 3 itens: cada item em bloco único com título em negrito e explicação na mesma unidade, 2-3 frases, sem <br> separando título e corpo, sem item vazio, sem título repetido e sem placeholder",
+    "maximo_dicas": 4
+  },
+  "formatos": [
+    {
+      "id": "pergunta-incomoda",
+      "nome": "Pergunta incômoda",
+      "arquitetura": {
+        "abertura": "cena que volta a acontecer",
+        "dicas": "diagnóstico em camadas",
+        "erro_comum": "vacilo típico do formato + custo escondido em 2 frases",
+        "produtos": "ponte coerente com o critério do formato, frase útil por card",
+        "faq": "pergunta de autoavaliação"
+      }
+    },
+    {
+      "id": "alerta-custo-escondido",
+      "nome": "Alerta de custo escondido",
+      "arquitetura": {
+        "abertura": "gasto pequeno repetido",
+        "dicas": "onde o dinheiro vaza",
+        "erro_comum": "vacilo típico do formato + custo escondido em 2 frases",
+        "produtos": "ponte coerente com o critério do formato, frase útil por card",
+        "faq": "como medir o custo no mês"
+      }
+    },
+    {
+      "id": "comparacao-direta",
+      "nome": "Comparação direta",
+      "arquitetura": {
+        "abertura": "duas escolhas na prateleira",
+        "dicas": "critérios lado a lado",
+        "erro_comum": "vacilo típico do formato + custo escondido em 2 frases",
+        "produtos": "ponte coerente com o critério do formato, frase útil por card",
+        "faq": "qual perfil combina com cada opção"
+      }
+    },
+    {
+      "id": "erro-de-compra",
+      "nome": "Erro de compra",
+      "arquitetura": {
+        "abertura": "compra que vira arrependimento",
+        "dicas": "sinais antes do clique",
+        "erro_comum": "vacilo típico do formato + custo escondido em 2 frases",
+        "produtos": "ponte coerente com o critério do formato, frase útil por card",
+        "faq": "como evitar troca e devolução"
+      }
+    },
+    {
+      "id": "regra-pratica",
+      "nome": "Regra prática",
+      "arquitetura": {
+        "abertura": "decisão simples da rotina",
+        "dicas": "regra aplicada em etapas",
+        "erro_comum": "vacilo típico do formato + custo escondido em 2 frases",
+        "produtos": "ponte coerente com o critério do formato, frase útil por card",
+        "faq": "exceções da regra"
+      }
+    },
+    {
+      "id": "mito-vs-realidade",
+      "nome": "Mito versus realidade",
+      "arquitetura": {
+        "abertura": "crença comum de compra",
+        "dicas": "o que a prática mostra",
+        "erro_comum": "vacilo típico do formato + custo escondido em 2 frases",
+        "produtos": "ponte coerente com o critério do formato, frase útil por card",
+        "faq": "quando o mito tem um fundo de verdade"
+      }
+    },
+    {
+      "id": "checklist-pre-compra",
+      "nome": "Checklist pré-compra",
+      "arquitetura": {
+        "abertura": "carrinho quase fechado",
+        "dicas": "conferência item a item",
+        "erro_comum": "vacilo típico do formato + custo escondido em 2 frases",
+        "produtos": "ponte coerente com o critério do formato, frase útil por card",
+        "faq": "o que pode esperar"
+      }
+    },
+    {
+      "id": "custo-por-uso",
+      "nome": "Custo por uso",
+      "arquitetura": {
+        "abertura": "preço dividido pela rotina",
+        "dicas": "frequência e durabilidade",
+        "erro_comum": "vacilo típico do formato + custo escondido em 2 frases",
+        "produtos": "ponte coerente com o critério do formato, frase útil por card",
+        "faq": "quando o barato compensa"
+      }
+    },
+    {
+      "id": "antes-de-comprar",
+      "nome": "Antes de comprar",
+      "arquitetura": {
+        "abertura": "impulso de trocar o que já tem",
+        "dicas": "inventário do que já existe",
+        "erro_comum": "vacilo típico do formato + custo escondido em 2 frases",
+        "produtos": "ponte coerente com o critério do formato, frase útil por card",
+        "faq": "sinal de que vale trocar"
+      }
+    },
+    {
+      "id": "teste-da-rotina",
+      "nome": "Teste da rotina",
+      "arquitetura": {
+        "abertura": "uso real durante a semana",
+        "dicas": "o que foi usado de verdade",
+        "erro_comum": "vacilo típico do formato + custo escondido em 2 frases",
+        "produtos": "ponte coerente com o critério do formato, frase útil por card",
+        "faq": "como testar antes do tamanho grande"
+      }
+    },
+    {
+      "id": "armadilha-do-anuncio",
+      "nome": "Armadilha do anúncio",
+      "arquitetura": {
+        "abertura": "promessa chamativa",
+        "dicas": "leitura crítica da oferta",
+        "erro_comum": "vacilo típico do formato + custo escondido em 2 frases",
+        "produtos": "ponte coerente com o critério do formato, frase útil por card",
+        "faq": "sinais de exagero"
+      }
+    },
+    {
+      "id": "criterio-de-escolha",
+      "nome": "Critério de escolha",
+      "arquitetura": {
+        "abertura": "opções parecidas demais",
+        "dicas": "critérios que desempatam",
+        "erro_comum": "vacilo típico do formato + custo escondido em 2 frases",
+        "produtos": "ponte coerente com o critério do formato, frase útil por card",
+        "faq": "critério que pode ser ignorado"
+      }
+    },
+    {
+      "id": "economia-sem-risco",
+      "nome": "Economia sem risco",
+      "arquitetura": {
+        "abertura": "economia que pode sair cara",
+        "dicas": "onde cortar sem perder segurança",
+        "erro_comum": "vacilo típico do formato + custo escondido em 2 frases",
+        "produtos": "ponte coerente com o critério do formato, frase útil por card",
+        "faq": "onde não economizar"
+      }
+    },
+    {
+      "id": "manutencao-que-economiza",
+      "nome": "Manutenção que economiza",
+      "arquitetura": {
+        "abertura": "item perdendo desempenho",
+        "dicas": "cuidados que prolongam o uso",
+        "erro_comum": "vacilo típico do formato + custo escondido em 2 frases",
+        "produtos": "ponte coerente com o critério do formato, frase útil por card",
+        "faq": "hora de substituir"
+      }
+    },
+    {
+      "id": "tamanho-e-medida",
+      "nome": "Tamanho e medida",
+      "arquitetura": {
+        "abertura": "produto que não cabe",
+        "dicas": "medidas decisivas",
+        "erro_comum": "vacilo típico do formato + custo escondido em 2 frases",
+        "produtos": "ponte coerente com o critério do formato, frase útil por card",
+        "faq": "margem de segurança"
+      }
+    },
+    {
+      "id": "rotulo-e-selo",
+      "nome": "Rótulo e selo",
+      "arquitetura": {
+        "abertura": "letra miúda antes do desconto",
+        "dicas": "dose, lote, validade e procedência",
+        "erro_comum": "vacilo típico do formato + custo escondido em 2 frases",
+        "produtos": "ponte coerente com o critério do formato, frase útil por card",
+        "faq": "selo que realmente importa"
+      }
+    },
+    {
+      "id": "troca-e-devolucao",
+      "nome": "Troca e devolução",
+      "arquitetura": {
+        "abertura": "compra online que volta",
+        "dicas": "prevenção de troca",
+        "erro_comum": "vacilo típico do formato + custo escondido em 2 frases",
+        "produtos": "ponte coerente com o critério do formato, frase útil por card",
+        "faq": "prazo e condição da loja"
+      }
+    },
+    {
+      "id": "durabilidade",
+      "nome": "Durabilidade",
+      "arquitetura": {
+        "abertura": "barato que quebra cedo",
+        "dicas": "materiais e construção",
+        "erro_comum": "vacilo típico do formato + custo escondido em 2 frases",
+        "produtos": "ponte coerente com o critério do formato, frase útil por card",
+        "faq": "garantia e peças de reposição"
+      }
+    },
+    {
+      "id": "uso-real-vs-ficha",
+      "nome": "Uso real versus ficha técnica",
+      "arquitetura": {
+        "abertura": "número bonito no anúncio",
+        "dicas": "desempenho no dia a dia",
+        "erro_comum": "vacilo típico do formato + custo escondido em 2 frases",
+        "produtos": "ponte coerente com o critério do formato, frase útil por card",
+        "faq": "ficha que merece atenção"
+      }
+    },
+    {
+      "id": "decisao-em-3-perguntas",
+      "nome": "Decisão em três perguntas",
+      "arquitetura": {
+        "abertura": "dúvida entre comprar ou esperar",
+        "dicas": "três perguntas de decisão",
+        "erro_comum": "vacilo típico do formato + custo escondido em 2 frases",
+        "produtos": "ponte coerente com o critério do formato, frase útil por card",
+        "faq": "resposta que manda esperar"
+      }
+    }
+  ]
+}

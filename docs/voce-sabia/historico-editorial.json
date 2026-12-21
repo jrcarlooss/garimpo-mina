@@ -1,0 +1,216 @@
+{
+  "versao": 1,
+  "atualizado_em": "2026-12-21",
+  "artigos": [
+    {
+      "titulo": "Por que seu banheiro volta a bagunçar dez minutos depois da limpeza?",
+      "formato": "pergunta-incomoda",
+      "categoria": "Casa",
+      "slug": "como-organizar-banheiro-pequeno",
+      "imagem": {
+        "tipo": "fotografia-editorial-webp",
+        "alt": "Banheiro pequeno",
+        "fallback": "/preview.png",
+        "aspect_ratio": "16/10"
+      },
+      "aviso": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
+      "atualizado_em": "2026-12-21"
+    },
+    {
+      "titulo": "Organizar a casa em um canto por vez funciona melhor que o mutirão de sábado",
+      "formato": "regra-pratica",
+      "categoria": "Casa",
+      "slug": "como-organizar-casa-baguncada",
+      "imagem": {
+        "tipo": "fotografia-editorial-webp",
+        "alt": "Casa toda / casa bagunçada",
+        "fallback": "/preview.png",
+        "aspect_ratio": "16/10"
+      },
+      "aviso": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
+      "atualizado_em": "2026-12-21"
+    },
+    {
+      "titulo": "O item duplicado escondido está encarecendo sua despensa sem você perceber",
+      "formato": "alerta-custo-escondido",
+      "categoria": "Cozinha",
+      "slug": "como-organizar-cozinha-pequena-despensa",
+      "imagem": {
+        "tipo": "fotografia-editorial-webp",
+        "alt": "Cozinha pequena / despensa",
+        "fallback": "/preview.png",
+        "aspect_ratio": "16/10"
+      },
+      "aviso": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
+      "atualizado_em": "2026-12-21"
+    },
+    {
+      "titulo": "Geladeira cheia ou geladeira visível: qual desperdiça menos comida?",
+      "formato": "comparacao-direta",
+      "categoria": "Cozinha",
+      "slug": "como-organizar-geladeira",
+      "imagem": {
+        "tipo": "fotografia-editorial-webp",
+        "alt": "Geladeira",
+        "fallback": "/preview.png",
+        "aspect_ratio": "16/10"
+      },
+      "aviso": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
+      "atualizado_em": "2026-12-21"
+    },
+    {
+      "titulo": "Antes de trocar o guarda-roupa, conte quantas peças você realmente usa",
+      "formato": "antes-de-comprar",
+      "categoria": "Casa",
+      "slug": "como-organizar-guarda-roupa-pequeno-quarto",
+      "imagem": {
+        "tipo": "fotografia-editorial-webp",
+        "alt": "Quarto / guarda-roupa pequeno",
+        "fallback": "/preview.png",
+        "aspect_ratio": "16/10"
+      },
+      "aviso": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
+      "atualizado_em": "2026-12-21"
+    },
+    {
+      "titulo": "Sua lavanderia tem passagem livre ou virou depósito de roupa esperando?",
+      "formato": "decisao-em-3-perguntas",
+      "categoria": "Casa",
+      "slug": "como-organizar-lavanderia-pequena",
+      "imagem": {
+        "tipo": "fotografia-editorial-webp",
+        "alt": "Lavanderia",
+        "fallback": "/preview.png",
+        "aspect_ratio": "16/10"
+      },
+      "aviso": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
+      "atualizado_em": "2026-12-21"
+    },
+    {
+      "titulo": "Sala pequena: mais enfeite ou mais respiro visual?",
+      "formato": "mito-vs-realidade",
+      "categoria": "Casa",
+      "slug": "decoracao-sala-pequena-organizar",
+      "imagem": {
+        "tipo": "fotografia-editorial-webp",
+        "alt": "Sala pequena",
+        "fallback": "/preview.png",
+        "aspect_ratio": "16/10"
+      },
+      "aviso": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
+      "atualizado_em": "2026-12-21"
+    },
+    {
+      "titulo": "Quanto da sua prateleira de skincare você usou esta semana?",
+      "formato": "teste-da-rotina",
+      "categoria": "Beleza",
+      "slug": "guia-beleza-skincare-cabelo",
+      "imagem": {
+        "tipo": "fotografia-editorial-webp",
+        "alt": "Foto editorial de beleza",
+        "fallback": "/preview.png",
+        "aspect_ratio": "16/10"
+      },
+      "aviso": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
+      "atualizado_em": "2026-12-21"
+    },
+    {
+      "titulo": "Organizador que não cabe é dinheiro parado dentro do armário",
+      "formato": "alerta-custo-escondido",
+      "categoria": "Casa",
+      "slug": "guia-casa-espacos-pequenos",
+      "imagem": {
+        "tipo": "fotografia-editorial-webp",
+        "alt": "Foto editorial de casa",
+        "fallback": "/preview.png",
+        "aspect_ratio": "16/10"
+      },
+      "aviso": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
+      "atualizado_em": "2026-12-21"
+    },
+    {
+      "titulo": "Meça a bancada antes de escolher a air fryer pelo tamanho da promoção",
+      "formato": "tamanho-e-medida",
+      "categoria": "Cozinha",
+      "slug": "guia-cozinha-air-fryer-panelas-potes",
+      "imagem": {
+        "tipo": "fotografia-editorial-webp",
+        "alt": "Foto editorial de cozinha",
+        "fallback": "/preview.png",
+        "aspect_ratio": "16/10"
+      },
+      "aviso": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
+      "atualizado_em": "2026-12-21"
+    },
+    {
+      "titulo": "Tênis caro ou tênis confortável: qual volta para o treino na segunda semana?",
+      "formato": "custo-por-uso",
+      "categoria": "Esporte",
+      "slug": "guia-esporte-tenis-acessorios-treino",
+      "imagem": {
+        "tipo": "fotografia-editorial-webp",
+        "alt": "Foto editorial de esporte",
+        "fallback": "/preview.png",
+        "aspect_ratio": "16/10"
+      },
+      "aviso": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
+      "atualizado_em": "2026-12-21"
+    },
+    {
+      "titulo": "O erro que mais gera troca em roupa online está na tabela de medidas",
+      "formato": "erro-de-compra",
+      "categoria": "Moda",
+      "slug": "guia-moda-tecido-caimento-online",
+      "imagem": {
+        "tipo": "fotografia-editorial-webp",
+        "alt": "Foto editorial de moda",
+        "fallback": "/preview.png",
+        "aspect_ratio": "16/10"
+      },
+      "aviso": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
+      "atualizado_em": "2026-12-21"
+    },
+    {
+      "titulo": "O antipulgas mais barato pode custar uma visita ao veterinário",
+      "formato": "economia-sem-risco",
+      "categoria": "Pet",
+      "slug": "guia-pet-racao-antipulgas-higiene",
+      "imagem": {
+        "tipo": "fotografia-editorial-webp",
+        "alt": "Foto editorial de pet",
+        "fallback": "/preview.png",
+        "aspect_ratio": "16/10"
+      },
+      "aviso": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
+      "atualizado_em": "2026-12-21"
+    },
+    {
+      "titulo": "Leia dose, lote e validade antes de olhar o desconto do suplemento",
+      "formato": "rotulo-e-selo",
+      "categoria": "Saúde",
+      "slug": "guia-saude-suplementos-equipamentos",
+      "imagem": {
+        "tipo": "fotografia-editorial-webp",
+        "alt": "Foto editorial de saude",
+        "fallback": "/preview.png",
+        "aspect_ratio": "16/10"
+      },
+      "aviso": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
+      "atualizado_em": "2026-12-21"
+    },
+    {
+      "titulo": "A bateria do fone dura no seu dia ou só na caixa?",
+      "formato": "pergunta-incomoda",
+      "categoria": "Tech",
+      "slug": "guia-tech-fone-carregador-camera",
+      "imagem": {
+        "tipo": "fotografia-editorial-webp",
+        "alt": "Foto editorial de tech",
+        "fallback": "/preview.png",
+        "aspect_ratio": "16/10"
+      },
+      "aviso": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
+      "atualizado_em": "2026-12-21"
+    }
+  ]
+}
