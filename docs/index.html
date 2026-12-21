@@ -376,10 +376,10 @@ function track(e,p){try{var o=Object.assign({event:e},p||{});window.dataLayer.pu
     </section>
 
     <section class="wrap">
-      <div class="secHead"><h2>Você sabia?</h2>
-        <button class="verTodos" onclick="showView('conteudo');track('conteudo_click',{origem:'home'})">Ver dicas →</button></div>
-      <p class="sub">Dicas práticas pra organizar a casa sem gastar à toa.</p>
-      <div class="editorial" id="sabiaGridHome"></div>
+      <a href="/voce-sabia/" onclick="track('conteudo_click',{origem:'home'})" style="display:flex;justify-content:space-between;align-items:center;gap:16px;border:2px solid #7c3aed;border-radius:999px;padding:14px 22px;text-decoration:none;color:inherit;background:#fff">
+        <span><strong style="font-size:20px">Você sabia?</strong><span style="display:block;color:var(--muted);margin-top:2px">Dicas práticas pra organizar a casa sem gastar à toa.</span></span>
+        <strong style="color:#7c3aed;white-space:nowrap">Ver dicas →</strong>
+      </a>
     </section>
   </div>
 
@@ -956,7 +956,6 @@ function renderSabia(){
       '</div></article>';
   }).join('');
   document.getElementById('sabiaGrid').innerHTML=htmlSabia;
-  var home=document.getElementById('sabiaGridHome'); if(home) home.innerHTML=htmlSabia;
 }
 
 /* ===== Leitura do Você sabia? + balãozinho de promoção =====
