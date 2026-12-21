@@ -882,15 +882,125 @@ function cardHTML(p, selo, origem){
        'data-offer data-origem="'+esc(origem)+'" data-produto="'+esc(p.title)+'">Conferir oferta</a>' +
     '</div></article>';
 }
-function renderHome(){
-  var destaques = [
-    { p: PRODUCTS[6], selo: 'Oferta selecionada' }, /* Kit formas airfryer */
-    { p: PRODUCTS[1], selo: 'Achado do dia' }       /* Fone TWS */
-  ];
-  document.getElementById('gridHome').innerHTML = destaques.map(function(d){
-    return cardHTML(d.p, d.selo, 'home');
-  }).join('');
+/* Garimpos em destaque: 2 produtos por janela de 3 horas em America/Sao_Paulo.
+   A fila é determinística (mesma janela = mesmos produtos para todo visitante),
+   prioriza 70%+ e depois Shopee, Mercado Livre, Magalu, Awin e Amazon.
+   Só entra produto publicado com preço, foto, desconto válido e link afiliado
+   reconhecível; link bruto/Google e Mercado Livre sem meli.la/preço ficam fora. */
+var janelaDestaquesAtual = '';
+var timerDestaques = null;
+
+function partesSaoPaulo(agora){
+  var partes = {};
+  new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+  }).formatToParts(agora).forEach(function(parte){
+    if (parte.type !== 'literal') partes[parte.type] = parseInt(parte.value, 10);
+  });
+  partes.hour = partes.hour % 24;
+  return partes;
 }
+function janelaDestaques(agora){
+  var p = partesSaoPaulo(agora || new Date());
+  var bloco = Math.floor(p.hour / 3);
+  var ordinal = Math.floor(Date.UTC(p.year, p.month - 1, p.day) / 86400000) * 8 + bloco;
+  return {
+    chave: p.year + '-' + ('0' + p.month).slice(-2) + '-' + ('0' + p.day).slice(-2) + '-' + bloco,
+    ordinal: ordinal,
+    partes: p
+  };
+}
+function numeroDestaque(valor){
+  if (typeof valor === 'number') return valor;
+  var texto = String(valor == null ? '' : valor).replace(/[^\d,.-]/g, '');
+  if (!texto) return NaN;
+  if (texto.indexOf(',') !== -1) texto = texto.replace(/\./g, '').replace(',', '.');
+  return parseFloat(texto);
+}
+function descontoDestaque(p){
+  var desconto = numeroDestaque(p.desconto);
+  if (!isNaN(desconto)) return desconto;
+  var achado = String(p.disc || '').match(/(\d+(?:[.,]\d+)?)\s*%/);
+  return achado ? numeroDestaque(achado[1]) : NaN;
+}
+function lojaDestaque(p){
+  var href = String(p.href || '');
+  if (/^https:\/\/s\.shopee\.com\.br\//i.test(href)) return { nome: 'Shopee', ordem: 1 };
+  if (/^https:\/\/meli\.la\//i.test(href)) return { nome: 'Mercado Livre', ordem: 2 };
+  if (/^https:\/\/www\.magazinevoce\.com\.br\/magazinein_3195970\//i.test(href)) return { nome: 'Magalu', ordem: 3 };
+  if (/^https:\/\/www\.awin1\.com\/.*[?&]awinaffid=2329115(?:&|$)/i.test(href)) return { nome: 'Awin', ordem: 4 };
+  if (/^https:\/\/(?:www\.)?amazon\.com\.br\/.*[?&]tag=garimpode04b5-20(?:&|$)/i.test(href)) return { nome: 'Amazon', ordem: 5 };
+  return null;
+}
+function elegivelDestaque(p, descontoMinimo){
+  if (!p || p.afiliado === false) return false;
+  if (/vivara/i.test(String(p.title || '') + ' ' + String(p.tag || '') + ' ' + String(p.loja || ''))) return false;
+  var desconto = descontoDestaque(p);
+  return !!p.title && !!p.img && p.img !== FALLBACK_IMG &&
+    numeroDestaque(p.price) > 0 && desconto >= descontoMinimo && desconto < 100 &&
+    !!lojaDestaque(p);
+}
+function filaDestaques(){
+  var limiares = [15, 0.01];
+  for (var i = 0; i < limiares.length; i++) {
+    var vistos = {};
+    var fila = PRODUCTS.filter(function(p){
+      if (!elegivelDestaque(p, limiares[i]) || vistos[p.href]) return false;
+      vistos[p.href] = 1;
+      return true;
+    }).sort(function(a, b){
+      var descontoA = descontoDestaque(a), descontoB = descontoDestaque(b);
+      var faixaA = descontoA >= 70 ? 0 : 1, faixaB = descontoB >= 70 ? 0 : 1;
+      if (faixaA !== faixaB) return faixaA - faixaB;
+      var lojaA = lojaDestaque(a).ordem, lojaB = lojaDestaque(b).ordem;
+      if (lojaA !== lojaB) return lojaA - lojaB;
+      if (descontoA !== descontoB) return descontoB - descontoA;
+      return String(a.title).localeCompare(String(b.title), 'pt-BR');
+    });
+    if (fila.length >= 2 || i === limiares.length - 1) return fila.slice(0, 36);
+  }
+  return [];
+}
+function selecionarDestaques(agora){
+  var fila = filaDestaques();
+  if (!fila.length) return [];
+  /* Âncora: janela das 21h de 20/12/2026 em São Paulo começa no topo da fila.
+     Cada janela seguinte avança 2 posições, sem repetir a dupla anterior
+     enquanto a fila tiver pelo menos 4 produtos. */
+  var ancora = Math.floor(Date.UTC(2026, 11, 20) / 86400000) * 8 + 7;
+  var deslocamento = ((janelaDestaques(agora).ordinal - ancora) * 2) % fila.length;
+  if (deslocamento < 0) deslocamento += fila.length;
+  var selecionados = [fila[deslocamento]];
+  if (fila.length > 1) selecionados.push(fila[(deslocamento + 1) % fila.length]);
+  return selecionados;
+}
+function agendarDestaques(){
+  if (timerDestaques) clearTimeout(timerDestaques);
+  var agora = new Date();
+  var p = partesSaoPaulo(agora);
+  var segundosAteVirada = (3 - (p.hour % 3)) * 3600 - p.minute * 60 - p.second;
+  var espera = Math.max(1000, segundosAteVirada * 1000 - agora.getMilliseconds() + 250);
+  timerDestaques = setTimeout(renderHome, espera);
+}
+function renderHome(){
+  var janela = janelaDestaques();
+  janelaDestaquesAtual = janela.chave;
+  var selos = ['Oferta selecionada', 'Achado do dia'];
+  var grid = document.getElementById('gridHome');
+  grid.dataset.janela = janela.chave;
+  grid.innerHTML = selecionarDestaques().map(function(p, i){
+    return cardHTML(p, selos[i], 'home');
+  }).join('');
+  agendarDestaques();
+}
+function conferirJanelaDestaques(){
+  if (janelaDestaques().chave !== janelaDestaquesAtual) renderHome();
+}
+document.addEventListener('visibilitychange', function(){
+  if (!document.hidden) conferirJanelaDestaques();
+});
+window.addEventListener('focus', conferirJanelaDestaques);
 
 function filtrados(){
   var q = estado.busca.trim().toLowerCase();
@@ -1034,55 +1144,34 @@ document.getElementById('promoBtn').addEventListener('click',function(){
     preco:promoBalloonProduto?promoBalloonProduto.price:''});
 });
 
-/* Garimpo Play: toda dica publicada entra automaticamente.
-   A fonte é o índice público /voce-sabia/ (article.card), o mesmo
-   atualizado quando um artigo diário é publicado. Assim, artigo novo
-   aparece no Play sem edição manual da home e sem duplicar slug. */
-var SABIA_PLAY_ARTIGOS=null;
-function artigosSabiaFallback(){
-  return VOCE_SABIA.filter(function(a){return a.publicado===true;}).map(function(a){
-    return {slug:a.slug,titulo:a.titulo,resumo:a.descricao,categoria:a.cat||'Casa',img:a.img,srcset:'',href:'/voce-sabia/'+a.slug+'/'};
-  });
-}
-function cardSabiaPlay(a){
-  var srcset=a.srcset ? ' srcset="'+esc(a.srcset)+'" sizes="(max-width:700px) 100vw, 640px"' : '';
-  return '<article class="playcard sabiaPlay" data-sabia-play="'+esc(a.slug)+'">' +
-    '<div class="sabiaPlayImgWrap"><img class="sabiaPlayImg" loading="lazy" decoding="async" src="'+esc(a.img)+'"'+srcset+' alt="'+esc(a.titulo)+'">' +
-    '<span class="sabiaSelo">VOCÊ SABIA? · '+esc(a.categoria)+'</span></div>' +
-    '<div class="sabiaPlayBody"><h3>'+esc(a.titulo)+'</h3><p>'+esc(a.resumo)+'</p>' +
-    '<a class="btn ghost" href="'+esc(a.href)+'" onclick="track(\'voce_sabia_click\',{origem:\'play\',slug:\''+esc(a.slug)+'\'})">Ler guia →</a></div></article>';
-}
 function renderPlay(){
-  var artigos=(SABIA_PLAY_ARTIGOS&&SABIA_PLAY_ARTIGOS.length)?SABIA_PLAY_ARTIGOS:artigosSabiaFallback();
-  var vistos={}, unicos=[];
-  artigos.forEach(function(a){var chave=a.slug||a.href;if(!chave||vistos[chave])return;vistos[chave]=1;unicos.push(a);});
-  var produtos=PRODUCTS.slice(0,Math.max(10,unicos.length*2)).map(function(p){
-    return '<div class="playcard"><img loading="lazy" src="'+esc(p.img||FALLBACK_IMG)+'" alt="'+esc(p.title)+'">' +
-      '<div class="shade"></div><div class="playinfo"><span class="pill">ACHADO DO DIA</span><h3>'+esc(p.title)+'</h3>' +
-      '<p class="bigprice">'+esc(p.price)+'</p><p class="precoNota">Preço consultado na loja · '+esc(p.disc)+'</p>' +
-      '<a class="btn" target="_blank" rel="sponsored noopener" href="'+esc(p.href)+'" data-offer data-origem="play" data-produto="'+esc(p.title)+'">Ver oferta ↗</a></div></div>';
+  var cards = PRODUCTS.slice(0, 10).map(function(p){
+    return '<div class="playcard">' +
+      '<img loading="lazy" src="'+esc(p.img || FALLBACK_IMG)+'" alt="'+esc(p.title)+'">' +
+      '<div class="shade"></div><div class="playinfo">' +
+      '<span class="pill">ACHADO DO DIA</span><h3>'+esc(p.title)+'</h3>' +
+       '<p class="bigprice">'+esc(p.price)+'</p><p class="precoNota">Preço consultado na loja · '+esc(p.disc)+'</p>' +
+      '<a class="btn" target="_blank" rel="sponsored noopener" href="'+esc(p.href)+'" ' +
+         'data-offer data-origem="play" data-produto="'+esc(p.title)+'">Ver oferta ↗</a>' +
+      '</div></div>';
   });
-  var cards=[], ia=0;
-  produtos.forEach(function(card,i){cards.push(card);if((i+1)%2===0&&ia<unicos.length)cards.push(cardSabiaPlay(unicos[ia++]));});
-  while(ia<unicos.length)cards.push(cardSabiaPlay(unicos[ia++]));
-  cards.push('<div class="playcard conteudo"><div><span class="pill">GARIMPO OU CILADA?</span><h3 style="font-size:28px">Desconto de verdade se prova com histórico, não com preço riscado.</h3><p>É assim que a gente separa achado de cilada.</p></div></div>');
-  cards.push('<div class="playcard conteudo"><div><span class="pill">WHATSAPP</span><h3 style="font-size:28px">Quer ver mais oportunidades?</h3><p>Os próximos achados podem aparecer no grupo.</p><a class="btn" target="_blank" rel="noopener" href="https://chat.whatsapp.com/K6ZAIwDifuX2151NAMDxQG?s=cl&p=a&iam=2" onclick="track(\'whatsapp_click\',{origem:\'play\'})">Entrar no grupo</a></div></div>');
-  document.getElementById('playFeed').innerHTML=cards.join('');
-}
-function carregarArtigosSabiaPlay(){
-  fetch('voce-sabia/',{headers:{'Accept':'text/html'}})
-   .then(function(r){if(!r.ok)throw new Error('voce-sabia '+r.status);return r.text();})
-   .then(function(html){
-     var doc=new DOMParser().parseFromString(html,'text/html'), vistos={}, artigos=[];
-     doc.querySelectorAll('article.card a[href^="/voce-sabia/"]').forEach(function(link){
-       var partes=(link.getAttribute('href')||'').split('/').filter(Boolean), slug=partes.length===2?partes[1]:'';
-       if(!/^[a-z0-9-]+$/.test(slug)||vistos[slug])return;
-       var img=link.querySelector('img'), titulo=link.querySelector('h2,h3'), resumo=link.querySelector('p'), categoria=link.querySelector('.selo');
-       if(!img||!titulo)return; vistos[slug]=1;
-       artigos.push({slug:slug,titulo:titulo.textContent.trim(),resumo:resumo?resumo.textContent.trim():'',categoria:categoria?categoria.textContent.trim():'Casa',img:img.getAttribute('src')||'',srcset:img.getAttribute('srcset')||'',href:'/voce-sabia/'+slug+'/'});
-     });
-     if(artigos.length){SABIA_PLAY_ARTIGOS=artigos;renderPlay();track('voce_sabia_play_carregado',{artigos:artigos.length});}
-   }).catch(function(){});
+  cards.splice(3,0,'<div class="playcard sabiaPlay">' +
+    '<div class="sabiaPlayImgWrap"><img class="sabiaPlayImg" loading="lazy" src="'+SABIA_COZINHA_IMG+'" alt="Cozinha organizada com potes e utensílios">' +
+    '<span class="sabiaSelo">VOCÊ SABIA?</span></div>' +
+    '<div class="sabiaPlayBody"><h3>3 itens que ajudam a organizar sua cozinha</h3>' +
+    '<p>Dica rápida pra sua casa, sem precisar de oferta.</p>' +
+    '<button class="btn ghost" onclick="showView(\'conteudo\');track(\'conteudo_click\',{origem:\'play\'})">Descobrir produtos ↗</button></div></div>');
+  cards.push('<div class="playcard conteudo"><div>' +
+    '<span class="pill">GARIMPO OU CILADA?</span>' +
+    '<h3 style="font-size:28px">Desconto de verdade se prova com histórico, não com preço riscado.</h3>' +
+    '<p>É assim que a gente separa achado de cilada.</p></div></div>');
+  cards.push('<div class="playcard conteudo"><div>' +
+    '<span class="pill">WHATSAPP</span>' +
+    '<h3 style="font-size:28px">Quer ver mais oportunidades?</h3><p>Os próximos achados podem aparecer no grupo.</p>' +
+    '<a class="btn" target="_blank" rel="noopener" ' +
+       'href="https://chat.whatsapp.com/K6ZAIwDifuX2151NAMDxQG?s=cl&p=a&iam=2" ' +
+       'onclick="track(\'whatsapp_click\',{origem:\'play\'})">Entrar no grupo</a></div></div>');
+  document.getElementById('playFeed').innerHTML = cards.join('');
 }
 
 document.getElementById('q').addEventListener('input', function(e){
@@ -1129,9 +1218,10 @@ fetch('produtos.json').then(function(r){ return r.ok?r.json():null; }).then(func
     var grupo=/\b(cães|cao|cachorro|gato|gatos|pet|ração|coleira|antipulgas)\b/i.test(p.name)?'Pet':(mapa[p.cat]||'Casa');
     PRODUCTS.push({cat:grupo,title:p.name,tag:grupo+' · '+(p.store||'Loja parceira'),
       price:fmtPreco(p.price),disc:(p.desconto?p.desconto+'% menor que o preço de referência · anunciado pela loja':'Confira o preço na loja'),
-      href:p.url,img:p.img||'',grupo:grupo});
+      href:p.url,img:p.img||'',grupo:grupo,desconto:p.desconto,loja:p.store,
+      afiliado:String(p.affiliate).toLowerCase()==='true'});
   });
-  renderGrid(); renderPlay();
+  renderGrid(); renderHome(); renderPlay();
   track('explorar_ofertas_carregado',{produtos:PRODUCTS.length});
 }).catch(function(){});
 
@@ -1140,7 +1230,6 @@ renderHome();
 renderGrid();
 renderSabia();
 renderPlay();
-carregarArtigosSabiaPlay();
 track('page_view', { pagina: 'home', produtos: PRODUCTS.length });
 if(location.hash==='#explorar'||location.hash==='#catalogo') showView('catalogo');
 </script>
