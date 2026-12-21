@@ -404,8 +404,8 @@ function track(e,p){try{var o=Object.assign({event:e},p||{});window.dataLayer.pu
 
     <section class="wrap">
       <a href="/voce-sabia/" onclick="track('conteudo_click',{origem:'home'})" style="display:flex;justify-content:space-between;align-items:center;gap:16px;border:2px solid #7c3aed;border-radius:999px;padding:14px 22px;text-decoration:none;color:inherit;background:#fff">
-        <span><strong style="font-size:20px">Você sabia?</strong><span style="display:block;color:var(--muted);margin-top:2px">Dicas, comparações e guias rápidos pra comprar melhor sem gastar à toa.</span></span>
-        <strong style="color:#7c3aed;white-space:nowrap">Ver dicas →</strong>
+        <span><strong style="font-size:20px">Você sabia?</strong><span style="display:block;color:var(--muted);margin-top:2px">Guias rápidos pra escolher melhor em todas as categorias.</span></span>
+        <strong style="color:#7c3aed;white-space:nowrap">Ver guias →</strong>
       </a>
     </section>
   </div>
@@ -438,7 +438,7 @@ function track(e,p){try{var o=Object.assign({event:e},p||{});window.dataLayer.pu
       <h2>Explorar ofertas</h2>
       <p class="sub">Preço pode mudar — confira na loja. Desconto só é chamado de histórico quando nosso registro sustenta; senão é o anunciado pela loja.</p>
       <div class="chips" id="cats2"></div>
-      <p class="sub" id="gridResumo">Carregando ofertas…</p>
+      <div id="guiaCategoria" hidden style="background:#efe6ff;border:1px solid #ddd6fe;border-radius:14px;padding:12px 16px;margin:0 0 12px"></div><p class="sub" id="gridResumo">Carregando ofertas…</p>
       <div class="grid" id="grid"></div>
       <button class="btn" id="gridMais" style="display:none;margin:18px auto">Ver mais ofertas</button><div class="waInvite" id="waCatalogo"></div>
     </section>
@@ -1044,6 +1044,9 @@ function renderGrid(){
   var wa=document.getElementById('waCatalogo');
   if(wa){ var ctx = estado.categoria!=='Todos' ? 'Receba novidades dessa categoria' : (estado.busca.trim() ? 'Receba outros achados no WhatsApp' : 'Receba novas seleções');
     wa.innerHTML='<h3>'+ctx+'</h3><p>Convite discreto, sem bloquear sua navegação.</p><a class="btn" target="_blank" rel="noopener" href="https://chat.whatsapp.com/K6ZAIwDifuX2151NAMDxQG?s=cl&p=a&iam=2" data-wa data-categoria="'+esc(estado.categoria)+'">Entrar no grupo</a>'; }
+  var guia=document.getElementById('guiaCategoria');
+  var guiasCat={'Casa':'guia-casa-espacos-pequenos','Tech':'guia-tech-fone-carregador-camera','Beleza':'guia-beleza-skincare-cabelo','Cozinha':'guia-cozinha-air-fryer-panelas-potes','Moda':'guia-moda-tecido-caimento-online','Esporte':'guia-esporte-tenis-acessorios-treino','Saúde':'guia-saude-suplementos-equipamentos','Pet':'guia-pet-racao-antipulgas-higiene'};
+  if(guia){ if(guiasCat[estado.categoria]){ guia.hidden=false; guia.innerHTML='Não sabe qual escolher? <a href="/voce-sabia/'+guiasCat[estado.categoria]+'/" style="font-weight:800;color:#5b21b6" onclick="track(\'guia_categoria_click\',{categoria:\''+estado.categoria+'\'})">Veja nosso guia de '+estado.categoria+'</a>'; } else { guia.hidden=true; guia.innerHTML=''; } }
   var resumo=document.getElementById('gridResumo');
   if(resumo) resumo.textContent=lista.length+' ofertas encontradas';
   document.getElementById('grid').innerHTML = lista.length ? lista.slice(0,gridMostrados).map(function(p){
@@ -1259,7 +1262,7 @@ document.addEventListener('error', function(e){
 function fmtPreco(n){ return 'R$ '+Number(n).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.'); }
 fetch('produtos.json').then(function(r){ return r.ok?r.json():null; }).then(function(dados){
   if(!dados||!dados.produtos) return;
-  var mapa={eletro:'Tech',informatica:'Tech',casa:'Casa',moda:'Moda',prata:'Moda',esporte:'Esporte',beleza:'Beleza',suplementos:'Saúde',saude:'Saúde',pet:'Pet'};
+  var mapa={cozinha:'Cozinha',eletro:'Tech',informatica:'Tech',casa:'Casa',moda:'Moda',prata:'Moda',esporte:'Esporte',beleza:'Beleza',suplementos:'Saúde',saude:'Saúde',pet:'Pet'};
   var vistos={}; PRODUCTS.forEach(function(p){ vistos[p.href]=1; });
   dados.produtos.forEach(function(p){
     if(!p.url||vistos[p.url]) return; vistos[p.url]=1;
@@ -1280,7 +1283,9 @@ renderSabia();
 renderPlay();
 carregarArtigosSabiaPlay();
 track('page_view', { pagina: 'home', produtos: PRODUCTS.length });
-if(location.hash==='#explorar'||location.hash==='#catalogo') showView('catalogo');
+var hashCat={'#explorar-casa':'Casa','#explorar-tech':'Tech','#explorar-beleza':'Beleza','#explorar-cozinha':'Cozinha','#explorar-moda':'Moda','#explorar-esporte':'Esporte','#explorar-saude':'Saúde','#explorar-pet':'Pet'};
+if(hashCat[location.hash]){estado.categoria=hashCat[location.hash];renderCategorias();renderGrid();showView('catalogo');}
+else if(location.hash==='#explorar'||location.hash==='#catalogo') showView('catalogo');
 </script>
 </body>
 </html>
