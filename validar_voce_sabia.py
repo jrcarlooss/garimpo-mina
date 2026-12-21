@@ -38,7 +38,32 @@ def main() -> int:
         print("FALHOU:")
         print("\n".join(erros))
         return 1
-    print(f"OK: {len(artigos)} artigos sem estrutura bruta visível.")
+    # Garimpo Play deriva os cards deste índice: artigo diário publicado
+    # sem card aqui não entraria automaticamente no Play.
+    indice = (RAIZ / "index.html").read_text(encoding="utf-8", errors="ignore")
+    slugs_indice = []
+    for card in re.findall(r'<article class="card">.*?</article>', indice, flags=re.S):
+        m = re.search(r'href="/voce-sabia/([a-z0-9-]+)/"', card)
+        if not m:
+            erros.append("card do índice sem slug de artigo")
+            continue
+        slugs_indice.append(m.group(1))
+        for marca in ("<img", "<h2>", "<p>", 'class="selo"', "Ler guia"):
+            if marca not in card:
+                erros.append(f"{m.group(1)}: card do índice sem {marca}")
+    if sorted(slugs_indice) != sorted(p.parent.name for p in artigos):
+        erros.append("índice Você sabia difere dos artigos publicados")
+    if len(slugs_indice) != len(set(slugs_indice)):
+        erros.append("índice Você sabia com artigo duplicado")
+    home = (RAIZ.parent / "index.html").read_text(encoding="utf-8", errors="ignore")
+    for marca in ("fetch('voce-sabia/'", "article.card", "data-sabia-play", "Ler guia"):
+        if marca not in home:
+            erros.append(f"home/Garimpo Play sem integração automática: {marca}")
+    if erros:
+        print("FALHOU:")
+        print("\n".join(erros))
+        return 1
+    print(f"OK: {len(artigos)} artigos; {len(slugs_indice)} cards alimentam o Garimpo Play.")
     return 0
 
 if __name__ == "__main__":
