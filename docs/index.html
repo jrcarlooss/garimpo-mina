@@ -1259,7 +1259,7 @@ document.addEventListener('error', function(e){
 function fmtPreco(n){ return 'R$ '+Number(n).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.'); }
 fetch('produtos.json').then(function(r){ return r.ok?r.json():null; }).then(function(dados){
   if(!dados||!dados.produtos) return;
-  var mapa={eletro:'Tech',informatica:'Tech',casa:'Casa',moda:'Moda',prata:'Moda',esporte:'Esporte',beleza:'Beleza',suplementos:'Saúde',pet:'Pet'};
+  var mapa={eletro:'Tech',informatica:'Tech',casa:'Casa',moda:'Moda',prata:'Moda',esporte:'Esporte',beleza:'Beleza',suplementos:'Saúde',saude:'Saúde',pet:'Pet'};
   var vistos={}; PRODUCTS.forEach(function(p){ vistos[p.href]=1; });
   dados.produtos.forEach(function(p){
     if(!p.url||vistos[p.url]) return; vistos[p.url]=1;
