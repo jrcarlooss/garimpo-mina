@@ -32,7 +32,7 @@ const produtos = items
                url: p.url, store: p.store, cat: p.cat, note: p.note,
                affiliate: p.affiliate, desconto: desconto(p) }));
 
-const destinoJson = path.join(OUTDIR, "catalogo", "produtos.json");
+const destinoJson = path.join(OUTDIR, "produtos.json");
 fs.mkdirSync(path.dirname(destinoJson), { recursive: true });
 fs.writeFileSync(destinoJson, JSON.stringify({ atualizado_em: HOJE, total: produtos.length, produtos }));
 
@@ -60,45 +60,15 @@ function comUTM(url) {
   return base + sep + "utm_source=catalogo&utm_medium=site&utm_campaign=" + HOJE +
          (hash ? "#" + hash : "");
 }
-const primeiras = ordemDaTela(produtos).slice(0, 24);
-const cardsHtml = primeiras.map((p, i) => {
-  const cupom = /cupom/i.test(p.note || "");
-  const foto = String(p.img).startsWith("http")
-    ? '<img class="foto" src="' + esc(p.img) + '" alt="' + esc(p.name) +
-      '" width="400" height="200" loading="' + (i < 2 ? "eager" : "lazy") +
-      '" decoding="async" referrerpolicy="no-referrer">'
-    : '<div class="fallback" style="background:#A855F7"><span class="inicial">' +
-      esc((p.store || "?").trim().charAt(0).toUpperCase()) + '</span><span>' +
-      esc(p.store || "Loja parceira") + "</span></div>";
-  return '<article class="card"><div class="foto-wrap">' + foto + '</div><div class="corpo">' +
-    '<div class="selos"><span class="selo-loja">' + esc(p.store || "Loja parceira") + "</span>" +
-    (cupom ? '<span class="selo-cupom">🎟️ Tem cupom na loja</span>' : "") + "</div>" +
-    '<h2 class="nome">' + esc(p.name) + "</h2>" +
-    '<div class="preco-antigo">de ' + fmtBRL(p.old) + "</div>" +
-    '<div class="preco-linha"><span class="preco-novo">por ' + fmtBRL(p.price) + "</span>" +
-    '<span class="preco-off">-' + p.desconto + "%</span></div>" +
-    '<a class="ver" href="' + esc(comUTM(p.url)) +
-    '" target="_blank" rel="sponsored nofollow noopener">Ver oferta</a></div></article>';
-}).join("\n");
-
-const itemList = {
-  "@type": "ItemList",
-  "name": "Ofertas do Garimpo de Ofertas",
-  "itemListElement": primeiras.map((p, i) => ({
-    "@type": "ListItem", "position": i + 1, "name": p.name, "url": comUTM(p.url),
-  })),
-};
-
-let html = fs.readFileSync(TEMPLATE, "utf8");
-if (!html.includes("<!--OFERTAS_HTML-->")) throw new Error("marcador OFERTAS_HTML não encontrado no template do catálogo");
-if (!html.includes("/*ITEMLIST_JSONLD*/")) throw new Error("marcador ITEMLIST_JSONLD não encontrado no template do catálogo");
-html = html.replace("<!--OFERTAS_HTML-->", cardsHtml)
-           .replace("/*ITEMLIST_JSONLD*/", JSON.stringify(itemList));
 const destinoHtml = path.join(OUTDIR, "catalogo", "index.html");
-fs.writeFileSync(destinoHtml, html);
-
+fs.mkdirSync(path.dirname(destinoHtml), { recursive: true });
+fs.writeFileSync(destinoHtml, '<!DOCTYPE html>\n<html lang="pt-BR"><head><meta charset="utf-8">' +
+  '<title>Explorar ofertas — Mina do Garimpo</title>' +
+  '<link rel="canonical" href="https://minadogarimpo.com.br/#explorar">' +
+  '<meta http-equiv="refresh" content="0;url=https://minadogarimpo.com.br/#explorar">' +
+  "<script>location.replace('https://minadogarimpo.com.br/#explorar'+location.search);</script>" +
+  '</head><body><p>As ofertas agora ficam em <a href="https://minadogarimpo.com.br/#explorar">Explorar ofertas</a>.</p></body></html>\n');
 const comFoto = produtos.filter(p => String(p.img).startsWith("http")).length;
-console.log("Catálogo gerado: " + produtos.length + " produtos (" + comFoto + " com foto real), " +
-            primeiras.length + " pré-renderizados em HTML, " + lendariosFora +
-            " lendário(s) excluído(s). Atualizado em " + HOJE + ".");
-console.log("Gravado em " + destinoJson + " e " + destinoHtml);
+console.log("Explorar ofertas gerado: " + produtos.length + " produtos (" + comFoto + " com foto real), " +
+            lendariosFora + " lendário(s) excluído(s). Atualizado em " + HOJE + ".");
+console.log("Gravado em " + destinoJson + " e redirect em " + destinoHtml);
