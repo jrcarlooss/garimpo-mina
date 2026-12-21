@@ -34,6 +34,28 @@ def main() -> int:
                 erros.append(f"{p.parent.name}: estrutura bruta visível ({padrao.pattern})")
         if "<h1>" not in corpo or "<h2>" not in corpo:
             erros.append(f"{p.parent.name}: sem h1/h2 editorial")
+        # Padrão editorial obrigatório (Carlos, 2026-12-21) nos guias âncora
+        if p.parent.name.startswith("guia-"):
+            if "/voce-sabia/guias/" in corpo or ".svg" in re.search(r'class="capa"[^>]*', corpo).group(0):
+                erros.append(f"{p.parent.name}: capa não pode ser ícone/SVG genérico")
+            if 'class="capa" src="data:image/webp' not in corpo:
+                erros.append(f"{p.parent.name}: capa deve ser fotografia editorial WebP")
+            if "Produto coerente com o guia" in corpo:
+                erros.append(f"{p.parent.name}: frase genérica de produto proibida")
+            if corpo.count("Alguns links são de afiliado") != 1:
+                erros.append(f"{p.parent.name}: aviso afiliado/preço deve ser único")
+            if "Dica de ouro" not in corpo:
+                erros.append(f"{p.parent.name}: sem Dica de ouro")
+            dicas = re.findall(r"<li><strong>.*?</strong> .*?</li>", corpo, flags=re.S)
+            if not 3 <= len(dicas) <= 4:
+                erros.append(f"{p.parent.name}: dicas devem ser 3-4 blocos únicos negrito+texto")
+            if len(re.findall(r"<h3>.*?</h3>", corpo)) != 2:
+                erros.append(f"{p.parent.name}: FAQ deve ter 2 perguntas")
+            if "Entrar no grupo do WhatsApp" not in corpo or "#explorar-" not in corpo:
+                erros.append(f"{p.parent.name}: fechamento sem WhatsApp/categoria")
+            if "minadogarimpo.disqus.com/embed.js" not in texto:
+                erros.append(f"{p.parent.name}: sem Disqus minadogarimpo")
+
     if erros:
         print("FALHOU:")
         print("\n".join(erros))
