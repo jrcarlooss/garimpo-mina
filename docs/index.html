@@ -913,7 +913,7 @@ function cardHTML(p, selo, origem){
 }
 /* Garimpos em destaque: 2 produtos por janela de 3 horas em America/Sao_Paulo.
    A fila é determinística (mesma janela = mesmos produtos para todo visitante),
-   prioriza 70%+ e depois Shopee, Mercado Livre, Magalu, Awin e Amazon.
+   prioriza 70%+ e depois Shopee, Mercado Livre, Magalu, Awin, SHEIN e Amazon (SHEIN afiliada desde 2026-12-21, antes da Amazon).
    Só entra produto publicado com preço, foto, desconto válido e link afiliado
    reconhecível; link bruto/Google e Mercado Livre sem meli.la/preço ficam fora. */
 var janelaDestaquesAtual = '';
@@ -959,7 +959,8 @@ function lojaDestaque(p){
   if (/^https:\/\/meli\.la\//i.test(href)) return { nome: 'Mercado Livre', ordem: 2 };
   if (/^https:\/\/www\.magazinevoce\.com\.br\/magazinein_3195970\//i.test(href)) return { nome: 'Magalu', ordem: 3 };
   if (/^https:\/\/www\.awin1\.com\/.*[?&]awinaffid=2329115(?:&|$)/i.test(href)) return { nome: 'Awin', ordem: 4 };
-  if (/^https:\/\/(?:www\.)?amazon\.com\.br\/.*[?&]tag=garimpode04b5-20(?:&|$)/i.test(href)) return { nome: 'Amazon', ordem: 5 };
+  if (p.afiliado === true && /^https:\/\/([a-z0-9-]+\.)?shein\.com(\.br)?\//i.test(href)) return { nome: 'SHEIN', ordem: 5 };
+  if (/^https:\/\/(?:www\.)?amazon\.com\.br\/.*[?&]tag=garimpode04b5-20(?:&|$)/i.test(href)) return { nome: 'Amazon', ordem: 6 };
   return null;
 }
 function elegivelDestaque(p, descontoMinimo){

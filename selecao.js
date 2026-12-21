@@ -33,10 +33,12 @@ function dataDaMina() {
   if (+partes.hour < 12) d = new Date(d.getTime() - 86400000);
   return d.toISOString().slice(0, 10);
 }
-/* Prioridade definida pelo Carlos em 2026-12-16 para stories e WhatsApp:
+/* Prioridade definida pelo Carlos (2026-12-16; SHEIN afiliada em
+   2026-12-21, antes da Amazon) para stories e WhatsApp:
    70% off ou acima fura a fila; depois Shopee, Mercado Livre, Magalu,
-   Awin e Amazon. Loja que barrar o acesso e pulada na coleta, sem
-   tentar contornar o bloqueio. */
+   Awin, SHEIN e Amazon. Produto SHEIN so entra com link de afiliado,
+   preco e foto confirmados. Loja que barrar o acesso e pulada na
+   coleta, sem tentar contornar o bloqueio. */
 const LOJAS_AWIN = ["nike", "adidas", "puma", "reserva", "phyto", "mizuno",
   "lauri", "decathlon", "fossil", "monte carlo", "soldiers", "gigantec",
   "guess", "shark-ninja", "shark ninja", "animale", "cama in box", "gama",
@@ -49,8 +51,9 @@ function prioridadeLoja(p) {
   if (loja.includes("mercado livre")) return 2;
   if (loja.includes("magalu") || loja.includes("magazine")) return 3;
   if (LOJAS_AWIN.some(nome => loja.includes(nome))) return 4;
-  if (loja.includes("amazon")) return 5;
-  return 6;
+  if (loja.includes("shein")) return 5;
+  if (loja.includes("amazon")) return 6;
+  return 7;
 }
 function compararPrioridade(a, b) {
   const r = prioridadeLoja(a) - prioridadeLoja(b);
