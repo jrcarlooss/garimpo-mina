@@ -33,12 +33,12 @@ function dataDaMina() {
   if (+partes.hour < 12) d = new Date(d.getTime() - 86400000);
   return d.toISOString().slice(0, 10);
 }
-/* Prioridade definida pelo Carlos (2026-12-16; SHEIN afiliada em
-   2026-12-21, antes da Amazon) para stories e WhatsApp:
-   70% off ou acima fura a fila; depois Shopee, Mercado Livre, Magalu,
-   Awin, SHEIN e Amazon. Produto SHEIN so entra com link de afiliado,
-   preco e foto confirmados. Loja que barrar o acesso e pulada na
-   coleta, sem tentar contornar o bloqueio. */
+/* Prioridade definida pelo Carlos (2026-12-16; SHEIN em 2o lugar em
+   2026-12-21 17:34) para WhatsApp, Instagram e Pinterest:
+   70% off ou acima fura a fila; depois Shopee, SHEIN, Mercado Livre,
+   Magalu, Awin e Amazon. Produto SHEIN so entra com onelink de
+   afiliado confirmado, preco e foto confirmados. Loja que barrar o
+   acesso e pulada na coleta, sem tentar contornar o bloqueio. */
 const LOJAS_AWIN = ["nike", "adidas", "puma", "reserva", "phyto", "mizuno",
   "lauri", "decathlon", "fossil", "monte carlo", "soldiers", "gigantec",
   "guess", "shark-ninja", "shark ninja", "animale", "cama in box", "gama",
@@ -48,12 +48,21 @@ function prioridadeLoja(p) {
   const loja = String(p.store || "").toLowerCase()
     .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   if (loja.includes("shopee")) return 1;
-  if (loja.includes("mercado livre")) return 2;
-  if (loja.includes("magalu") || loja.includes("magazine")) return 3;
-  if (LOJAS_AWIN.some(nome => loja.includes(nome))) return 4;
-  if (loja.includes("shein")) return 5;
+  if (loja.includes("shein")) return 2;
+  if (loja.includes("mercado livre")) return 3;
+  if (loja.includes("magalu") || loja.includes("magazine")) return 4;
+  if (LOJAS_AWIN.some(nome => loja.includes(nome))) return 5;
   if (loja.includes("amazon")) return 6;
   return 7;
+}
+/* SHEIN sem onelink de afiliado confirmado, foto ou preco nao entra
+   em selecao nenhuma, nem furando a fila com 70%+. */
+function sheinConfirmada(p) {
+  const loja = String(p.store || "").toLowerCase();
+  if (!loja.includes("shein")) return true;
+  return p.affiliate === true && p.price > 0 &&
+    String(p.img || "").startsWith("http") &&
+    /^https:\/\/onelink\.shein\.com\//i.test(String(p.url || ""));
 }
 function compararPrioridade(a, b) {
   const r = prioridadeLoja(a) - prioridadeLoja(b);
@@ -77,7 +86,7 @@ function normalizar(p) {
    os suspeitos que ficaram fora (para o relatório). */
 function selecionarDetalhado(products, dateStr) {
   const elegiveis = products.map(normalizar)
-    .filter(p => p.price > 0 && p.img && String(p.img).startsWith("http"));
+    .filter(p => p.price > 0 && p.img && String(p.img).startsWith("http") && sheinConfirmada(p));
   elegiveis.sort(compararPrioridade);
   const pool = elegiveis.slice(0, POOL_SIZE);
   const epoch = Date.UTC(2026, 0, 1);
@@ -126,7 +135,7 @@ const COTAS_JOGO = [ { min: 60, max: 69, qtd: 8 },
                      { min: 15, max: 44, qtd: 20 } ];
 function selecionarJogo(products, dateStr) {
   const elegiveis = products.map(p => ({ ...normalizar(p), lendario: p.lendario === true }))
-    .filter(p => p.price > 0 && p.img && String(p.img).startsWith("http"));
+    .filter(p => p.price > 0 && p.img && String(p.img).startsWith("http") && sheinConfirmada(p));
   const epoch = Date.UTC(2026, 0, 1);
   const dayIndex = Math.floor((new Date(dateStr + "T12:00:00-03:00").getTime() - epoch) / 86400000);
   const ordenar = arr => arr.sort(compararPrioridade);
@@ -147,5 +156,5 @@ function selecionarJogo(products, dateStr) {
 module.exports = {
   TOTAL, POOL_SIZE, MIN_DISCOUNT, MAX_DISCOUNT_SUSPECT, MAX_OLD_RATIO,
   COTAS_JOGO, desconto, discount: desconto, suspeito, todayBRT, dataDaMina,
-  normalizar, prioridadeLoja, compararPrioridade, selecionarDetalhado, selecionarJogo, pickProducts,
+  normalizar, prioridadeLoja, sheinConfirmada, compararPrioridade, selecionarDetalhado, selecionarJogo, pickProducts,
 };

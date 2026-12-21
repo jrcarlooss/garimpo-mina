@@ -72,8 +72,37 @@ def carregar_log():
     return []
 
 
+LOJAS_AWIN = ("nike", "adidas", "puma", "reserva", "phyto", "mizuno",
+              "lauri", "decathlon", "fossil", "monte carlo", "soldiers",
+              "gigantec", "guess", "shark-ninja", "shark ninja", "animale",
+              "cama in box", "gama", "leveros", "vivara")
+
+
+def prioridade_loja(p):
+    """Carlos 2026-12-21 17:34: 70%+ fura a fila, depois Shopee, SHEIN,
+    Mercado Livre, Magalu, Awin e Amazon. No Pinterest 70%+ continua
+    fora (lendário/suspeito nunca vira pin), então a fila efetiva é
+    Shopee > SHEIN > Mercado Livre > Magalu > Awin > Amazon."""
+    loja = str(p.get("store") or "").lower()
+    if "shopee" in loja:
+        return 1
+    if "shein" in loja:
+        return 2
+    if "mercado livre" in loja:
+        return 3
+    if "magalu" in loja or "magazine" in loja:
+        return 4
+    if any(nome in loja for nome in LOJAS_AWIN):
+        return 5
+    if "amazon" in loja:
+        return 6
+    return 7
+
+
 def selecionar(produtos, log, dia, n):
-    """Sem lendário, sem repetir produto em 30 dias, categorias variadas."""
+    """Sem lendário, sem repetir produto em 30 dias, categorias variadas.
+    SHEIN só com onelink de afiliado confirmado, foto, preço e desconto
+    válido (>= 15%, regra geral da seleção)."""
     recentes = {e["id"] for e in log
                 if e.get("id") != "jogo-mina-do-garimpo"
                 and dia - timedelta(days=30) <= date.fromisoformat(e["data"]) < dia}
@@ -88,8 +117,12 @@ def selecionar(produtos, log, dia, n):
             continue
         if d < 15 or p["id"] in recentes:
             continue
+        if "shein" in str(p.get("store") or "").lower() and not str(
+                p.get("url", "")).lower().startswith(
+                "https://onelink.shein.com/"):
+            continue
         cand.append({**p, "desc": d})
-    cand.sort(key=lambda p: (-p["desc"], p["id"]))
+    cand.sort(key=lambda p: (prioridade_loja(p), -p["desc"], p["id"]))
     sel, cats = [], set()
     for p in cand:                            # 1ª passada: 1 por categoria
         if p["cat"] in cats:
