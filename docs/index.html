@@ -1195,11 +1195,97 @@ function cardSabiaPlay(a){
     '<div class="sabiaPlayBody"><h3>'+esc(a.titulo)+'</h3><p>'+esc(a.resumo)+'</p>' +
     '<a class="btn ghost" href="'+esc(a.href)+'" onclick="track(\'voce_sabia_click\',{origem:\'play\',slug:\''+esc(a.slug)+'\'})">Ler guia →</a></div></article>';
 }
+/* Garimpo Play a cada 12 horas (Carlos, 2026-12-21): janelas 00-12 e
+   12-24 em America/Sao_Paulo. Mesma janela = mesma sequência para todo
+   visitante; janela seguinte reordena com produtos novos/recentes na
+   frente e variedade de loja/categoria, sem localStorage. Guias Você
+   sabia? seguem intercalados (1 a cada 2 produtos) e também rotacionam. */
+var janelaPlayAtual='';
+var timerPlay=null;
+function janelaPlay(agora){
+  var p=partesSaoPaulo(agora||new Date());
+  var bloco=p.hour<12?0:1;
+  var ordinal=Math.floor(Date.UTC(p.year,p.month-1,p.day)/86400000)*2+bloco;
+  return {chave:p.year+'-'+('0'+p.month).slice(-2)+'-'+('0'+p.day).slice(-2)+'-'+bloco,
+          ordinal:ordinal,partes:p};
+}
+function hashPlay(texto){
+  var h=2166136261;
+  texto=String(texto||'');
+  for(var i=0;i<texto.length;i++){h^=texto.charCodeAt(i);h=Math.imul(h,16777619);}
+  return (h>>>0)/4294967296;
+}
+function idadeDiasPlay(p,janela){
+  var bruto=p.novoEm||p.adicionado_em||p.created_at||p.verified_at||'';
+  var m=String(bruto).match(/(\d{4})-(\d{2})-(\d{2})/);
+  if(!m) return p.marcadorNovo?0:9999;
+  var dias=Math.floor(Date.UTC(janela.partes.year,janela.partes.month-1,janela.partes.day)/86400000)-
+           Math.floor(Date.UTC(+m[1],+m[2]-1,+m[3])/86400000);
+  return dias<0?0:dias;
+}
+function selecionarProdutosPlay(quantidade,agora){
+  var janela=janelaPlay(agora), vistos={};
+  var pool=PRODUCTS.filter(function(p){
+    if(!p||p.afiliado===false||!p.title||!p.img||p.img===FALLBACK_IMG)return false;
+    if(numeroDestaque(p.price)<=0||!lojaDestaque(p))return false;
+    if(/vivara/i.test(String(p.title)+' '+String(p.tag||'')+' '+String(p.loja||'')))return false;
+    if(vistos[p.href])return false; vistos[p.href]=1; return true;
+  }).map(function(p){
+    var idade=idadeDiasPlay(p,janela);
+    var faixa=idade<=7?0:(idade<=30?1:2);
+    /* Recém-adicionado (ex.: shein_item) abre a primeira janela; depois
+       a idade empurra para as faixas seguintes sem sair do Play. */
+    /* Bônus de recência, sem monopolizar: novos abrem a janela, mas
+       lojas/categorias variadas do catálogo também entram. */
+    var bonus=faixa===0?0.45:(faixa===1?0.2:0);
+    return {p:p,faixa:faixa,score:hashPlay(janela.ordinal+'|'+(p.id||p.href||p.title))-bonus};
+  }).sort(function(a,b){return a.score-b.score;});
+  /* Variedade: evita repetir loja e categoria em sequência quando há
+     alternativa na mesma faixa de recência. */
+  var escolhidos=[], resto=pool.slice(), porGrupo={}, porLoja={};
+  while(escolhidos.length<quantidade&&resto.length){
+    var idx=0, melhor=Infinity;
+    for(var i=0;i<Math.min(resto.length,120);i++){
+      var cand=resto[i].p, loja=(lojaDestaque(cand)||{}).nome||'';
+      var custo=resto[i].score+0.22*(porGrupo[cand.grupo]||0)+0.15*(porLoja[loja]||0);
+      if(custo<melhor){melhor=custo;idx=i;}
+    }
+    var escolhido=resto.splice(idx,1)[0].p;
+    porGrupo[escolhido.grupo]=(porGrupo[escolhido.grupo]||0)+1;
+    var lojaEsc=(lojaDestaque(escolhido)||{}).nome||'';
+    porLoja[lojaEsc]=(porLoja[lojaEsc]||0)+1;
+    escolhidos.push(escolhido);
+  }
+  return escolhidos;
+}
+function agendarPlay(){
+  if(timerPlay)clearTimeout(timerPlay);
+  var agora=new Date(), p=partesSaoPaulo(agora);
+  var horasAteVirada=p.hour<12?(12-p.hour):(24-p.hour);
+  var segundos=horasAteVirada*3600-p.minute*60-p.second;
+  var espera=Math.max(1000,segundos*1000-agora.getMilliseconds()+250);
+  timerPlay=setTimeout(renderPlay,espera);
+}
+function conferirJanelaPlay(){
+  if(janelaPlay().chave!==janelaPlayAtual)renderPlay();
+}
+document.addEventListener('visibilitychange',function(){
+  if(!document.hidden)conferirJanelaPlay();
+});
+window.addEventListener('focus',conferirJanelaPlay);
 function renderPlay(){
+  var janela=janelaPlay();
+  janelaPlayAtual=janela.chave;
+  var feed=document.getElementById('playFeed');
+  if(feed)feed.dataset.janela12h=janela.chave;
   var artigos=(SABIA_PLAY_ARTIGOS&&SABIA_PLAY_ARTIGOS.length)?SABIA_PLAY_ARTIGOS:artigosSabiaFallback();
   var vistos={}, unicos=[];
   artigos.forEach(function(a){var chave=a.slug||a.href;if(!chave||vistos[chave])return;vistos[chave]=1;unicos.push(a);});
-  var produtos=PRODUCTS.slice(0,Math.max(10,unicos.length*2)).map(function(p){
+  unicos.sort(function(a,b){
+    return hashPlay(janela.ordinal+'|guia|'+(a.slug||a.href))-
+           hashPlay(janela.ordinal+'|guia|'+(b.slug||b.href));
+  });
+  var produtos=selecionarProdutosPlay(Math.max(10,unicos.length*2)).map(function(p){
     return '<div class="playcard"><a class="playImgLink" target="_blank" rel="sponsored nofollow noopener" href="'+esc(p.href)+'" aria-label="Ver oferta: '+esc(p.title)+'" data-offer data-origem="play" data-clique="imagem" data-produto="'+esc(p.title)+'"><img loading="lazy" decoding="async" src="'+esc(p.img||FALLBACK_IMG)+'" alt=""></a>' +
       '<div class="shade"></div><div class="playinfo"><span class="pill">ACHADO DO DIA</span><h3>'+esc(p.title)+'</h3>' +
       '<p class="bigprice">'+esc(p.price)+'</p><p class="precoNota">Preço consultado na loja · '+esc(p.disc)+'</p>' +
@@ -1211,6 +1297,7 @@ function renderPlay(){
   cards.push('<div class="playcard conteudo cilada"><div><div class="ciladaVisual" role="img" aria-label="Exemplo ilustrativo comparando preço riscado inflado com histórico real de preços"><span class="ciladaExemplo">Exemplo ilustrativo</span><div class="ciladaGrade"><div class="ciladaBox"><span class="ciladaIcone">×</span><strong>Preço riscado</strong><span class="precoRiscado">R$ ———</span><span class="precoAtual">R$ ———</span><small>Desconto bonito no anúncio, sem prova.</small><div class="ciladaBarras" aria-hidden="true"><i style="height:28%"></i><i style="height:30%"></i><i style="height:29%"></i><i style="height:96%"></i></div><div class="ciladaLegenda"><span>antes</span><span>anúncio</span></div></div><div class="ciladaBox ok"><span class="ciladaIcone">✓</span><strong>Histórico real</strong><span class="precoAtual">preço acompanhado</span><small>A queda aparece nas coletas ao longo do tempo.</small><svg class="ciladaGrafico" viewBox="0 0 160 64" aria-hidden="true"><polyline points="4,14 34,16 64,15 94,34 124,46 156,52" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4" cy="14" r="5" fill="#fff"/><circle cx="64" cy="15" r="5" fill="#fff"/><circle cx="156" cy="52" r="6" fill="#bbf7d0"/></svg><div class="ciladaLegenda"><span>coletas</span><span>queda real</span></div></div></div></div><span class="pill">GARIMPO OU CILADA?</span><h3 style="font-size:28px">Desconto de verdade se prova com histórico, não com preço riscado.</h3><p>É assim que a gente separa achado de cilada.</p></div></div>');
   cards.push('<div class="playcard conteudo waPlay"><div><div class="waVisual" role="img" aria-label="Celular ilustrativo com mensagens de ofertas do grupo"><div class="waPhone"><div class="waPhoneTop"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg><span>Garimpo de Ofertas</span></div><div class="waMsg"><b>Achado selecionado</b><span>Oferta conferida antes de entrar no grupo.</span><span class="waLink">Ver oferta</span></div><div class="waMsg"><b>Ofertas todo dia</b><span>Direto no seu celular, sem precisar procurar.</span></div></div><div class="waBeneficios"><span>✓ Ofertas todo dia</span><span>✓ Achados selecionados</span><span>✓ Direto no celular</span></div></div><span class="pill">WHATSAPP</span><h3 style="font-size:28px">Quer ver mais oportunidades?</h3><p>Os próximos achados podem aparecer no grupo.</p><a class="btn" target="_blank" rel="noopener" href="https://chat.whatsapp.com/K6ZAIwDifuX2151NAMDxQG?s=cl&p=a&iam=2" onclick="track(\'whatsapp_click\',{origem:\'play\'})">Entrar no grupo</a></div></div>');
   document.getElementById('playFeed').innerHTML=cards.join('');
+  agendarPlay();
 }
 function carregarArtigosSabiaPlay(){
   fetch('voce-sabia/',{headers:{'Accept':'text/html'}})
@@ -1272,7 +1359,9 @@ fetch('produtos.json').then(function(r){ return r.ok?r.json():null; }).then(func
     var grupo=/\b(cães|cao|cachorro|gato|gatos|pet|ração|coleira|antipulgas)\b/i.test(p.name)?'Pet':(mapa[p.cat]||'Casa');
     PRODUCTS.push({cat:grupo,title:p.name,tag:grupo+' · '+(p.store||'Loja parceira'),
       price:fmtPreco(p.price),disc:(p.desconto?p.desconto+'% menor que o preço de referência · anunciado pela loja':'Confira o preço na loja'),
-      href:p.url,img:p.img||'',grupo:grupo,desconto:p.desconto,loja:p.store,
+      href:p.url,img:p.img||'',grupo:grupo,desconto:p.desconto,loja:p.store,id:p.id,
+      novoEm:p.adicionado_em||p.created_at||p.verified_at||'',
+      marcadorNovo:!!(p.shein_item||p.pet_item||p.cozinha_item||p.saude_item),
       afiliado:String(p.affiliate).toLowerCase()==='true'});
   });
   renderGrid(); renderHome(); renderPlay();
