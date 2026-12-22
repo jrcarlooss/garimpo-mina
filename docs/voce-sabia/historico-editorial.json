@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-21",
+  "atualizado_em": "2026-12-22",
   "artigos": [
     {
       "titulo": "Por que seu banheiro volta a bagunçar dez minutos depois da limpeza?",
@@ -225,6 +225,20 @@
       },
       "aviso": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
       "atualizado_em": "2026-12-21"
+    },
+    {
+      "titulo": "150W na ficha, vento de verdade no sofá: como ler o ventilador antes de comprar",
+      "formato": "uso-real-vs-ficha",
+      "categoria": "Casa",
+      "slug": "ventilador-uso-real-vs-ficha-tecnica",
+      "imagem": {
+        "tipo": "fotografia-editorial-webp",
+        "alt": "Sala brasileira ensolarada com ventilador de coluna preto ligado ao lado do sofá, cortina leve levantada pelo vento e copo de água gelada na mesinha",
+        "fallback": "/preview.png",
+        "aspect_ratio": "16/10"
+      },
+      "aviso": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
+      "atualizado_em": "2026-12-22"
     }
   ]
 }
