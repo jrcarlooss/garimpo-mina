@@ -6,6 +6,20 @@
 <title>Mina do Garimpo — descubra seu próximo achado</title>
 <meta name="description" content="Produtos interessantes, novidades e oportunidades selecionadas. Grupo no WhatsApp, Garimpo Play e Mina como opção.">
 <meta name="theme-color" content="#4c1d95">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Garimpo de Ofertas">
+<meta property="og:title" content="Garimpo de Ofertas — ofertas todo dia">
+<meta property="og:description" content="Achados selecionados todo dia. Explorar ofertas, guias Você sabia? e grupo no WhatsApp.">
+<meta property="og:url" content="https://minadogarimpo.com.br/">
+<meta property="og:image" content="https://minadogarimpo.com.br/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stories de ofertas do Garimpo no celular">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Garimpo de Ofertas — ofertas todo dia">
+<meta name="twitter:description" content="Achados selecionados todo dia. Explorar ofertas, guias Você sabia? e grupo no WhatsApp.">
+<meta name="twitter:image" content="https://minadogarimpo.com.br/og-image.jpg">
+
 <style>
   /* ===== Base ===== */
   *{box-sizing:border-box}
@@ -327,6 +341,31 @@
 function track(e,p){try{var o=Object.assign({event:e},p||{});window.dataLayer.push(o);if(window.gtag)gtag('event',e,p||{});console.debug('[track]',e,p||{})}catch(err){console.debug('[track erro]',err)}}
 </script><link rel="canonical" href="https://minadogarimpo.com.br/">
 <meta name="description" content="Garimpo de Ofertas: achados selecionados, Garimpo Play, dicas Você sabia? e a Mina do Garimpo.">
+<style>
+/* Stories mobile: ao tocar/passar o dedo, o circulo cresce um pouco (transform, sem empurrar os vizinhos) */
+@media (max-width:760px){
+.mTopo .mSt .mSc{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.mTopo .mSt .mSc .mRing{position:relative;transform-origin:center;transition:transform .18s ease!important}
+.mTopo .mSt .mSc:active .mRing,.mTopo .mSt .mSc:focus-visible .mRing{transform:scale(1.08)!important;z-index:2}
+}
+@media (max-width:760px) and (hover:hover){
+.mTopo .mSt .mSc:hover .mRing{transform:scale(1.08)!important;z-index:2}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){
+.mTopo .mSt .mSc .mRing{transition:none!important}
+}
+/* Header mobile centralizado + subtitulo/bordao centralizado */
+@media (max-width:760px){
+.mTopo .mHd{position:relative;justify-content:center}
+.mTopo .mLg{text-align:center}
+.mTopo .mWa{position:absolute;right:18px;top:50%;transform:translateY(-50%)}
+.mTopo .mPr{text-align:center;transition:opacity .35s ease}
+.mTopo .mPr.mBordaoSaindo{opacity:0}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){
+.mTopo .mPr{transition:none}
+}
+</style>
 </head>
 <body>
 
@@ -1678,6 +1717,32 @@ track('page_view', { pagina: 'home', produtos: PRODUCTS.length });
 var hashCat={'#explorar-casa':'Casa','#explorar-tech':'Tech','#explorar-beleza':'Beleza','#explorar-cozinha':'Cozinha','#explorar-moda':'Moda','#explorar-esporte':'Esporte','#explorar-saude':'Saúde','#explorar-pet':'Pet'};
 if(hashCat[location.hash]){estado.categoria=hashCat[location.hash];renderCategorias();renderGrid();showView('catalogo');}
 else if(location.hash==='#explorar'||location.hash==='#catalogo') showView('catalogo');
+</script>
+<script>
+/* mBordaoRotativo: bordao mobile rotativo: troca suave a cada 6s, so o texto (stories nao piscam) */
+(function(){
+ if(window.innerWidth>760)return;
+ var B=["Comprar bem é melhor que comprar muito.", "Seu dinheiro merece um bom garimpo.", "Preço baixo não precisa ser sorte.", "Economizar também é uma conquista.", "Antes de comprar, vale garimpar.", "Quem compara, compra melhor.", "Economizar começa antes do clique.", "Bom preço é bom negócio.", "Seu orçamento agradece um garimpo.", "Pagar menos pelo que você quer.", "Oferta boa cabe no seu plano.", "Comprar com calma sai mais barato.", "Cada real economizado conta.", "Preço justo também é achado.", "Garimpar hoje, respirar amanhã.", "Seu dinheiro trabalhando a seu favor.", "Menos gasto, mesma vontade.", "A melhor compra é a pensada.", "Seu bolso acabou de ganhar um aliado.", "O carrinho agradece, sua carteira também.", "Garimpar é fácil. Resistir às ofertas é difícil.", "Aqui o desconto não fica escondido.", "Encontramos, você aproveita!", "Seu bolso pediu pra entrar aqui.", "Cuidado: achado bom vicia.", "A carteira sorriu, a gente viu.", "Garimpo feito, desculpa pronta.", "Entrar é fácil, sair sem clicar é o desafio.", "O desconto chamou, você atendeu.", "Seu carrinho já está de olho.", "Achamos pra você não procurar sozinho.", "Preço bom faz até segunda-feira sorrir.", "Aqui ninguém paga preço de preguiça.", "O bolso aprova, a consciência também.", "Garimpar é nosso esporte favorito.", "Se piscar, outro leva o achado.", "Será que hoje tem aquela oferta que você esperava?", "Tem coisa boa escondida por aí.", "Uma boa descoberta pode mudar sua compra.", "O próximo achado pode estar aqui.", "Nem toda oferta boa faz barulho.", "O que será que apareceu hoje?", "Tem achado novo esperando por você.", "Alguma oferta aqui tem sua cara.", "Descubra o que a mina trouxe hoje.", "O melhor achado pode ser o próximo.", "Já viu o que chegou por aqui?", "Uma olhada pode valer a compra.", "O garimpo de hoje está diferente.", "Será que seu achado está aqui?", "Coisa boa aparece pra quem procura.", "Hoje a mina caprichou, confere aí.", "O próximo clique pode surpreender.", "Garimpamos oportunidades para você.", "Menos procura, mais descoberta.", "Ofertas selecionadas para quem sabe economizar.", "Seu próximo achado começa aqui.", "A mina está aberta. Vamos garimpar?", "Garimpo de Ofertas, achado todo dia.", "Selecionamos, você decide.", "Sua mina de boas compras.", "Achados escolhidos a dedo pra você.", "Aqui, oferta boa tem endereço.", "Garimpamos pra você aproveitar.", "Descoberta boa é nossa especialidade.", "Do garimpo direto pra você.", "Ofertas com cara de achado.", "A gente procura, você encontra.", "Seu garimpo diário começa aqui.", "Mina aberta, achados à vista.", "Boa oferta não precisa de sorte.", "Achado de hoje, alegria de amanhã.", "Quem garimpa, encontra.", "Seu clique vale uma descoberta.", "Garimpo bom é garimpo compartilhado."];
+ var el=document.querySelector('.mPr');if(!el)return;
+ var atual=parseInt(el.getAttribute('data-bordao')||'0',10)-1;
+ var reduz=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function mostra(i){
+  var palavras=B[i].split(' '),corte=Math.max(1,palavras.length-3);
+  el.textContent='';
+  el.appendChild(document.createTextNode(palavras.slice(0,corte).join(' ')+' '));
+  var sp=document.createElement('span');sp.textContent=palavras.slice(corte).join(' ');el.appendChild(sp);
+  el.setAttribute('data-bordao',String(i+1));atual=i;
+  try{localStorage.setItem('garimpo_bordao',String(i));}catch(e){}
+ }
+ function troca(){
+  if(document.hidden)return;
+  var i;do{i=Math.floor(Math.random()*B.length);}while(B.length>1&&i===atual);
+  if(reduz){mostra(i);return;}
+  el.classList.add('mBordaoSaindo');
+  setTimeout(function(){mostra(i);el.classList.remove('mBordaoSaindo');},360);
+ }
+ setInterval(troca,6000);
+})();
 </script>
 </body>
 </html>

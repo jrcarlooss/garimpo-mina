@@ -24,4 +24,5 @@ const urls = PAGINAS.map(p =>
 fs.writeFileSync(path.join(OUTDIR, "sitemap.xml"),
   '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "\n</urlset>\n");
+try { const b64 = fs.readFileSync(path.join(OUTDIR, "og-image.b64.txt"), "utf8"); fs.writeFileSync(path.join(OUTDIR, "og-image.jpg"), Buffer.from(b64, "base64")); } catch(e) { console.error("og-image nao gerada", e.message); }
 console.log("robots.txt e sitemap.xml gerados em " + OUTDIR + " (lastmod " + hoje + ").");
