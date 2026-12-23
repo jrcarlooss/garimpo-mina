@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-22",
+  "atualizado_em": "2026-12-23",
   "artigos": [
     {
       "titulo": "Por que seu banheiro volta a bagunçar dez minutos depois da limpeza?",
@@ -239,6 +239,20 @@
       },
       "aviso": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
       "atualizado_em": "2026-12-22"
+    },
+    {
+      "titulo": "FPS 70 na vitrine, camada fina na pele: onde o anúncio do protetor exagera",
+      "formato": "armadilha-do-anuncio",
+      "categoria": "Beleza",
+      "slug": "protetor-solar-fps-50-70-anuncio",
+      "imagem": {
+        "tipo": "fotografia-editorial-webp",
+        "alt": "Bancada de banheiro ensolarada com frasco de protetor solar sem marca, chapéu de palha, óculos de sol, toalha de praia listrada e mão espalhando camada generosa de creme no antebraço",
+        "fallback": "/preview.png",
+        "aspect_ratio": "16/10"
+      },
+      "aviso": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
+      "atualizado_em": "2026-12-23"
     }
   ]
 }
