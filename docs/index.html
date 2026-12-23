@@ -522,8 +522,61 @@ function testaImg(u){if(imgCache[u])return imgCache[u];
   im.onerror=function(){if(!done){done=true;clearTimeout(t);res(false);}};
   im.src=u;});
  return imgCache[u];}
+/* Stories: ordem rotaciona a cada janela de 4h (America/Sao_Paulo), estavel dentro da janela.
+   So reordena produto ja elegivel: foto real, preco > 0, link de afiliado reconhecivel, sem Vivara.
+   Recente ganha impulso e o produto da trend vigente (Queridinho) abre a aba dele. */
+function janelaStories(){
+ try{
+  var partes=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hour12:false}).formatToParts(new Date());
+  var v={};partes.forEach(function(x){v[x.type]=x.value;});
+  var hora=parseInt(v.hour,10)%24;
+  return v.year+'-'+v.month+'-'+v.day+'-'+Math.floor(hora/4);
+ }catch(e){return String(Math.floor(Date.now()/14400000));}
+}
+function hashStories(txt){
+ var h=2166136261;
+ for(var i=0;i<txt.length;i++){h^=txt.charCodeAt(i);h=Math.imul(h,16777619);}
+ return (h>>>0)/4294967296;
+}
+function precoStories(p){
+ if(typeof p.price==='number')return p.price;
+ var n=parseFloat(String(p.price||'').replace(/[^0-9,.-]/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'));
+ return isNaN(n)?0:n;
+}
+function afiliadoStories(p){
+ if(p.afiliado===true)return true;
+ return /(s\.shopee\.com\.br|magazinevoce\.com\.br|onelink\.shein\.com|meli\.la|awin1\.com|amazon\.com\.br[^ ]*tag=)/i.test(p.href||'');
+}
+function elegivelStories(p){
+ return imgOk(p.img)&&p.href&&precoStories(p)>0&&afiliadoStories(p)&&!/vivara/i.test((p.title||'')+' '+(p.tag||'')+' '+(p.href||''));
+}
+function ordenaStories(lista,cat){
+ var janela=janelaStories(),vistos={},unicos=[];
+ lista.forEach(function(p){if(!vistos[p.href]){vistos[p.href]=1;unicos.push(p);}});
+ var qBtn=document.querySelector('#mQueridinho .mBt'),qNome=document.getElementById('mQNome');
+ var trendHref=qBtn?qBtn.href:'',trendNome=qNome?qNome.textContent.trim().toLowerCase():'';
+ var agora=Date.now();
+ return unicos.map(function(p){
+  var pontos=hashStories(cat+'|'+janela+'|'+(p.id||p.href||p.title));
+  var t=p.novoEm?Date.parse(p.novoEm):NaN;
+  if(!isNaN(t)){var dias=(agora-t)/86400000;if(dias>=0&&dias<=7)pontos+=(7-dias)/7*0.35;}
+  if(trendHref&&p.href===trendHref)pontos+=2;
+  else if(trendNome&&p.title&&trendNome.indexOf(String(p.title).trim().toLowerCase())>=0)pontos+=2;
+  return {p:p,pontos:pontos};
+ }).sort(function(a,b){return b.pontos-a.pontos;}).map(function(x){return x.p;});
+}
 function abre(cat){
- var todos=(typeof PRODUCTS!=='undefined'?PRODUCTS:[]).filter(function(p){return (p.grupo===cat||p.cat===cat)&&imgOk(p.img)&&p.href;});
+ var base=(typeof PRODUCTS!=='undefined'?PRODUCTS:[]).filter(elegivelStories);
+ var todos;
+ if(cat==='Hoje'){
+  var porCat={};
+  base.forEach(function(p){var c=p.grupo||p.cat||'Casa';(porCat[c]=porCat[c]||[]).push(p);});
+  var filas=Object.keys(porCat).map(function(c){return ordenaStories(porCat[c],c);});
+  todos=[];var restou=true;
+  while(restou){restou=false;filas.forEach(function(f){if(f.length){todos.push(f.shift());restou=true;}});}
+ }else{
+  todos=ordenaStories(base.filter(function(p){return p.grupo===cat||p.cat===cat;}),cat);
+ }
  var datados=todos.filter(function(p){return p.novoEm;});
  var ofertas=datados.length?datados:todos;
  var guias=[],vistosG={};
@@ -573,13 +626,13 @@ document.querySelectorAll('.mSc').forEach(function(a){
   if(typeof PRODUCTS==='undefined'||!PRODUCTS.length){
    if(esperas++<40){setTimeout(troca,500);}return;
   }
-  var pool=PRODUCTS.filter(function(p){return (p.grupo===cat||p.cat===cat)&&imgOk(p.img);});
+  var pool=ordenaStories(PRODUCTS.filter(function(p){return (p.grupo===cat||p.cat===cat)&&elegivelStories(p);}),cat);
   if(tent<Math.min(pool.length,8)){im.src=pool[tent++].img;}
   else{im.removeEventListener('error',troca);}
  }
  if((im.src||'').indexOf('data:image/jpeg')===0){im.removeEventListener('error',troca);}else{im.addEventListener('load',function(){im.removeEventListener('error',troca);});}
  im.addEventListener('error',troca);
- if(im.complete&&im.naturalWidth===0)troca();
+ troca();
 });
 var mCardImg=document.querySelector('.mCd .mPh img');
 if(mCardImg)mCardImg.addEventListener('error',function(){var capa=document.querySelector('.mSc img');if(capa&&mCardImg.src!==capa.src)mCardImg.src=capa.src;});
