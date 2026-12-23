@@ -1496,7 +1496,13 @@ var SINONIMOS_BUSCA = {
   botiquario:['boticario'], vichi:['vichy'], neutrojena:['neutrogena'],
   serave:['cerave'], pantem:['pantene'], elzeve:['elseve'],
   meibeline:['maybelline'], bauduko:['bauducco'], nespreso:['nespresso'],
-  tramontinha:['tramontina'], taperuer:['tupperware'], netxus:['netshoes']
+  tramontinha:['tramontina'], taperuer:['tupperware'], netxus:['netshoes'],
+  xampu:['shampoo'], videogame:['console','playstation','xbox'], video:['console'],
+  aparador:['barbeador'], uei:['whey'], tupperware:['pote'], stanlei:['termico'],
+  stanley:['termico'], havaianas:['chinelo'], organizadora:['organizador'],
+  organizadoras:['organizador'], inteligente:['smart'], seguranca:['inteligente','vigilancia'],
+  sombrinha:['chuva'], guardachuva:['chuva'], abajur:['luminaria','lampada'],
+  pendrive:['usb'], pen:['usb'], mause:['mouse']
 };
 function palavrasBusca(s){
   return normalizarBusca(s).split(/[^a-z0-9]+/).filter(Boolean);
@@ -1544,8 +1550,11 @@ var RELACIONADOS_BUSCA = {
   sofa:['poltrona','cadeira'], cama:['colchao','sofa','poltrona'],
   bicicleta:['bike'], bike:['bicicleta'], moto:['capacete'],
   geladeira:['refrigerador','freezer'], fogao:['cooktop','forno'],
-  mesa:['cadeira','escrivaninha'], escrivaninha:['mesa','cadeira'],
-  chapeu:['bone'], bone:['chapeu']
+  mesa:['cadeira','escrivaninha'], mesinha:['mesa'], escrivaninha:['mesa','cadeira'],
+  chapeu:['oculos','bone'], bone:['oculos','chapeu'], quadro:['decoracao','espelho'],
+  esmalte:['batom','maquiagem'], rimel:['batom','maquiagem'], blush:['batom','maquiagem'],
+  jaqueta:['camiseta'], moletom:['camiseta'], barraca:['camping'], mala:['mochila'],
+  carteira:['bolsa'], prato:['pote','xicara'], calcinha:['calca'], cueca:['bermuda'],
 };
 function pontosTermoBusca(termo, palavras, junto){
   var melhor=0, i, w;
@@ -1556,19 +1565,25 @@ function pontosTermoBusca(termo, palavras, junto){
     if (termo.length>=3 && w.indexOf(termo)===0) melhor=Math.max(melhor,80); /* começo: ventila */
     else if (termo.length>=3 && w.indexOf(termo)!==-1) melhor=Math.max(melhor,60); /* parcial */
     else if (termo.length>4 && w===termo.replace(/s$/,'')) melhor=Math.max(melhor,90); /* plural */
-    else if (raiz.length>=4 && /(zinha|zinho|inha|inho|ita|ito)$/.test(termo) && raizBusca(w).indexOf(raiz)===0)
+    else if (raiz.length>=5 && /(zinha|zinho|inha|inho|ita|ito)$/.test(termo) && raizBusca(w).indexOf(raiz)===0)
       melhor=Math.max(melhor,85); /* diminutivo/plural: cadeirinha acha cadeira */
     else if (fon.length>=4 && foneticaBusca(w)===fon)
       melhor=Math.max(melhor,66); /* fonética: como a pessoa fala */
   }
   if (melhor>=60) return melhor;
-  if (junto.indexOf(termo)!==-1) return 60; /* wifi encontra Wi-Fi */
-  var sins=SINONIMOS_BUSCA[termo]||[];
+  for (i=0;i<palavras.length-1;i++){
+    if (palavras[i].length<termo.length && termo.indexOf(palavras[i])===0 &&
+        (palavras[i]+palavras[i+1]).indexOf(termo)===0) return 60; /* wifi=wi+fi */
+  }
+  var sins=(SINONIMOS_BUSCA[termo]||[]).slice();
+  for (i=0;i<sins.length;i++){ var cadeia=SINONIMOS_BUSCA[sins[i]]||[];
+    for (var c=0;c<cadeia.length;c++) if (sins.indexOf(cadeia[c])===-1) sins.push(cadeia[c]); }
   for (i=0;i<sins.length;i++){
     var pos=palavras.indexOf(sins[i]);
     if (pos!==-1) return pos===0?75:(pos<=2?65:55);
     for (var k=0;k<palavras.length;k++)
       if (palavras[k].indexOf(sins[i])===0) return 45;
+    if (junto.indexOf(sins[i])!==-1) return 50;
   }
   if (sins.length) return melhor; /* apelido conhecido: ifone é iPhone, não fone qualquer */
   if (termo.length>=4){ /* erro de digitação: cadera, geladera, bluetooh, frier */
@@ -1579,10 +1594,13 @@ function pontosTermoBusca(termo, palavras, junto){
       /* primeira letra (ou som dela) tem que bater: cadeira não vira madeira */
       if (w[0]!==termo[0] && foneticaBusca(w)[0]!==fon[0]) continue;
       var d=distanciaBusca(termo,w,limite);
+      var pref=prefixoComumBusca(termo,w);
+      if (d===2 && pref<3) d=limite+1;
+      if (d===1 && termo.length===w.length && pref===termo.length-1 && pref<6) d=limite+1;
       if (d<=limite)
         /* prefixo comum pesa: cadera está mais perto de cadeira (cade) que de camera (ca) */
-        melhor=Math.max(melhor,38-(d-1)*10+Math.min(prefixoComumBusca(termo,w),6)*4);
-      else if (raiz.length>=4){
+        melhor=Math.max(melhor,38-(d-1)*14+Math.min(pref,6)*4);
+      else if (raiz.length>=5 && /(zinha|zinho|inha|inho|ita|ito)$/.test(termo)){
         var rw=raizBusca(w);
         if (rw.length>=4 && distanciaBusca(raiz,rw,1)<=1)
           melhor=Math.max(melhor,40+Math.min(prefixoComumBusca(raiz,rw),6)*2); /* caderinha */
@@ -1591,8 +1609,12 @@ function pontosTermoBusca(termo, palavras, junto){
   }
   return melhor;
 }
+var PARADAS_BUSCA = {de:1,da:1,do:1,das:1,dos:1,para:1,pra:1,com:1,e:1,a:1,o:1,um:1,uma:1,em:1,no:1,na:1};
 function filtrados(){
   var termos = palavrasBusca(estado.busca);
+  var semParadas = termos.filter(function(t){ return !PARADAS_BUSCA[t]; });
+  if (semParadas.length) termos = semParadas;
+  if (termos.length>=2 && SINONIMOS_BUSCA[termos.join('')]) termos=[termos.join('')]; /* guarda chuva */
   var base = PRODUCTS.filter(function(p){
     return estado.categoria === 'Todos' || p.grupo === estado.categoria;
   });
@@ -1619,14 +1641,44 @@ function filtrados(){
     var melhorMedia=comPontos[0].pontos/termos.length;
     if (melhorMedia>=48)
       comPontos=comPontos.filter(function(x){ return x.pontos/termos.length>=48; });
-    else
-      comPontos=comPontos.filter(function(x){ return x.pontos/termos.length>=melhorMedia-7; });
-    return comPontos.map(function(x){ return x.p; });
+    else comPontos=[]; /* fuzzy fraco sozinho nao sustenta lista: prato nao vira preto */
+    if (comPontos.length) return comPontos.map(function(x){ return x.p; });
+  }
+  if (termos.length>=2){
+    /* Composto que zerou: solta um termo e mostra o mais parecido, com aviso
+       (tv oled, caixa organizadora, camera de seguranca nao voltam zero seco). */
+    var melhorRelax=null;
+    for (var solta=0;solta<termos.length;solta++){
+      var resto=termos.filter(function(_,ix){ return ix!==solta; });
+      var parcial=[];
+      base.forEach(function(p, idx){
+        var total=0, ok=true;
+        for (var i2=0;i2<resto.length;i2++){
+          var pts2=pontosTermoBusca(resto[i2], p._palavrasBusca, p._juntoBusca);
+          if (!pts2){ ok=false; break; }
+          total+=pts2;
+        }
+        if (ok) parcial.push({p:p,pontos:total,idx:idx});
+      });
+      if (parcial.length){
+        parcial.sort(function(a,b){ return b.pontos-a.pontos || a.idx-b.idx; });
+        var media=parcial[0].pontos/resto.length;
+        parcial=parcial.filter(function(x){ return x.pontos/resto.length>=Math.max(48,media-7); });
+        /* termo mais especifico (mais longo) manda: caixa organizadora fica com organizadora */
+        var forca=parcial.length?parcial[0].pontos+resto.join('').length*3:0;
+        if (parcial.length && (!melhorRelax || forca>melhorRelax.forca)){ melhorRelax=parcial; melhorRelax.forca=forca; }
+      }
+    }
+    if (melhorRelax && melhorRelax.length){
+      estado.sugestaoBusca=estado.busca.trim().toLowerCase();
+      return melhorRelax.map(function(x){ return x.p; });
+    }
   }
   /* Zero seco só sem nada próximo: termo de categoria conhecida sem produto
      mostra o mais parecido (cadeira -> poltrona/banco/assento/sofá). */
   for (var t=0;t<termos.length;t++){
-    var rel=RELACIONADOS_BUSCA[termos[t]]||RELACIONADOS_BUSCA[raizBusca(termos[t])+'a'];
+    var rel=RELACIONADOS_BUSCA[termos[t]]||RELACIONADOS_BUSCA[raizBusca(termos[t])+'a']||
+      RELACIONADOS_BUSCA[termos[t].replace(/(zinha|zinho|inha|inho)$/,'')+'a'];
     if (!rel) continue;
     var parecidos=base.filter(function(p){
       return rel.some(function(r){ return p._palavrasBusca.indexOf(r)!==-1; });
