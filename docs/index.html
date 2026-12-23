@@ -1472,7 +1472,30 @@ var SINONIMOS_BUSCA = {
   fritadeira:['airfryer'], airfryer:['fritadeira'],
   sofa:['estofado'], estofado:['sofa'],
   perfume:['fragrancia'], fragrancia:['perfume'],
-  chinelo:['sandalia'], sandalia:['chinelo']
+  chinelo:['sandalia'], sandalia:['chinelo'],
+  /* Marca escrita como a pessoa fala: chaomi, sansung, ifone... */
+  chaomi:['xiaomi'], xaomi:['xiaomi'], xiomi:['xiaomi'], xaiomi:['xiaomi'],
+  xiome:['xiaomi'], xiaome:['xiaomi'], chiaomi:['xiaomi'], redmi:['xiaomi'],
+  sansung:['samsung'], samsumg:['samsung'], sansumg:['samsung'], samung:['samsung'],
+  galaxi:['galaxy'], galax:['galaxy'],
+  ifone:['iphone'], aifone:['iphone'], ayfone:['iphone'], ipfone:['iphone'],
+  motrola:['motorola'], motorolla:['motorola'], moto:['motorola'],
+  filips:['philips'], philipis:['philips'], filipis:['philips'],
+  eletrolux:['electrolux'], electroluks:['electrolux'], eletroluks:['electrolux'],
+  brastenp:['brastemp'], brastempe:['brastemp'],
+  consull:['consul'], mondiau:['mondial'], mondyal:['mondial'],
+  britanya:['britania'], arnu:['arno'], taif:['taiff'], tayff:['taiff'],
+  loreau:['loreal'], lorial:['loreal'], niveia:['nivea'],
+  apel:['apple'], soni:['sony'], azus:['asus'], lenovu:['lenovo'],
+  filco:['philco'], mideia:['midea'], eljim:['elgin'],
+  naike:['nike'], nayke:['nike'], adidaz:['adidas'],
+  olimpikus:['olympikus'], olimpicos:['olympikus'], misuno:['mizuno'],
+  avaianas:['havaianas'], xein:['shein'], sheim:['shein'],
+  xopi:['shopee'], chopee:['shopee'], amazom:['amazon'],
+  botiquario:['boticario'], vichi:['vichy'], neutrojena:['neutrogena'],
+  serave:['cerave'], pantem:['pantene'], elzeve:['elseve'],
+  meibeline:['maybelline'], bauduko:['bauducco'], nespreso:['nespresso'],
+  tramontinha:['tramontina'], taperuer:['tupperware'], netxus:['netshoes']
 };
 function palavrasBusca(s){
   return normalizarBusca(s).split(/[^a-z0-9]+/).filter(Boolean);
@@ -1501,7 +1524,7 @@ function pontosTermoBusca(termo, palavras, junto){
   var melhor=0, i, w;
   for (i=0;i<palavras.length;i++){
     w=palavras[i];
-    if (w===termo) return 100; /* nome exato */
+    if (w===termo) return i===0?120:(i<=2?110:100); /* exato, marca no começo primeiro */
     if (termo.length>=3 && w.indexOf(termo)===0) melhor=Math.max(melhor,80); /* começo: ventila */
     else if (termo.length>=3 && w.indexOf(termo)!==-1) melhor=Math.max(melhor,60); /* parcial */
     else if (termo.length>4 && w===termo.replace(/s$/,'')) melhor=Math.max(melhor,90); /* plural */
@@ -1510,10 +1533,12 @@ function pontosTermoBusca(termo, palavras, junto){
   if (junto.indexOf(termo)!==-1) return 60; /* wifi encontra Wi-Fi */
   var sins=SINONIMOS_BUSCA[termo]||[];
   for (i=0;i<sins.length;i++){
-    if (palavras.indexOf(sins[i])!==-1) return 55;
+    var pos=palavras.indexOf(sins[i]);
+    if (pos!==-1) return pos===0?75:(pos<=2?65:55);
     for (var k=0;k<palavras.length;k++)
       if (palavras[k].indexOf(sins[i])===0) return 45;
   }
+  if (sins.length) return 0; /* apelido conhecido: ifone é iPhone, não fone qualquer */
   if (termo.length>=4){ /* erro de digitação: geladera, bluetooh, frier */
     var limite = termo.length>=7 ? 2 : 1;
     for (i=0;i<palavras.length;i++){
