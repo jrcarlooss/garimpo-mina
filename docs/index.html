@@ -1457,15 +1457,96 @@ window.addEventListener('focus', conferirJanelaDestaques);
 function normalizarBusca(s){
   return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 }
+/* Busca inteligente do Explorar: prefixo, sinônimo e erro de digitação,
+   ordenando por relevância. Só lógica, sem mudar a página. */
+var SINONIMOS_BUSCA = {
+  celular:['smartphone'], smartphone:['celular'],
+  tv:['televisao','televisor'], televisao:['tv'], televisor:['tv'],
+  fone:['headphone','headset','earbuds'], fones:['headphone','headset','earbuds'],
+  headphone:['fone'], headset:['fone'], earbuds:['fone'],
+  geladeira:['refrigerador'], refrigerador:['geladeira'],
+  tenis:['sneaker'], sneaker:['tenis'],
+  relogio:['smartwatch'], smartwatch:['relogio'],
+  notebook:['laptop'], laptop:['notebook'],
+  computador:['pc'], pc:['computador'],
+  fritadeira:['airfryer'], airfryer:['fritadeira'],
+  sofa:['estofado'], estofado:['sofa'],
+  perfume:['fragrancia'], fragrancia:['perfume'],
+  chinelo:['sandalia'], sandalia:['chinelo']
+};
+function palavrasBusca(s){
+  return normalizarBusca(s).split(/[^a-z0-9]+/).filter(Boolean);
+}
+function distanciaBusca(a, b, limite){
+  /* Levenshtein com transposição de letras vizinhas (ventiladro) */
+  var la=a.length, lb=b.length;
+  if (Math.abs(la-lb) > limite) return limite+1;
+  var ant=[], atual=[], i, j;
+  for (j=0;j<=lb;j++) ant[j]=j;
+  for (i=1;i<=la;i++){
+    atual[0]=i; var menor=atual[0];
+    for (j=1;j<=lb;j++){
+      var custo = a[i-1]===b[j-1] ? 0 : 1;
+      atual[j]=Math.min(ant[j]+1, atual[j-1]+1, ant[j-1]+custo);
+      if (i>1 && j>1 && a[i-1]===b[j-2] && a[i-2]===b[j-1])
+        atual[j]=Math.min(atual[j], atual[j-2]+1);
+      if (atual[j]<menor) menor=atual[j];
+    }
+    if (menor>limite) return limite+1;
+    var tmp=ant; ant=atual; atual=tmp;
+  }
+  return ant[lb];
+}
+function pontosTermoBusca(termo, palavras, junto){
+  var melhor=0, i, w;
+  for (i=0;i<palavras.length;i++){
+    w=palavras[i];
+    if (w===termo) return 100; /* nome exato */
+    if (termo.length>=3 && w.indexOf(termo)===0) melhor=Math.max(melhor,80); /* começo: ventila */
+    else if (termo.length>=3 && w.indexOf(termo)!==-1) melhor=Math.max(melhor,60); /* parcial */
+    else if (termo.length>4 && w===termo.replace(/s$/,'')) melhor=Math.max(melhor,90); /* plural */
+  }
+  if (melhor) return melhor;
+  if (junto.indexOf(termo)!==-1) return 60; /* wifi encontra Wi-Fi */
+  var sins=SINONIMOS_BUSCA[termo]||[];
+  for (i=0;i<sins.length;i++){
+    if (palavras.indexOf(sins[i])!==-1) return 55;
+    for (var k=0;k<palavras.length;k++)
+      if (palavras[k].indexOf(sins[i])===0) return 45;
+  }
+  if (termo.length>=4){ /* erro de digitação: geladera, bluetooh, frier */
+    var limite = termo.length>=7 ? 2 : 1;
+    for (i=0;i<palavras.length;i++){
+      w=palavras[i];
+      if (w.length<4) continue;
+      var d=distanciaBusca(termo,w,limite);
+      if (d<=limite) melhor=Math.max(melhor,40-(d-1)*8);
+    }
+  }
+  return melhor;
+}
 function filtrados(){
-  var termos = normalizarBusca(estado.busca).trim().split(/\s+/).filter(Boolean);
-  return PRODUCTS.filter(function(p){
-    var okCat = estado.categoria === 'Todos' || p.grupo === estado.categoria;
-    var texto = normalizarBusca(p.title + ' ' + p.tag);
-    texto += ' ' + texto.replace(/[^a-z0-9]+/g,''); /* wifi encontra Wi-Fi */
-    var okBusca = termos.every(function(t){ return texto.indexOf(t) !== -1; });
-    return okCat && okBusca; /* categoria + busca juntos, sem acento/caixa */
+  var termos = palavrasBusca(estado.busca);
+  var base = PRODUCTS.filter(function(p){
+    return estado.categoria === 'Todos' || p.grupo === estado.categoria;
   });
+  if (!termos.length) return base;
+  var comPontos = [];
+  base.forEach(function(p, idx){
+    if (!p._palavrasBusca){
+      p._palavrasBusca = palavrasBusca(p.title + ' ' + p.tag);
+      p._juntoBusca = p._palavrasBusca.join('');
+    }
+    var total=0, ok=true;
+    for (var i=0;i<termos.length;i++){
+      var pts = pontosTermoBusca(termos[i], p._palavrasBusca, p._juntoBusca);
+      if (!pts){ ok=false; break; }
+      total += pts;
+    }
+    if (ok) comPontos.push({p:p, pontos:total, idx:idx});
+  });
+  comPontos.sort(function(a,b){ return b.pontos-a.pontos || a.idx-b.idx; });
+  return comPontos.map(function(x){ return x.p; });
 }
 function sincronizarBusca(origem){
   ['q','qExplorar'].forEach(function(id){
