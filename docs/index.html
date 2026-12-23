@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Garimpo de Ofertas | Ofertas do dia e guias de compra</title>
 <meta name="description" content="Ofertas com desconto de lojas conhecidas. Escolha o produto, clique e você vai direto para a loja, onde faz a compra.">
@@ -1520,16 +1521,47 @@ function distanciaBusca(a, b, limite){
   }
   return ant[lb];
 }
+function foneticaBusca(s){
+  return s.replace(/ph/g,'f').replace(/ch/g,'x').replace(/qu/g,'k')
+    .replace(/c([ei])/g,'s$1').replace(/g([ei])/g,'j$1')
+    .replace(/h/g,'').replace(/y/g,'i').replace(/w/g,'v')
+    .replace(/ss/g,'s').replace(/z/g,'s').replace(/(.)\1+/g,'$1');
+}
+function prefixoComumBusca(a,b){
+  var n=Math.min(a.length,b.length), i=0;
+  while(i<n && a[i]===b[i]) i++;
+  return i;
+}
+function raizBusca(s){
+  /* cadeirinha/caderinha -> cadeir/cader; cadeiras -> cadeir; geladeirinha -> geladeir */
+  var r=s.replace(/(zinha|zinho|inha|inho|ita|ito)$/,'');
+  r=r.replace(/(oes|aes)$/,'ao').replace(/s$/,'');
+  if(r.length>=5) r=r.replace(/[aoe]$/,'');
+  return r;
+}
+var RELACIONADOS_BUSCA = {
+  cadeira:['poltrona','banco','assento','sofa'], poltrona:['cadeira','sofa'],
+  sofa:['poltrona','cadeira'], cama:['colchao','sofa','poltrona'],
+  bicicleta:['bike'], bike:['bicicleta'], moto:['capacete'],
+  geladeira:['refrigerador','freezer'], fogao:['cooktop','forno'],
+  mesa:['cadeira','escrivaninha'], escrivaninha:['mesa','cadeira'],
+  chapeu:['bone'], bone:['chapeu']
+};
 function pontosTermoBusca(termo, palavras, junto){
   var melhor=0, i, w;
+  var raiz=raizBusca(termo), fon=foneticaBusca(termo);
   for (i=0;i<palavras.length;i++){
     w=palavras[i];
     if (w===termo) return i===0?120:(i<=2?110:100); /* exato, marca no começo primeiro */
     if (termo.length>=3 && w.indexOf(termo)===0) melhor=Math.max(melhor,80); /* começo: ventila */
     else if (termo.length>=3 && w.indexOf(termo)!==-1) melhor=Math.max(melhor,60); /* parcial */
     else if (termo.length>4 && w===termo.replace(/s$/,'')) melhor=Math.max(melhor,90); /* plural */
+    else if (raiz.length>=4 && /(zinha|zinho|inha|inho|ita|ito)$/.test(termo) && raizBusca(w).indexOf(raiz)===0)
+      melhor=Math.max(melhor,85); /* diminutivo/plural: cadeirinha acha cadeira */
+    else if (fon.length>=4 && foneticaBusca(w)===fon)
+      melhor=Math.max(melhor,66); /* fonética: como a pessoa fala */
   }
-  if (melhor) return melhor;
+  if (melhor>=60) return melhor;
   if (junto.indexOf(termo)!==-1) return 60; /* wifi encontra Wi-Fi */
   var sins=SINONIMOS_BUSCA[termo]||[];
   for (i=0;i<sins.length;i++){
@@ -1538,14 +1570,23 @@ function pontosTermoBusca(termo, palavras, junto){
     for (var k=0;k<palavras.length;k++)
       if (palavras[k].indexOf(sins[i])===0) return 45;
   }
-  if (sins.length) return 0; /* apelido conhecido: ifone é iPhone, não fone qualquer */
-  if (termo.length>=4){ /* erro de digitação: geladera, bluetooh, frier */
+  if (sins.length) return melhor; /* apelido conhecido: ifone é iPhone, não fone qualquer */
+  if (termo.length>=4){ /* erro de digitação: cadera, geladera, bluetooh, frier */
     var limite = termo.length>=7 ? 2 : 1;
     for (i=0;i<palavras.length;i++){
       w=palavras[i];
       if (w.length<4) continue;
+      /* primeira letra (ou som dela) tem que bater: cadeira não vira madeira */
+      if (w[0]!==termo[0] && foneticaBusca(w)[0]!==fon[0]) continue;
       var d=distanciaBusca(termo,w,limite);
-      if (d<=limite) melhor=Math.max(melhor,40-(d-1)*8);
+      if (d<=limite)
+        /* prefixo comum pesa: cadera está mais perto de cadeira (cade) que de camera (ca) */
+        melhor=Math.max(melhor,38-(d-1)*10+Math.min(prefixoComumBusca(termo,w),6)*4);
+      else if (raiz.length>=4){
+        var rw=raizBusca(w);
+        if (rw.length>=4 && distanciaBusca(raiz,rw,1)<=1)
+          melhor=Math.max(melhor,40+Math.min(prefixoComumBusca(raiz,rw),6)*2); /* caderinha */
+      }
     }
   }
   return melhor;
@@ -1571,7 +1612,29 @@ function filtrados(){
     if (ok) comPontos.push({p:p, pontos:total, idx:idx});
   });
   comPontos.sort(function(a,b){ return b.pontos-a.pontos || a.idx-b.idx; });
-  return comPontos.map(function(x){ return x.p; });
+  if (comPontos.length){
+    estado.sugestaoBusca='';
+    /* Ruído de erro de digitação não entra quando já há resultado forte:
+       buscar cadeira não mostra câmera/chaleira; cadera mostra cadeira, não câmera. */
+    var melhorMedia=comPontos[0].pontos/termos.length;
+    if (melhorMedia>=48)
+      comPontos=comPontos.filter(function(x){ return x.pontos/termos.length>=48; });
+    else
+      comPontos=comPontos.filter(function(x){ return x.pontos/termos.length>=melhorMedia-7; });
+    return comPontos.map(function(x){ return x.p; });
+  }
+  /* Zero seco só sem nada próximo: termo de categoria conhecida sem produto
+     mostra o mais parecido (cadeira -> poltrona/banco/assento/sofá). */
+  for (var t=0;t<termos.length;t++){
+    var rel=RELACIONADOS_BUSCA[termos[t]]||RELACIONADOS_BUSCA[raizBusca(termos[t])+'a'];
+    if (!rel) continue;
+    var parecidos=base.filter(function(p){
+      return rel.some(function(r){ return p._palavrasBusca.indexOf(r)!==-1; });
+    });
+    if (parecidos.length){ estado.sugestaoBusca=termos[t]; return parecidos; }
+  }
+  estado.sugestaoBusca='';
+  return [];
 }
 function sincronizarBusca(origem){
   ['q','qExplorar'].forEach(function(id){
@@ -1598,7 +1661,7 @@ function renderGrid(){
   var guiasCat={'Casa':'guia-casa-espacos-pequenos','Tech':'guia-tech-fone-carregador-camera','Beleza':'guia-beleza-skincare-cabelo','Cozinha':'guia-cozinha-air-fryer-panelas-potes','Moda':'guia-moda-tecido-caimento-online','Esporte':'guia-esporte-tenis-acessorios-treino','Saúde':'guia-saude-suplementos-equipamentos','Pet':'guia-pet-racao-antipulgas-higiene'};
   if(guia){ if(guiasCat[estado.categoria]){ guia.hidden=false; guia.innerHTML='Não sabe qual escolher? <a href="/voce-sabia/'+guiasCat[estado.categoria]+'/" style="font-weight:800;color:#5b21b6" onclick="track(\'guia_categoria_click\',{categoria:\''+estado.categoria+'\'})">Veja nosso guia de '+estado.categoria+'</a>'; } else { guia.hidden=true; guia.innerHTML=''; } }
   var resumo=document.getElementById('gridResumo');
-  if(resumo) resumo.textContent=lista.length+' ofertas encontradas';
+  if(resumo) resumo.textContent=estado.sugestaoBusca&&lista.length ? lista.length+' ofertas parecidas com '+estado.sugestaoBusca : lista.length+' ofertas encontradas';
   document.getElementById('grid').innerHTML = lista.length ? lista.slice(0,gridMostrados).map(function(p){
     return cardHTML(p, null, 'explorar_ofertas');
   }).join('') : '<div class="vazio"><p>Nenhum produto encontrado' +
@@ -1907,7 +1970,7 @@ document.addEventListener('error', function(e){
 
 /* Explorar ofertas: une produtos da home com todos os produtos do antigo catálogo */
 function fmtPreco(n){ return 'R$ '+Number(n).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.'); }
-fetch('produtos.json').then(function(r){ return r.ok?r.json():null; }).then(function(dados){
+fetch('produtos.json',{cache:'no-cache'}).then(function(r){ return r.ok?r.json():null; }).then(function(dados){
   if(!dados||!dados.produtos) return;
   var mapa={cozinha:'Cozinha',eletro:'Tech',informatica:'Tech',casa:'Casa',moda:'Moda',prata:'Moda',esporte:'Esporte',beleza:'Beleza',suplementos:'Saúde',saude:'Saúde',pet:'Pet'};
   var vistos={}; PRODUCTS.forEach(function(p){ vistos[p.href]=1; });
