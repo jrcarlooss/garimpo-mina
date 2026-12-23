@@ -281,6 +281,20 @@
       },
       "aviso": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
       "atualizado_em": "2026-12-23"
+    },
+    {
+      "titulo": "Comprou TV OLED online? A caixa que você joga fora pode custar a troca",
+      "formato": "troca-e-devolucao",
+      "categoria": "Tech",
+      "slug": "tv-oled-entrega-troca-conferir",
+      "imagem": {
+        "tipo": "fotografia-editorial-webp",
+        "alt": "Sala de estar brasileira à noite com TV OLED grande sem marca sobre rack de madeira exibindo cena de cinema com preto profundo, sofá com almofadas, tigela de pipoca e controle remoto na mesinha",
+        "fallback": "/preview.png",
+        "aspect_ratio": "16/10"
+      },
+      "aviso": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
+      "atualizado_em": "2026-12-23"
     }
   ]
 }
