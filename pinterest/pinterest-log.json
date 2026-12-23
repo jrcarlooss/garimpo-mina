@@ -106,5 +106,17 @@
   "media_url": "https://minadogarimpo.com.br/pinterest/pins/pin-2026-12-22-cafeteira-mondial-dolce-crema.png",
   "modelo": 3,
   "destino": "oferta"
+ },
+ {
+  "id": "jogo-mina-do-garimpo",
+  "data": "2026-12-23",
+  "pin_id": null,
+  "status": "rascunho",
+  "board": "Jogo de Ofertas Mina do Garimpo",
+  "titulo": "Mina do Garimpo: jogo de ofertas escondidas",
+  "link": "https://minadogarimpo.com.br/?utm_source=pinterest&utm_medium=pin&utm_campaign=2026-12-23&utm_content=jogo-de-ofertas-modelo1",
+  "media_url": "https://minadogarimpo.com.br/pinterest/pins/pin-2026-12-23-jogo-mina-do-garimpo.png",
+  "modelo": 1,
+  "destino": "jogo"
  }
 ]
