@@ -297,20 +297,6 @@
    "atualizado_em": "2026-12-23"
   },
   {
-   "titulo": "Frango da ceia dourado por fora e cru por dentro? A grelha e o termômetro resolvem",
-   "formato": "manutencao-que-economiza",
-   "categoria": "Cozinha",
-   "slug": "frango-ceia-assadeira-termometro-ponto",
-   "imagem": {
-    "tipo": "fotografia-editorial-webp",
-    "alt": "Mesa de ceia de Natal brasileira à noite com frango assado dourado inteiro em assadeira retangular com grelha, termômetro culinário de sonda espetado no peito, tigelas de farofa e arroz e luzes de Natal desfocadas ao fundo",
-    "fallback": "/preview.png",
-    "aspect_ratio": "16/10"
-   },
-   "aviso": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
-   "atualizado_em": "2026-12-23"
-  },
-  {
    "titulo": "Alerta de calor extremo: o climatizador perde força quando filtro e reservatório ficam esquecidos",
    "formato": "manutencao-que-economiza",
    "categoria": "Casa",
@@ -318,6 +304,20 @@
    "imagem": {
     "tipo": "fotografia-editorial-webp",
     "alt": "Sala de estar brasileira ensolarada em dia de calor extremo, com climatizador de ar de coluna branco sem marca ligado ao lado do sofá, cortina leve entreaberta com luz forte de verão e copo de água gelada com gelo na mesinha",
+    "fallback": "/preview.png",
+    "aspect_ratio": "16/10"
+   },
+   "aviso": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
+   "atualizado_em": "2026-12-24"
+  },
+  {
+   "titulo": "PS5 Pro de 2TB virou trend, mas a prateleira de hoje só tem Slim e Digital: qual vale levar?",
+   "formato": "comparacao-direta",
+   "categoria": "Tech",
+   "slug": "ps5-pro-2tb-trend-esperar-ou-ps5-slim",
+   "imagem": {
+    "tipo": "fotografia-editorial-webp",
+    "alt": "Sala de estar brasileira à noite em véspera de Natal, com console de videogame branco sem marca ao lado da TV exibindo jogo de corrida, controle branco no sofá, pipoca na mesinha e árvore de Natal ao fundo",
     "fallback": "/preview.png",
     "aspect_ratio": "16/10"
    },
