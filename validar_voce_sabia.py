@@ -234,6 +234,26 @@ def main():
         erros.append("índice Você sabia difere dos artigos publicados")
     if len(slugs_indice) != len(set(slugs_indice)):
         erros.append("índice Você sabia com artigo duplicado")
+
+    # Trava do índice (2026-12-24): cards balanceados, sem card dentro de card,
+    # contagem do índice = histórico = artigos, e sitemap com todos os slugs.
+    aberturas = [m.start() for m in re.finditer(r'<article class="card"', indice)]
+    fechamentos = [m.start() for m in re.finditer(r'</article>', indice)]
+    if len(aberturas) != len(fechamentos):
+        erros.append(f"índice com cards desbalanceados: {len(aberturas)} aberturas x {len(fechamentos)} fechamentos")
+    else:
+        for i, (abre, fecha) in enumerate(zip(aberturas, fechamentos)):
+            if abre > fecha or (i + 1 < len(aberturas) and aberturas[i + 1] < fecha):
+                erros.append("índice com card aninhado dentro de outro card")
+                break
+    if len(slugs_indice) != len(historico) or set(slugs_indice) != set(hist_por_slug):
+        erros.append(f"índice ({len(slugs_indice)} cards) difere do histórico editorial ({len(historico)} artigos)")
+    sitemap_path = RAIZ.parent / "sitemap.xml"
+    if sitemap_path.exists():
+        sitemap = sitemap_path.read_text(encoding="utf-8", errors="ignore")
+        slugs_sitemap = re.findall(r"minadogarimpo\.com\.br/voce-sabia/([a-z0-9-]+)/", sitemap)
+        if sorted(slugs_sitemap) != sorted(hist_por_slug):
+            erros.append("sitemap difere do histórico editorial nos slugs de Você sabia?")
     home_path = RAIZ.parent / "index.html"
     if home_path.exists():
         home = home_path.read_text(encoding="utf-8", errors="ignore")
