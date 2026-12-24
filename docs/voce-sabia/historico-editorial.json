@@ -312,7 +312,7 @@
   },
   {
    "titulo": "Alerta de calor extremo: o climatizador perde força quando filtro e reservatório ficam esquecidos",
-   "formato": "manutencao-que-economiza",
+   "formato": "teste-da-rotina",
    "categoria": "Casa",
    "slug": "climatizador-calor-extremo-filtro-reservatorio",
    "imagem": {
@@ -332,6 +332,20 @@
    "imagem": {
     "tipo": "fotografia-editorial-webp",
     "alt": "Sala de estar brasileira à noite em véspera de Natal, com console de videogame branco sem marca ao lado da TV exibindo jogo de corrida, controle branco no sofá, pipoca na mesinha e árvore de Natal ao fundo",
+    "fallback": "/preview.png",
+    "aspect_ratio": "16/10"
+   },
+   "aviso": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
+   "atualizado_em": "2026-12-24"
+  },
+  {
+   "titulo": "Ar-condicionado de 9.000, 12.000 ou 18.000 BTUs: a metragem do quarto decide antes do preço",
+   "formato": "tamanho-e-medida",
+   "categoria": "Casa",
+   "slug": "ar-condicionado-btus-metragem-quarto",
+   "imagem": {
+    "tipo": "fotografia-editorial-webp",
+    "alt": "Quarto brasileiro simples em tarde de calor de dezembro, com ar-condicionado split branco sem marca instalado alto na parede, cortina leve balançando, cama com lençol claro e ventilador de chão desligado no canto",
     "fallback": "/preview.png",
     "aspect_ratio": "16/10"
    },
