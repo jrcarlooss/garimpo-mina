@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado_em": "2026-12-23",
+ "atualizado_em": "2026-12-24",
  "artigos": [
   {
    "titulo": "Por que seu banheiro volta a bagunçar dez minutos depois da limpeza?",
@@ -297,18 +297,18 @@
    "atualizado_em": "2026-12-23"
   },
   {
-   "titulo": "Frango da ceia dourado por fora e cru por dentro? A grelha e o termômetro resolvem",
+   "titulo": "Alerta de calor extremo: o climatizador perde força quando filtro e reservatório ficam esquecidos",
    "formato": "manutencao-que-economiza",
-   "categoria": "Cozinha",
-   "slug": "frango-ceia-assadeira-termometro-ponto",
+   "categoria": "Casa",
+   "slug": "climatizador-calor-extremo-filtro-reservatorio",
    "imagem": {
     "tipo": "fotografia-editorial-webp",
-    "alt": "Mesa de ceia de Natal brasileira à noite com frango assado dourado inteiro em assadeira retangular com grelha, termômetro culinário de sonda espetado no peito, tigelas de farofa e arroz e luzes de Natal desfocadas ao fundo",
+    "alt": "Sala de estar brasileira ensolarada em dia de calor extremo, com climatizador de ar de coluna branco sem marca ligado ao lado do sofá, cortina leve entreaberta com luz forte de verão e copo de água gelada com gelo na mesinha",
     "fallback": "/preview.png",
     "aspect_ratio": "16/10"
    },
    "aviso": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
-   "atualizado_em": "2026-12-23"
+   "atualizado_em": "2026-12-24"
   }
  ]
 }
