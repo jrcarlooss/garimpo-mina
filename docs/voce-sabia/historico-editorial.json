@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado_em": "2026-12-24",
+ "atualizado_em": "2026-12-25",
  "artigos": [
   {
    "titulo": "Por que seu banheiro volta a bagunçar dez minutos depois da limpeza?",
@@ -379,6 +379,20 @@
    },
    "aviso": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
    "atualizado_em": "2026-12-24"
+  },
+  {
+   "titulo": "iPhone 16 no Natal: o mito de que 128GB sempre basta, e quando os 256GB pagam a diferença",
+   "formato": "mito-vs-realidade",
+   "categoria": "Tech",
+   "slug": "iphone-16-128gb-ou-256gb-mito-armazenamento",
+   "imagem": {
+    "tipo": "fotografia-editorial-webp",
+    "alt": "Mesa de sala brasileira na manhã de Natal com smartphone preto genérico sem logotipo ao lado de capinha transparente nova, caixa de presente aberta desfocada ao fundo e xícara de café em luz natural",
+    "fallback": "/preview.png",
+    "aspect_ratio": "16/10"
+   },
+   "aviso": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
+   "atualizado_em": "2026-12-25"
   }
  ]
 }
