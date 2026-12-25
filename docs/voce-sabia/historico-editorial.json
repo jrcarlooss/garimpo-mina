@@ -393,6 +393,20 @@
    },
    "aviso": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
    "atualizado_em": "2026-12-25"
+  },
+  {
+   "titulo": "O alvejante recolhido não tinha registro: como escolher o próximo em 3 perguntas",
+   "formato": "decisao-em-3-perguntas",
+   "categoria": "Casa",
+   "slug": "alvejante-recolhido-anvisa-3-perguntas-registro-cloro",
+   "imagem": {
+    "tipo": "fotografia-editorial-webp",
+    "alt": "Área de serviço brasileira luminosa com bacia de roupas brancas e coloridas de molho, pote genérico sem marca de alvejante em pó e colher medidora com pó branco ao lado, máquina de lavar desfocada ao fundo",
+    "fallback": "/preview.png",
+    "aspect_ratio": "16/10"
+   },
+   "aviso": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
+   "atualizado_em": "2026-12-25"
   }
  ]
 }
