@@ -407,6 +407,20 @@
    },
    "aviso": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
    "atualizado_em": "2026-12-25"
+  },
+  {
+   "titulo": "Harry Potter no topo das buscas: a lata de cappuccino acaba, a caneca e a camiseta ficam",
+   "formato": "custo-por-uso",
+   "categoria": "Cozinha",
+   "slug": "harry-potter-trend-cappuccino-caneca-camiseta-custo-por-uso",
+   "imagem": {
+    "tipo": "fotografia-editorial-webp",
+    "alt": "Cozinha brasileira acolhedora com caneca grande de cerâmica grafite com cappuccino fumegante sobre mesa de madeira, lata genérica sem marca ao lado e camiseta dobrada desfocada ao fundo, luz quente de fim de tarde",
+    "fallback": "/preview.png",
+    "aspect_ratio": "16/10"
+   },
+   "aviso": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
+   "atualizado_em": "2026-12-25"
   }
  ]
 }
