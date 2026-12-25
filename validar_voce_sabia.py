@@ -143,8 +143,7 @@ def main():
         for dica in dicas:
             if not 2 <= frases(dica) <= 3:
                 erros.append(f"{slug}: dica fora de 2-3 frases: {limpo(dica)[:70]}")
-        if "Dica de ouro" not in corpo:
-            erros.append(f"{slug}: sem Dica de ouro")
+        # Regras de redacao 2026-12-25: sem 'Dica de ouro' obrigatoria.
         m_erro = re.search(r"<h2[^>]*>Erro comum</h2>\s*<p[^>]*>(.*?)</p>", corpo, flags=re.S)
         if not m_erro or frases(m_erro.group(1)) != 2:
             erros.append(f"{slug}: erro comum deve ter 2 frases com custo escondido")

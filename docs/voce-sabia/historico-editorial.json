@@ -421,6 +421,20 @@
    },
    "aviso": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
    "atualizado_em": "2026-12-25"
+  },
+  {
+   "titulo": "Cadeira de praia: como escolher sem gastar duas vezes neste verão",
+   "formato": "alerta-custo-escondido",
+   "categoria": "Esporte",
+   "slug": "cadeira-de-praia-como-escolher-sem-gastar-duas-vezes",
+   "imagem": {
+    "tipo": "fotografia-editorial-webp",
+    "alt": "Duas cadeiras de praia listradas de azul e branco sob um guarda-sol aberto na areia, com bolsa térmica azul na sombra e o mar ao fundo",
+    "fallback": "/preview.png",
+    "aspect_ratio": "16/10"
+   },
+   "aviso": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
+   "atualizado_em": "2026-12-25"
   }
  ]
 }
