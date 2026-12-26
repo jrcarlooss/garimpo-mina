@@ -488,6 +488,22 @@
    "tema": "caixa térmica 12 ou 34 litros",
    "formato_pauta": "compra",
    "nota": "8/8"
+  },
+  {
+   "titulo": "Réveillon na praia: caixa de som pode dar multa e guarda-sol não basta?",
+   "formato": "pergunta-incomoda",
+   "categoria": "Esporte",
+   "slug": "reveillon-na-praia-caixa-de-som-multa-guarda-sol",
+   "imagem": {
+    "tipo": "fotografia-editorial-webp",
+    "alt": "Guarda-sol azul aberto na areia de praia brasileira no fim de tarde, com toalha branca, garrafa térmica rosa e caixa de som portátil preta ao lado",
+    "fallback": "/preview.png",
+    "aspect_ratio": "16/10"
+   },
+   "atualizado_em": "2026-12-26",
+   "tema": "réveillon na praia caixa de som multa guarda-sol",
+   "formato_pauta": "tendencia",
+   "nota": "8/8"
   }
  ]
 }
