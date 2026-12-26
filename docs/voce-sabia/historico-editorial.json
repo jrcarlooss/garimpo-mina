@@ -472,6 +472,22 @@
    "tema": "piscina inflável ou estrutural",
    "formato_pauta": "compra",
    "nota": "8/8"
+  },
+  {
+   "titulo": "Caixa térmica de 12 ou 34 litros: quantas latas cabem de verdade com gelo?",
+   "formato": "rotulo-e-selo",
+   "categoria": "Esporte",
+   "slug": "caixa-termica-12-ou-34-litros-latas-gelo-praia-cachoeira",
+   "imagem": {
+    "tipo": "fotografia-editorial-webp",
+    "alt": "Caixa térmica azul aberta com gelo e latinhas geladas na sombra de árvore à margem de uma cachoeira em dia quente de verão",
+    "fallback": "/preview.png",
+    "aspect_ratio": "16/10"
+   },
+   "atualizado_em": "2026-12-26",
+   "tema": "caixa térmica 12 ou 34 litros",
+   "formato_pauta": "compra",
+   "nota": "8/8"
   }
  ]
 }
