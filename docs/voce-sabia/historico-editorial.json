@@ -443,6 +443,19 @@
     "aspect_ratio": "16/10"
    },
    "atualizado_em": "2026-12-26"
+  },
+  {
+   "titulo": "Apple TV: precisa do aparelho para assistir ou um stick de streaming resolve?",
+   "formato": "checklist-pre-compra",
+   "categoria": "Tech",
+   "slug": "apple-tv-precisa-do-aparelho-ou-stick-resolve",
+   "imagem": {
+    "tipo": "fotografia-editorial-webp",
+    "alt": "TV ligada numa sala de estar à noite com um pequeno aparelho de streaming plugado na lateral e o controle remoto sobre o sofá",
+    "fallback": "/preview.png",
+    "aspect_ratio": "16/10"
+   },
+   "atualizado_em": "2026-12-26"
   }
  ]
 }
