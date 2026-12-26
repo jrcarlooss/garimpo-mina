@@ -456,6 +456,22 @@
     "aspect_ratio": "16/10"
    },
    "atualizado_em": "2026-12-26"
+  },
+  {
+   "titulo": "Piscina inflável ou estrutural: qual vale para o seu quintal neste verão?",
+   "formato": "armadilha-do-anuncio",
+   "categoria": "Casa",
+   "slug": "piscina-inflavel-ou-estrutural-qual-vale-quintal",
+   "imagem": {
+    "tipo": "fotografia-editorial-webp",
+    "alt": "Piscina inflável redonda azul cheia de água limpa em quintal brasileiro plano, com mangueira enrolada ao lado e cadeira de plástico ao fundo",
+    "fallback": "/preview.png",
+    "aspect_ratio": "16/10"
+   },
+   "atualizado_em": "2026-12-26",
+   "tema": "piscina inflável ou estrutural",
+   "formato_pauta": "compra",
+   "nota": "8/8"
   }
  ]
 }

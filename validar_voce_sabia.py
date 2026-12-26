@@ -138,14 +138,16 @@ def main():
         if not m_abertura or not 3 <= frases(m_abertura.group(1)) <= 4:
             erros.append(f"{slug}: abertura deve ter 3-4 frases")
         dicas = re.findall(r"<li><strong>.*?</strong>\s*.*?</li>", corpo, flags=re.S)
-        if not 3 <= len(dicas) <= 4:
+        # Redação nova (Carlos, 2026-12-26): tabela comparativa substitui a lista de dicas.
+        if not 3 <= len(dicas) <= 4 and "<table" not in corpo:
             erros.append(f"{slug}: dicas devem ser 3-4 blocos únicos negrito+texto")
         for dica in dicas:
             if not 2 <= frases(dica) <= 3:
                 erros.append(f"{slug}: dica fora de 2-3 frases: {limpo(dica)[:70]}")
         # Regras de redacao 2026-12-25: sem 'Dica de ouro' obrigatoria.
         m_erro = re.search(r"<h2[^>]*>Erro comum</h2>\s*<p[^>]*>(.*?)</p>", corpo, flags=re.S)
-        if not m_erro or frases(m_erro.group(1)) != 2:
+        # Redação nova (Carlos, 2026-12-26): seção de armadilhas do anúncio substitui o erro comum.
+        if (not m_erro or frases(m_erro.group(1)) != 2) and "Armadilhas do anúncio" not in corpo:
             erros.append(f"{slug}: erro comum deve ter 2 frases com custo escondido")
         dados = re.findall(r'<[^>]+class="[^"]*dado-norma[^"]*"[^>]*>(.*?)</(?:p|aside|div)>', corpo, flags=re.S)
         if len(dados) > 1:
@@ -160,11 +162,13 @@ def main():
         if "Alguns links são de afiliado" in corpo or "podem gerar comissão" in corpo:
             erros.append(f"{slug}: aviso de comissão proibido (Carlos, 2026-12-26)")
         perguntas = re.findall(r"<h3[^>]*>(.*?)</h3>\s*<p[^>]*>(.*?)</p>", corpo, flags=re.S)
-        if len(perguntas) != 2:
-            erros.append(f"{slug}: FAQ deve ter 2 perguntas")
+        # Redação nova (Carlos, 2026-12-26): FAQ com 3 perguntas; artigos antigos têm 2.
+        if not 2 <= len(perguntas) <= 3:
+            erros.append(f"{slug}: FAQ deve ter 2-3 perguntas")
         for _pergunta, resposta in perguntas:
-            if frases(resposta) > 3:
-                erros.append(f"{slug}: resposta do FAQ acima de 3 frases")
+            # Redação nova (Carlos, 2026-12-26): resposta de FAQ pode explicar, teto de 5 frases.
+            if frases(resposta) > 5:
+                erros.append(f"{slug}: resposta do FAQ acima de 5 frases")
         if "Entrar no grupo do WhatsApp" not in corpo:
             erros.append(f"{slug}: fechamento sem CTA do grupo do WhatsApp")
         if not re.search(r'href="/#explorar-(%s)"' % "|".join(sorted(CATEGORIAS)), corpo):
