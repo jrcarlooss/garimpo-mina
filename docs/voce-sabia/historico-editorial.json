@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado_em": "2026-12-25",
+ "atualizado_em": "2026-12-26",
  "artigos": [
   {
    "titulo": "Por que seu banheiro volta a bagunçar dez minutos depois da limpeza?",
@@ -449,6 +449,20 @@
    },
    "aviso": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
    "atualizado_em": "2026-12-25"
+  },
+  {
+   "titulo": "Sorveteira em casa vale a pena? A conta antes de gastar mais de mil reais",
+   "formato": "economia-sem-risco",
+   "categoria": "Cozinha",
+   "slug": "sorveteira-em-casa-vale-a-pena-conta-antes-de-comprar",
+   "imagem": {
+    "tipo": "fotografia-editorial-webp",
+    "alt": "Sorveteira elétrica doméstica preta na bancada da cozinha ao lado de uma tigela de sorvete caseiro e forminhas de picolé de silicone",
+    "fallback": "/preview.png",
+    "aspect_ratio": "16/10"
+   },
+   "aviso": "Alguns links são de afiliado e podem gerar comissão para o Garimpo, sem custo adicional para você. Preços podem mudar; confira na loja.",
+   "atualizado_em": "2026-12-26"
   }
  ]
 }
