@@ -7,7 +7,7 @@ pergunta incômoda, alerta de custo escondido, comparação direta, erro de
 compra e regra prática; capa fotográfica editorial; abertura de 3-4 frases;
 3-4 dicas em bloco único com 2-3 frases; erro comum em 2 frases com custo
 escondido; no máximo 1 dado/norma verificável ligado à compra; produtos
-coerentes com frase útil; aviso afiliado/preço único; FAQ com 2 perguntas;
+coerentes com frase útil; sem aviso de comissão (Carlos, 2026-12-26); FAQ com 2 perguntas;
 CTA WhatsApp + link da categoria exata.
 
 Rodar antes de publicar: python3 validar_voce_sabia.py
@@ -85,21 +85,21 @@ def main():
         arq = formato.get("arquitetura", {})
         if not all(arq.get(k) for k in ("abertura", "dicas", "erro_comum", "produtos", "faq")):
             erros.append(f"formato {formato.get('id')}: arquitetura incompleta")
-    if contrato.get("aviso_unico_exato") != AVISO_EXATO:
-        erros.append("contrato: aviso único exato divergente")
+    if contrato.get("aviso_unico_exato"):
+        erros.append("contrato: aviso de comissão removido em 2026-12-26, não reintroduzir")
     if contrato.get("imagem", {}).get("fallback") != "/preview.png":
         erros.append("contrato: fallback de imagem deve ser /preview.png")
     hist_por_slug = {h.get("slug"): h for h in historico}
     if len(historico) != len(hist_por_slug):
         erros.append("histórico editorial com slug duplicado")
     for i, entrada in enumerate(historico):
-        for campo in ("titulo", "formato", "categoria", "slug", "imagem", "aviso", "atualizado_em"):
+        for campo in ("titulo", "formato", "categoria", "slug", "imagem", "atualizado_em"):
             if not entrada.get(campo):
                 erros.append(f"histórico {entrada.get('slug')}: sem metadado {campo}")
         if entrada.get("formato") not in formato_ids:
             erros.append(f"histórico {entrada.get('slug')}: formato fora do catálogo de 20")
-        if entrada.get("aviso") != AVISO_EXATO:
-            erros.append(f"histórico {entrada.get('slug')}: aviso divergente do texto exato")
+        if entrada.get("aviso"):
+            erros.append(f"histórico {entrada.get('slug')}: aviso de comissão removido em 2026-12-26")
         if entrada.get("imagem", {}).get("fallback") != "/preview.png":
             erros.append(f"histórico {entrada.get('slug')}: imagem sem fallback /preview.png")
         if entrada.get("formato") in [h.get("formato") for h in historico[max(0, i-5):i]]:
@@ -157,8 +157,8 @@ def main():
                 erros.append(f"{slug}: dado/norma não ligado a decisão prática de compra")
         if "Produto coerente com o guia" in corpo:
             erros.append(f"{slug}: frase genérica de produto proibida")
-        if corpo.count("Alguns links são de afiliado") != 1:
-            erros.append(f"{slug}: aviso afiliado/preço deve ser único abaixo dos cards")
+        if "Alguns links são de afiliado" in corpo or "podem gerar comissão" in corpo:
+            erros.append(f"{slug}: aviso de comissão proibido (Carlos, 2026-12-26)")
         perguntas = re.findall(r"<h3[^>]*>(.*?)</h3>\s*<p[^>]*>(.*?)</p>", corpo, flags=re.S)
         if len(perguntas) != 2:
             erros.append(f"{slug}: FAQ deve ter 2 perguntas")
@@ -173,8 +173,8 @@ def main():
             erros.append(f"{slug}: sem Disqus minadogarimpo")
         if f'rel="canonical" href="https://minadogarimpo.com.br/voce-sabia/{slug}/"' not in texto:
             erros.append(f"{slug}: canonical divergente do slug publicado")
-        if corpo.count(AVISO_EXATO) != 1:
-            erros.append(f"{slug}: aviso único deve ser exatamente o texto do contrato")
+        if AVISO_EXATO in corpo:
+            erros.append(f"{slug}: aviso de comissão proibido (Carlos, 2026-12-26)")
         entrada = hist_por_slug.get(slug)
         if not entrada:
             erros.append(f"{slug}: fora do histórico editorial")
@@ -187,8 +187,7 @@ def main():
                     erros.append(f"{slug}: metadado garimpo:{nome} ausente/divergente")
             if 'name="garimpo:imagem" content="fotografia-editorial-webp;fallback=/preview.png"' not in texto:
                 erros.append(f"{slug}: metadado de imagem/fallback ausente")
-            if 'name="garimpo:aviso" content="unico-exato"' not in texto:
-                erros.append(f"{slug}: metadado de aviso ausente")
+
         if m_capa and "onerror=" not in m_capa.group(0) or (m_capa and "/preview.png" not in m_capa.group(0)):
             erros.append(f"{slug}: capa sem fallback /preview.png")
         # Higiene de listas com mais de 3 itens.
