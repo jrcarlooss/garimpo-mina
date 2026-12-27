@@ -568,6 +568,22 @@
    "tema": "gelo reveillon maquina forma grande saco comprado",
    "formato_pauta": "compra",
    "nota": "8/8"
+  },
+  {
+   "titulo": "Cachorro com medo de fogos no Ano-Novo: o que comprar a 4 dias da virada?",
+   "formato": "regra-pratica",
+   "categoria": "Pet",
+   "slug": "cachorro-medo-de-fogos-ano-novo-o-que-comprar",
+   "imagem": {
+    "tipo": "fotografia-editorial-webp",
+    "alt": "Cachorro pequeno caramelo de coleira com plaquinha deitado em caminha dentro de sala à noite, tapete de lamber rosa ao lado, cortinas fechadas e brilho desfocado de fogos na janela",
+    "fallback": "/preview.png",
+    "aspect_ratio": "16/10"
+   },
+   "atualizado_em": "2026-12-27",
+   "tema": "cachorro medo fogos ano novo plaquinha tapete lamber colete calmante",
+   "formato_pauta": "duvida",
+   "nota": "8/8"
   }
  ]
 }
