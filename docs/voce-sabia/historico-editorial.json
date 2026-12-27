@@ -504,6 +504,22 @@
    "tema": "réveillon na praia caixa de som multa guarda-sol",
    "formato_pauta": "tendencia",
    "nota": "8/8"
+  },
+  {
+   "titulo": "The Legend of Zelda vai virar filme: qual jogo comprar antes da estreia?",
+   "formato": "uso-real-vs-ficha",
+   "categoria": "Tech",
+   "slug": "the-legend-of-zelda-filme-qual-jogo-comprar-antes",
+   "imagem": {
+    "tipo": "fotografia-editorial-webp",
+    "alt": "Console portátil com paisagem verde de montanhas na tela, três caixas de jogo e tigela de pipoca sobre mesa de madeira em sala à noite",
+    "fallback": "/preview.png",
+    "aspect_ratio": "16/10"
+   },
+   "atualizado_em": "2026-12-26",
+   "tema": "the legend of zelda filme qual jogo comprar",
+   "formato_pauta": "tendencia",
+   "nota": "8/8"
   }
  ]
 }
