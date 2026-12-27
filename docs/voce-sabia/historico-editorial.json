@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado_em": "2026-12-26",
+ "atualizado_em": "2026-12-27",
  "artigos": [
   {
    "titulo": "Por que seu banheiro volta a bagunçar dez minutos depois da limpeza?",
@@ -519,6 +519,22 @@
    "atualizado_em": "2026-12-26",
    "tema": "the legend of zelda filme qual jogo comprar",
    "formato_pauta": "tendencia",
+   "nota": "8/8"
+  },
+  {
+   "titulo": "Roupa nova para o Réveillon: ainda dá tempo de comprar online sem ficar transparente?",
+   "formato": "durabilidade",
+   "categoria": "Moda",
+   "slug": "roupa-nova-reveillon-comprar-online-sem-transparencia",
+   "imagem": {
+    "tipo": "fotografia-editorial-webp",
+    "alt": "Vestido branco midi leve e camisa branca de linho pendurados em cabides de madeira numa varanda brasileira ensolarada, com plantas verdes desfocadas ao fundo",
+    "fallback": "/preview.png",
+    "aspect_ratio": "16/10"
+   },
+   "atualizado_em": "2026-12-27",
+   "tema": "roupa nova réveillon comprar online transparência",
+   "formato_pauta": "compra",
    "nota": "8/8"
   }
  ]
