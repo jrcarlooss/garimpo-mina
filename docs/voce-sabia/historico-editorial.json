@@ -552,6 +552,22 @@
    "tema": "xbox game pass ultimate premium qual plano vale",
    "formato_pauta": "compra",
    "nota": "8/8"
+  },
+  {
+   "titulo": "Gelo para o Réveillon: máquina, forma grande ou saco comprado?",
+   "formato": "troca-e-devolucao",
+   "categoria": "Cozinha",
+   "slug": "gelo-reveillon-maquina-forma-grande-ou-saco-comprado",
+   "imagem": {
+    "tipo": "fotografia-editorial-webp",
+    "alt": "Balde de inox com cubos grandes de gelo e pinça sobre mesa de festa de fim de ano, copos de bebida gelada ao lado e luz natural de verão",
+    "fallback": "/preview.png",
+    "aspect_ratio": "16/10"
+   },
+   "atualizado_em": "2026-12-27",
+   "tema": "gelo reveillon maquina forma grande saco comprado",
+   "formato_pauta": "compra",
+   "nota": "8/8"
   }
  ]
 }
