@@ -584,6 +584,22 @@
    "tema": "cachorro medo fogos ano novo plaquinha tapete lamber colete calmante",
    "formato_pauta": "duvida",
    "nota": "8/8"
+  },
+  {
+   "titulo": "PlayStation Plus Extra de 12 meses: vale pagar R$ 592,90 ou o Essential resolve?",
+   "formato": "pergunta-incomoda",
+   "categoria": "Tech",
+   "slug": "playstation-plus-extra-12-meses-ou-essential",
+   "imagem": {
+    "tipo": "fotografia-editorial-webp",
+    "alt": "Mãos segurando controle de videogame sem fio azul claro em sala à noite, TV desfocada ao fundo com grade colorida de capas de jogos e console branco ao lado",
+    "fallback": "/preview.png",
+    "aspect_ratio": "16/10"
+   },
+   "atualizado_em": "2026-12-27",
+   "tema": "playstation plus extra essential deluxe 12 meses cartao presente dualsense",
+   "formato_pauta": "compra",
+   "nota": "8/8"
   }
  ]
 }
