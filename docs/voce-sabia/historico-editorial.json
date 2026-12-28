@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado_em": "2026-12-27",
+ "atualizado_em": "2026-12-28",
  "artigos": [
   {
    "titulo": "Por que seu banheiro volta a bagunçar dez minutos depois da limpeza?",
@@ -598,6 +598,22 @@
    },
    "atualizado_em": "2026-12-27",
    "tema": "playstation plus extra essential deluxe 12 meses cartao presente dualsense",
+   "formato_pauta": "compra",
+   "nota": "8/8"
+  },
+  {
+   "titulo": "Triciclo infantil drift ou pedal: a idade da ficha decide mais que o preço?",
+   "formato": "tamanho-e-medida",
+   "categoria": "Esporte",
+   "slug": "triciclo-infantil-drift-ou-pedal-idade-da-ficha",
+   "imagem": {
+    "tipo": "fotografia-editorial-webp",
+    "alt": "Criança de capacete vermelho andando em triciclo drift elétrico baixo de três rodas em quadra de concreto lisa, adulto supervisionando ao fundo",
+    "fallback": "/preview.png",
+    "aspect_ratio": "16/10"
+   },
+   "atualizado_em": "2026-12-28",
+   "tema": "triciclo infantil drift eletrico pedal idade peso capacete inmetro",
    "formato_pauta": "compra",
    "nota": "8/8"
   }
