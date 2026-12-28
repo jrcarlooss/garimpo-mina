@@ -616,6 +616,22 @@
    "tema": "triciclo infantil drift eletrico pedal idade peso capacete inmetro",
    "formato_pauta": "compra",
    "nota": "8/8"
+  },
+  {
+   "titulo": "Onda de calor até terça: umidificador ajuda ou só deixa o quarto úmido?",
+   "formato": "manutencao-que-economiza",
+   "categoria": "Casa",
+   "slug": "onda-de-calor-umidificador-ajuda-ou-piora-umidade",
+   "imagem": {
+    "tipo": "fotografia-editorial-webp",
+    "alt": "Umidificador de ar branco soltando névoa fina sobre criado-mudo em quarto com sol forte entrando pela janela, termo-higrômetro e copo de água ao lado",
+    "fallback": "/preview.png",
+    "aspect_ratio": "16/10"
+   },
+   "atualizado_em": "2026-12-28",
+   "tema": "onda de calor umidificador umidade termo-higrometro limpeza inmet",
+   "formato_pauta": "tendencia",
+   "nota": "8/8"
   }
  ]
 }
