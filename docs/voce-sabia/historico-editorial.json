@@ -632,6 +632,22 @@
    "tema": "onda de calor umidificador umidade termo-higrometro limpeza inmet",
    "formato_pauta": "tendencia",
    "nota": "8/8"
+  },
+  {
+   "titulo": "Sofá-cama retrátil com molas ensacadas: a medida aberta decide se ele cabe na sua sala",
+   "formato": "teste-da-rotina",
+   "categoria": "Casa",
+   "slug": "sofa-cama-retratil-molas-ensacadas-medida-aberta",
+   "imagem": {
+    "tipo": "fotografia-editorial-webp",
+    "alt": "Sofá-cama retrátil de linho bege com o assento estendido em sala brasileira ensolarada, fita métrica amarela no chão medindo a profundidade aberta e rack de TV ao fundo",
+    "fallback": "/preview.png",
+    "aspect_ratio": "16/10"
+   },
+   "atualizado_em": "2026-12-28",
+   "tema": "sofa cama retratil molas ensacadas linho medida aberta porta elevador",
+   "formato_pauta": "compra",
+   "nota": "8/8"
   }
  ]
 }
