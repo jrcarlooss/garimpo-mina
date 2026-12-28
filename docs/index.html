@@ -643,8 +643,11 @@ document.querySelectorAll('.mSc').forEach(function(a){
  im.addEventListener('error',troca);
  troca();
 });
-var mCardImg=document.querySelector('.mCd .mPh img');
-if(mCardImg)mCardImg.addEventListener('error',function(){var capa=document.querySelector('.mSc img');if(capa&&mCardImg.src!==capa.src)mCardImg.src=capa.src;});
+/* Queridinho travado: foto/nome/preco/link sempre do mesmo produto.
+   Nunca substituir a foto por capa de story/destaque em caso de erro. */
+var mCardImg=document.querySelector('#mQueridinho .mPh img');
+if(mCardImg){var mCardSrc=mCardImg.getAttribute('src');mCardImg.dataset.locked='1';
+ mCardImg.addEventListener('error',function(){if(mCardImg.src!==mCardSrc)mCardImg.src=mCardSrc;});}
 /* Chips: categoria filtra no Explorar; Hoje volta ao topo/destaques */
 var chipCat={'Casa':'Casa','Beleza':'Beleza','Eletrônicos':'Tech','Moda':'Moda','Esporte':'Esporte','Pet':'Pet'};
 document.querySelectorAll('.mCh a').forEach(function(a){
@@ -723,15 +726,12 @@ document.querySelectorAll('.mCh a').forEach(function(a){
  if(window.innerWidth>760)return;
  var TREND={"name": "Sofá Cama Tokyo 2m Linho Molas Ensacadas com Almofadas - Bege - Lojas Curitibanas", "store": "Magalu", "price": 1961.91, "price_label": "R$ 1.961,91 no Pix", "discount": 35, "img": "https://a-static.mlcdn.com.br/800x560/sofa-cama-tokyo-2m-linho-molas-ensacadas-com-almofadas-bege-lojas-curitibanas/lojascuritibanas/244-1/83468f593dc9f45d37a05cd96150b91e.jpeg", "url": "https://www.magazinevoce.com.br/magazinein_3195970/sofa-cama-tokyo-2m-linho-molas-ensacadas-com-almofadas-bege-lojas-curitibanas/p/aefddchdke/mo/esto/?seller_id=lojascuritibanas", "verified_at": "2026-12-28"};
  var card=document.getElementById('mQueridinho');if(!card)return;
- var p=TREND,img=card.querySelector('.mPh img'),pre=new Image();
- pre.onload=function(){
-  img.src=p.img;img.alt=p.name;
-  document.getElementById('mQNome').textContent=p.name;
-  document.getElementById('mQLoja').textContent=p.store;
-  document.getElementById('mQPreco').textContent=p.price_label;
-  var btn=card.querySelector('.mBt');btn.href=p.url;btn.rel='sponsored noopener';btn.target='_blank';
- };
- pre.src=p.img;
+ var p=TREND,img=card.querySelector('.mPh img');
+ img.dataset.locked='1';img.src=p.img;img.alt=p.name;
+ document.getElementById('mQNome').textContent=p.name;
+ document.getElementById('mQLoja').textContent=p.store;
+ document.getElementById('mQPreco').textContent=p.price_label;
+ var btn=card.querySelector('.mBt');btn.href=p.url;btn.rel='sponsored noopener';btn.target='_blank';
 })();
 
 </script>
