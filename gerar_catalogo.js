@@ -40,6 +40,7 @@ const gerados = items
                ...(p.cozinha_item != null ? { cozinha_item: p.cozinha_item } : {}),
                ...(p.saude_item != null ? { saude_item: p.saude_item } : {}),
                ...(p.shein_item != null ? { shein_item: p.shein_item } : {}),
+               ...(p.netshoes_item != null ? { netshoes_item: p.netshoes_item } : {}),
                ...(p.verified_at ? { verified_at: p.verified_at } : {}) }));
 
 /* --- mescla com o produtos.json já commitado (nunca sobrescrever às cegas) --- */
@@ -63,7 +64,7 @@ for (const p of gerados) {
 }
 let preservados = 0;
 for (const p of existentes) {
-  const marcado = p.pet_item != null || p.cozinha_item != null || p.saude_item != null || p.shein_item != null;
+  const marcado = p.pet_item != null || p.cozinha_item != null || p.saude_item != null || p.shein_item != null || p.netshoes_item != null;
   if (!CATS_PRESERVAR.has(p.cat) && catsFonte.has(p.cat) && !marcado) continue;
   if (p.lendario === true || !(Number(p.price) > 0)) continue;
   const id = String(p.id || ""), url = chaveUrl(p.url);
@@ -86,6 +87,10 @@ const sheinAntes = existentes.filter(p => p.shein_item != null).length;
 const sheinDepois = produtos.filter(p => p.shein_item != null).length;
 if (sheinDepois < sheinAntes)
   problemas.push("shein: " + sheinDepois + " < existente " + sheinAntes);
+const netshoesAntes = existentes.filter(p => p.netshoes_item != null).length;
+const netshoesDepois = produtos.filter(p => p.netshoes_item != null).length;
+if (netshoesDepois < netshoesAntes)
+  problemas.push("netshoes: " + netshoesDepois + " < existente " + netshoesAntes);
 if (existentes.length && produtos.length < existentes.length)
   problemas.push("total: " + produtos.length + " < existente " + existentes.length);
 if (problemas.length) {
