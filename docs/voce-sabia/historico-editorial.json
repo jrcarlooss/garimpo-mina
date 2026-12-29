@@ -712,6 +712,22 @@
    "tema": "serie harry potter hbo max assinar agora ou esperar janeiro fevereiro mensalidade custo por episodio",
    "formato_pauta": "compra",
    "nota": "8/8"
+  },
+  {
+   "titulo": "Novo 007 com Robert Pattinson: comprar o jogo e o livro agora ou esperar o filme?",
+   "formato": "alerta-custo-escondido",
+   "categoria": "Tech",
+   "slug": "novo-007-robert-pattinson-comprar-jogo-livro-ou-esperar-filme",
+   "imagem": {
+    "tipo": "fotografia-editorial-webp",
+    "alt": "Mesa de centro em sala à noite com livro fechado de capa escura, controle de videogame sem fio e TV desfocada ao fundo mostrando silhueta genérica de homem de terno de costas",
+    "fallback": "/preview.png",
+    "aspect_ratio": "16/10"
+   },
+   "atualizado_em": "2026-12-29",
+   "tema": "novo 007 james bond robert pattinson filme sem data jogo 007 first light livro cassino royale colecao daniel craig",
+   "formato_pauta": "tendencia",
+   "nota": "8/8"
   }
  ]
 }
