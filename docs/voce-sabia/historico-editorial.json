@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado_em": "2026-12-28",
+ "atualizado_em": "2026-12-29",
  "artigos": [
   {
    "titulo": "Por que seu banheiro volta a bagunçar dez minutos depois da limpeza?",
@@ -678,6 +678,22 @@
    },
    "atualizado_em": "2026-12-28",
    "tema": "salpicao reveillon maionese conservacao geladeira sobras ceia anvisa refratario potes hermeticos bolsa termica",
+   "formato_pauta": "duvida",
+   "nota": "8/8"
+  },
+  {
+   "titulo": "GTA 6 no PC: esperar a versão de computador ou jogar agora no PS5?",
+   "formato": "decisao-em-3-perguntas",
+   "categoria": "Tech",
+   "slug": "gta-6-no-pc-esperar-ou-jogar-no-ps5",
+   "imagem": {
+    "tipo": "fotografia-editorial-webp",
+    "alt": "Mesa gamer à noite com PC e monitor apagado à esquerda, TV ligada com cidade costeira neon desfocada à direita e controle branco sobre a mesa",
+    "fallback": "/preview.png",
+    "aspect_ratio": "16/10"
+   },
+   "atualizado_em": "2026-12-29",
+   "tema": "gta 6 pc grand theft auto vi rockstar ps5 xbox series code in box esperar ou comprar console",
    "formato_pauta": "duvida",
    "nota": "8/8"
   }
