@@ -166,5 +166,17 @@
   "media_url": "https://minadogarimpo.com.br/pinterest/pins/pin-2026-12-27-cafeteira-philco-pcfe07a.png",
   "modelo": 2,
   "destino": "oferta"
+ },
+ {
+  "id": "jogo-mina-do-garimpo",
+  "data": "2026-12-28",
+  "pin_id": null,
+  "status": "rascunho",
+  "board": "Jogo de Ofertas Mina do Garimpo",
+  "titulo": "Mina do Garimpo: jogo de ofertas escondidas",
+  "link": "https://minadogarimpo.com.br/?utm_source=pinterest&utm_medium=pin&utm_campaign=2026-12-28&utm_content=jogo-de-ofertas-modelo3",
+  "media_url": "https://minadogarimpo.com.br/pinterest/pins/pin-2026-12-28-jogo-mina-do-garimpo.png",
+  "modelo": 3,
+  "destino": "jogo"
  }
 ]
