@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado_em": "2026-12-29",
+ "atualizado_em": "2026-12-30",
  "artigos": [
   {
    "titulo": "Por que seu banheiro volta a bagunçar dez minutos depois da limpeza?",
@@ -774,6 +774,22 @@
    },
    "atualizado_em": "2026-12-29",
    "tema": "vingadores doutor destino ingresso cinema disney plus sem data bilheteria album panini",
+   "formato_pauta": "tendencia",
+   "nota": "8/8"
+  },
+  {
+   "titulo": "Clima extremo no réveillon: o kit de R$ 114 contra insolação vale comprar hoje?",
+   "formato": "checklist-pre-compra",
+   "categoria": "Saúde",
+   "slug": "clima-extremo-reveillon-kit-insolacao-garrafa-protetor-chapeu",
+   "imagem": {
+    "tipo": "fotografia-editorial-webp",
+    "alt": "Garrafa térmica azul de inox, frasco de protetor solar, chapéu preto de aba larga e copo de água com gelo sobre mesa à sombra em dia de sol forte",
+    "fallback": "/preview.png",
+    "aspect_ratio": "16/10"
+   },
+   "atualizado_em": "2026-12-30",
+   "tema": "clima extremo onda de calor inmet alerta vermelho insolacao kit garrafa protetor chapeu reveillon",
    "formato_pauta": "tendencia",
    "nota": "8/8"
   }
