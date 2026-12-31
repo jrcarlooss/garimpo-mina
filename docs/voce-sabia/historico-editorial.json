@@ -872,6 +872,22 @@
    "tema": "corrida sao silvestre tenis placa carbono treino janeiro",
    "formato_pauta": "tendencia",
    "nota": "8/8"
+  },
+  {
+   "titulo": "Ventilador de teto na onda de calor: a altura das pás decide se ele fica ou volta para a loja?",
+   "formato": "troca-e-devolucao",
+   "categoria": "Casa",
+   "slug": "ventilador-de-teto-onda-de-calor-altura-instalacao-troca",
+   "imagem": {
+    "tipo": "fotografia-editorial-webp",
+    "alt": "Sala brasileira simples no fim de tarde de verão, com ventilador de teto branco de três pás girando sobre o sofá e luz dourada entrando pela janela",
+    "fallback": "/preview.png",
+    "aspect_ratio": "16/10"
+   },
+   "atualizado_em": "2026-12-31",
+   "tema": "ventilacao ventilador de teto onda de calor altura instalacao",
+   "formato_pauta": "tendencia",
+   "nota": "8/8"
   }
  ]
 }
