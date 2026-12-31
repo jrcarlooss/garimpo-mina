@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado_em": "2026-12-30",
+ "atualizado_em": "2026-12-31",
  "artigos": [
   {
    "titulo": "Por que seu banheiro volta a bagunçar dez minutos depois da limpeza?",
@@ -838,6 +838,38 @@
    },
    "atualizado_em": "2026-12-30",
    "tema": "drone dji neo abaixo 250g autorizacao sarpas decea anac sisant mini 4k neo 2",
+   "formato_pauta": "tendencia",
+   "nota": "8/8"
+  },
+  {
+   "titulo": "Jogos mensais da PS Plus de janeiro: o Essential de R$ 49,90 vale pelos 4 jogos?",
+   "formato": "uso-real-vs-ficha",
+   "categoria": "Tech",
+   "slug": "jogos-mensais-ps-plus-janeiro-2027-essential-vale",
+   "imagem": {
+    "tipo": "fotografia-editorial-webp",
+    "alt": "Sala de estar à noite com TV mostrando jogo de aventura com samurai em paisagem nevada, controle branco sobre o sofá e console branco ao lado da TV",
+    "fallback": "/preview.png",
+    "aspect_ratio": "16/10"
+   },
+   "atualizado_em": "2026-12-30",
+   "tema": "jogos mensais ps plus janeiro 2027 essential ghost yotei legends kena party animals tails iron",
+   "formato_pauta": "tendencia",
+   "nota": "8/8"
+  },
+  {
+   "titulo": "Corrida São Silvestre hoje: tênis com placa de carbono vale para quem vai começar em janeiro?",
+   "formato": "comparacao-direta",
+   "categoria": "Esporte",
+   "slug": "corrida-sao-silvestre-tenis-placa-carbono-ou-treino-janeiro",
+   "imagem": {
+    "tipo": "fotografia-editorial-webp",
+    "alt": "Corredores amadores largando ao amanhecer numa avenida de São Paulo, com foco nas pernas e nos tênis de corrida coloridos sobre o asfalto",
+    "fallback": "/preview.png",
+    "aspect_ratio": "16/10"
+   },
+   "atualizado_em": "2026-12-31",
+   "tema": "corrida sao silvestre tenis placa carbono treino janeiro",
    "formato_pauta": "tendencia",
    "nota": "8/8"
   }
