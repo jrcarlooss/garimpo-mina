@@ -904,6 +904,22 @@
    "tema": "final fantasy vii revelation remake rebirth abril 2027",
    "formato_pauta": "tendencia",
    "nota": "8/8"
+  },
+  {
+   "titulo": "Lentilha na virada: quantos grãos comer e como cozinhar sem virar papa?",
+   "formato": "pergunta-incomoda",
+   "categoria": "Cozinha",
+   "slug": "lentilha-virada-ano-quantos-graos-como-cozinhar-sem-desmanchar",
+   "imagem": {
+    "tipo": "fotografia-editorial-webp",
+    "alt": "Mesa de ceia de Réveillon à noite com tigela de lentilha cozida de grãos inteiros, colher ao lado e grãos secos de lentilha espalhados",
+    "fallback": "/preview.png",
+    "aspect_ratio": "16/10"
+   },
+   "atualizado_em": "2026-12-31",
+   "tema": "lentilha virada ano quantos graos cozinhar sem desmanchar",
+   "formato_pauta": "tendencia",
+   "nota": "8/8"
   }
  ]
 }
