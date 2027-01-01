@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado_em": "2026-12-31",
+ "atualizado_em": "2027-01-01",
  "artigos": [
   {
    "titulo": "Por que seu banheiro volta a bagunçar dez minutos depois da limpeza?",
@@ -918,6 +918,54 @@
    },
    "atualizado_em": "2026-12-31",
    "tema": "lentilha virada ano quantos graos cozinhar sem desmanchar",
+   "formato_pauta": "tendencia",
+   "nota": "8/8"
+  },
+  {
+   "titulo": "Claro TV via satélite acaba em janeiro: os 10 Mbps decidem entre Box e parabólica digital?",
+   "formato": "tamanho-e-medida",
+   "categoria": "Tech",
+   "slug": "claro-tv-satelite-acaba-janeiro-10-mbps-box-ou-parabolica-digital",
+   "imagem": {
+    "tipo": "fotografia-editorial-webp",
+    "alt": "Telhado de casa brasileira ao entardecer com pequena antena parabólica cinza apontada para o céu, cabo descendo pela parede e janela com TV ligada desfocada ao fundo",
+    "fallback": "/preview.png",
+    "aspect_ratio": "16/10"
+   },
+   "atualizado_em": "2026-12-31",
+   "tema": "claro tv satelite dth desligamento janeiro box 10 mbps parabolica digital",
+   "formato_pauta": "tendencia",
+   "nota": "8/8"
+  },
+  {
+   "titulo": "Calendário 2027: são 10 feriados nacionais, mas só 3 feriadões sem pedir folga?",
+   "formato": "antes-de-comprar",
+   "categoria": "Casa",
+   "slug": "calendario-2027-feriados-nacionais-feriadoes-sem-pedir-folga",
+   "imagem": {
+    "tipo": "fotografia-editorial-webp",
+    "alt": "Mesa de trabalho com calendário de parede e planner aberto ao lado de xícara de café e caneta, em luz natural de janela",
+    "fallback": "/preview.png",
+    "aspect_ratio": "16/10"
+   },
+   "atualizado_em": "2027-01-01",
+   "tema": "calendario 2027 feriados nacionais feriadoes emendas planner agenda",
+   "formato_pauta": "tendencia",
+   "nota": "8/8"
+  },
+  {
+   "titulo": "Crunchyroll em janeiro de 2027: o Fan de R$ 19,90 resolve ou o Mega Fan vale pelos 51 animes?",
+   "formato": "teste-da-rotina",
+   "categoria": "Tech",
+   "slug": "crunchyroll-janeiro-2027-51-animes-fan-ou-mega-fan",
+   "imagem": {
+    "tipo": "fotografia-editorial-webp",
+    "alt": "Sala à noite com pessoa no sofá assistindo a uma animação na TV, volumes de mangá e pipoca na mesa de centro",
+    "fallback": "/preview.png",
+    "aspect_ratio": "16/10"
+   },
+   "atualizado_em": "2027-01-01",
+   "tema": "crunchyroll janeiro 2027 animes sekiro mashle fan mega fan preco",
    "formato_pauta": "tendencia",
    "nota": "8/8"
   }
