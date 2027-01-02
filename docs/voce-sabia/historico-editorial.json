@@ -1032,6 +1032,22 @@
    "tema": "noite estrelada van gogh quebra-cabeca 500 1000 quadro moma vidro protecao",
    "formato_pauta": "compra",
    "nota": "8/8"
+  },
+  {
+   "titulo": "Camisa de pesca UV50+: a pronta de R$ 60,90 resolve ou a personalizada vale o custo escondido?",
+   "formato": "alerta-custo-escondido",
+   "categoria": "Esporte",
+   "slug": "camisa-de-pesca-uv50-pronta-ou-personalizada-custo-escondido",
+   "imagem": {
+    "tipo": "fotografia-editorial-webp",
+    "alt": "Pescador amador de costas na margem de um rio brasileiro em manhã ensolarada, com camisa de pesca de manga longa azul-clara e boné, segurando vara com molinete, caixa de pesca e garrafa térmica ao lado",
+    "fallback": "/preview.png",
+    "aspect_ratio": "16/10"
+   },
+   "atualizado_em": "2027-01-02",
+   "tema": "pesca camisa uv50 personalizada pronta licenca pescador amador desembarcada embarcada",
+   "formato_pauta": "compra",
+   "nota": "8/8"
   }
  ]
 }
