@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado_em": "2027-01-01",
+ "atualizado_em": "2027-01-02",
  "artigos": [
   {
    "titulo": "Por que seu banheiro volta a bagunçar dez minutos depois da limpeza?",
@@ -998,6 +998,22 @@
    },
    "atualizado_em": "2027-01-01",
    "tema": "vestido verao tecido fresco viscose linho algodao composicao etiqueta troca",
+   "formato_pauta": "compra",
+   "nota": "8/8"
+  },
+  {
+   "titulo": "Creatina Growth de 250 g ou 100 g: qual sai mais barata por dose?",
+   "formato": "decisao-em-3-perguntas",
+   "categoria": "Saúde",
+   "slug": "creatina-growth-250g-ou-100g-preco-por-dose-creapure",
+   "imagem": {
+    "tipo": "fotografia-editorial-webp",
+    "alt": "Bancada de cozinha de manhã com pote preto de suplemento sem rótulo legível, dosador com pó branco, copo de água e halteres desfocados ao fundo",
+    "fallback": "/preview.png",
+    "aspect_ratio": "16/10"
+   },
+   "atualizado_em": "2027-01-02",
+   "tema": "creatina growth 250g 100g creapure preco por dose anvisa issn",
    "formato_pauta": "compra",
    "nota": "8/8"
   }
