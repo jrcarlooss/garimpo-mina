@@ -1016,6 +1016,22 @@
    "tema": "creatina growth 250g 100g creapure preco por dose anvisa issn",
    "formato_pauta": "compra",
    "nota": "8/8"
+  },
+  {
+   "titulo": "A Noite Estrelada em casa: quebra-cabeça de 500 ou 1.000 peças, ou quadro pronto?",
+   "formato": "custo-por-uso",
+   "categoria": "Casa",
+   "slug": "noite-estrelada-van-gogh-quebra-cabeca-500-1000-ou-quadro",
+   "imagem": {
+    "tipo": "fotografia-editorial-webp",
+    "alt": "Mesa de madeira à noite com quebra-cabeça parcialmente montado de céu azul em espirais e estrelas amarelas, peças soltas ao redor e luminária quente desfocada ao fundo",
+    "fallback": "/preview.png",
+    "aspect_ratio": "16/10"
+   },
+   "atualizado_em": "2027-01-02",
+   "tema": "noite estrelada van gogh quebra-cabeca 500 1000 quadro moma vidro protecao",
+   "formato_pauta": "compra",
+   "nota": "8/8"
   }
  ]
 }
