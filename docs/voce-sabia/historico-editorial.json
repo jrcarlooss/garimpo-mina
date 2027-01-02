@@ -1048,6 +1048,22 @@
    "tema": "pesca camisa uv50 personalizada pronta licenca pescador amador desembarcada embarcada",
    "formato_pauta": "compra",
    "nota": "8/8"
+  },
+  {
+   "titulo": "Tênis de futsal: comprar society para quadra lisa é o erro que faz escorregar?",
+   "formato": "erro-de-compra",
+   "categoria": "Esporte",
+   "slug": "tenis-futsal-quadra-lisa-ou-society-erro-solado",
+   "imagem": {
+    "tipo": "fotografia-editorial-webp",
+    "alt": "Quadra de futsal coberta com piso liso de madeira clara, par de tênis de futsal de solado liso claro ao lado de uma bola de futsal e jogador amador amarrando o cadarço ao fundo",
+    "fallback": "/preview.png",
+    "aspect_ratio": "16/10"
+   },
+   "atualizado_em": "2027-01-02",
+   "tema": "futsal tenis quadra lisa society solado non-marking bola medidas",
+   "formato_pauta": "compra",
+   "nota": "8/8"
   }
  ]
 }
